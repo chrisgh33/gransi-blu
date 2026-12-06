@@ -10,57 +10,56 @@
   <link rel="stylesheet" href="css/style.css">
 
   <style>
-    /* INTESTAZIONE PAGINA INTERNA */
-    .header-galleria {
-      width: 100%;
-      max-width: 1500px;
-      margin: 0 auto;
-      padding: 28px 7% 0;
+    /* HEADER INTERNO: IDENTICO ALLA PAGINA LA SQUADRA */
+
+    .site-header {
+      min-height: 82px;
+      padding: 10px 7%;
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 18px;
-      background: transparent;
-      border: 0;
-      box-shadow: none;
-    }
-
-    .logo-galleria {
-      display: inline-flex;
       align-items: center;
-      text-decoration: none;
-      line-height: 0;
+      justify-content: flex-start;
+      background: #011b55;
+      border-bottom: 1px solid rgba(255,255,255,.15);
+      position: relative;
+      z-index: 10;
+      box-sizing: border-box;
     }
 
-    .logo-galleria img {
+    .site-header .brand {
+      display: flex;
+      align-items: center;
+      height: 58px;
+      width: auto;
+      max-width: 200px;
+      text-decoration: none;
+    }
+
+    .site-header .brand img {
       display: block;
       width: auto;
-      height: 66px;
-      max-width: min(230px, 60vw);
+      height: 55px;
+      max-width: 190px;
       object-fit: contain;
     }
 
-    .indietro-home-galleria {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 42px;
-      padding: 9px 17px;
-      border: 1px solid #38aefb;
-      color: #38aefb;
+    /* PULSANTE INDIETRO FUORI DALLA BARRA BLU */
+
+    .squadra-navigazione {
+      padding: 18px 7% 0;
       background: transparent;
-      font-family: 'Antonio', sans-serif;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-decoration: none;
-      text-transform: uppercase;
-      transition: background .2s, color .2s;
     }
 
-    .indietro-home-galleria:hover {
-      color: #02287d;
-      background: #38aefb;
+    .torna {
+      display: inline-block;
+      color: #38aefb;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 700;
+      transition: color .2s;
+    }
+
+    .torna:hover {
+      color: white;
     }
 
     .pagina-galleria {
@@ -363,14 +362,24 @@
       }
     }
 
+    /* TELEFONO */
+
     @media (max-width: 550px) {
-      .header-galleria {
-        padding: 22px 5% 0;
-        gap: 14px;
+      .site-header {
+        min-height: 72px;
+        padding: 8px 6%;
       }
 
-      .logo-galleria img {
-        height: 54px;
+      .site-header .brand {
+        height: 52px;
+      }
+
+      .site-header .brand img {
+        height: 49px;
+      }
+
+      .squadra-navigazione {
+        padding: 16px 6% 0;
       }
 
       .pagina-galleria {
@@ -403,15 +412,21 @@
 
 <body>
 
-  <header class="header-galleria">
-    <a class="logo-galleria" href="index.html" aria-label="Torna alla home Gransi Blu">
+  <!-- BARRA BLU: SOLO LOGO -->
+
+  <header class="site-header">
+    <a href="index.html" class="brand">
       <img src="images/logo.png" alt="Gransi Blu">
     </a>
+  </header>
 
-    <a class="indietro-home-galleria" href="index.html">
+  <!-- PULSANTE INDIETRO: FUORI DALLA BARRA BLU -->
+
+  <div class="squadra-navigazione">
+    <a href="index.html" class="torna">
       ← INDIETRO
     </a>
-  </header>
+  </div>
 
   <main class="pagina-galleria">
 
