@@ -1,6 +1,49 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
   <url>
     <loc>https://gransi-blu.vercel.app/</loc>
   </url>
+
+  <url>
+    <loc>https://gransi-blu.vercel.app/squadra.html</loc>
+  </url>
+
+  <url>
+    <loc>https://gransi-blu.vercel.app/partite.html</loc>
+  </url>
+
+  <url>
+    <loc>https://gransi-blu.vercel.app/classifiche.html</loc>
+  </url>
+
+  <url>
+    <loc>https://gransi-blu.vercel.app/statistiche.html</loc>
+  </url>
+
+  <url>
+    <loc>https://gransi-blu.vercel.app/galleria.html</loc>
+  </url>
+
+  <url>
+    <loc>https://gransi-blu.vercel.app/giornalino.html</loc>
+  </url>
+
+  <url>
+    <loc>https://gransi-blu.vercel.app/storia-gransi.html</loc>
+  </url>
+
+  <url>
+    <loc>https://gransi-blu.vercel.app/progetti-futuri.html</loc>
+  </url>
+
+  <url>
+    <loc>https://gransi-blu.vercel.app/matchday-vlog.html</loc>
+  </url>
+
+  <url>
+    <loc>https://gransi-blu.vercel.app/dettaglio-castellani.html</loc>
+  </url>
+
 </urlset>
