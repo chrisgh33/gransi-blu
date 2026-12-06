@@ -1,0 +1,724 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#02287d">
+
+  <title>Gransi Blu | Galleria</title>
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .pagina-galleria {
+      width: 100%;
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 75px 7% 60px;
+    }
+
+    .pagina-intro {
+      margin: 25px 0 65px;
+    }
+
+    .pagina-intro h1 {
+      margin: 0;
+      color: #fff;
+      font-family: 'Antonio', sans-serif;
+      font-size: clamp(75px, 10vw, 150px);
+      font-style: italic;
+      font-weight: 700;
+      line-height: .86;
+      text-transform: uppercase;
+    }
+
+    .pagina-intro h1 span {
+      display: block;
+      color: #38aefb;
+    }
+
+    .pagina-intro p {
+      margin-top: 18px;
+      color: #38aefb;
+      font-family: 'Antonio', sans-serif;
+      font-size: clamp(19px, 2vw, 30px);
+      font-style: italic;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    /* CARTELLE GIORNATE */
+
+    .griglia-giornate {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 30px;
+    }
+
+    .cartella-giornata {
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+      background: #061b49;
+      border: 1px solid rgba(56,174,251,.4);
+      cursor: pointer;
+      transition: transform .25s, border-color .25s;
+    }
+
+    .cartella-giornata:hover {
+      transform: translateY(-5px);
+      border-color: #38aefb;
+    }
+
+    .copertina-giornata {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #071b42;
+    }
+
+    .copertina-giornata img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform .4s;
+    }
+
+    .cartella-giornata:hover .copertina-giornata img {
+      transform: scale(1.05);
+    }
+
+    .copertina-giornata::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(0,0,0,.8),
+        transparent 65%
+      );
+    }
+
+    .etichetta-foto {
+      position: absolute;
+      z-index: 2;
+      top: 15px;
+      right: 15px;
+      padding: 8px 12px;
+      color: #02287d;
+      background: #38aefb;
+      font-family: 'Antonio', sans-serif;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .info-cartella {
+      padding: 20px;
+    }
+
+    .info-cartella h2 {
+      color: #fff;
+      font-family: 'Antonio', sans-serif;
+      font-size: 34px;
+      font-style: italic;
+      text-transform: uppercase;
+    }
+
+    .info-cartella p {
+      margin-top: 7px;
+      color: rgba(255,255,255,.7);
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+
+    .apri-cartella {
+      display: inline-block;
+      margin-top: 17px;
+      padding: 10px 18px;
+      color: #02287d;
+      background: #38aefb;
+      font-family: 'Antonio', sans-serif;
+      font-size: 17px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    /* FOTO DELLA GIORNATA */
+
+    .sezione-foto {
+      display: none;
+      margin-top: 55px;
+    }
+
+    .sezione-foto.visibile {
+      display: block;
+    }
+
+    .intestazione-foto {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 3px solid #38aefb;
+    }
+
+    .intestazione-foto h2 {
+      color: #fff;
+      font-family: 'Antonio', sans-serif;
+      font-size: clamp(30px, 5vw, 48px);
+      font-style: italic;
+      text-transform: uppercase;
+    }
+
+    .pulsante-indietro {
+      padding: 11px 18px;
+      border: 1px solid #38aefb;
+      background: transparent;
+      color: #38aefb;
+      font-family: 'Antonio', sans-serif;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .pulsante-indietro:hover {
+      background: #38aefb;
+      color: #02287d;
+    }
+
+    .griglia-foto {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .foto-galleria {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      padding: 0;
+      border: 2px solid rgba(56,174,251,.5);
+      background: rgba(255,255,255,.08);
+      cursor: pointer;
+    }
+
+    .foto-galleria img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .3s;
+    }
+
+    .foto-galleria:hover img {
+      transform: scale(1.06);
+    }
+
+    .messaggio-galleria {
+      padding: 30px;
+      border: 1px dashed rgba(56,174,251,.5);
+      color: rgba(255,255,255,.8);
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    .errore-galleria {
+      padding: 25px;
+      border: 1px solid #ff7777;
+      color: #ff9999;
+      text-align: center;
+    }
+
+    /* VISUALIZZATORE */
+
+    .visualizzatore {
+      position: fixed;
+      z-index: 99999;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 75px;
+      background: rgba(0,0,0,.96);
+    }
+
+    .visualizzatore.aperto {
+      display: flex;
+    }
+
+    .visualizzatore img {
+      max-width: 100%;
+      max-height: 85vh;
+      object-fit: contain;
+    }
+
+    .chiudi-foto,
+    .freccia-foto {
+      position: absolute;
+      z-index: 2;
+      border: 0;
+      color: #fff;
+      background: rgba(2,40,125,.8);
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .chiudi-foto:hover,
+    .freccia-foto:hover {
+      background: #38aefb;
+      color: #02287d;
+    }
+
+    .chiudi-foto {
+      top: 20px;
+      right: 25px;
+      width: 48px;
+      height: 48px;
+      font-size: 35px;
+    }
+
+    .freccia-foto {
+      top: 50%;
+      width: 48px;
+      height: 60px;
+      font-size: 25px;
+      transform: translateY(-50%);
+    }
+
+    .foto-precedente {
+      left: 15px;
+    }
+
+    .foto-successiva {
+      right: 15px;
+    }
+
+    @media (max-width: 850px) {
+      .griglia-giornate {
+        grid-template-columns: 1fr;
+      }
+
+      .griglia-foto {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 550px) {
+      .pagina-galleria {
+        padding: 45px 5% 50px;
+      }
+
+      .griglia-foto {
+        grid-template-columns: 1fr;
+      }
+
+      .visualizzatore {
+        padding: 55px 45px;
+      }
+
+      .freccia-foto {
+        width: 35px;
+        height: 50px;
+      }
+
+      .foto-precedente {
+        left: 3px;
+      }
+
+      .foto-successiva {
+        right: 3px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a class="brand" href="index.html">
+      GRANSI <span>BLU</span>
+    </a>
+  </header>
+
+  <main class="pagina-galleria">
+
+    <section class="pagina-intro">
+      <h1>
+        LA
+        <span>GALLERIA</span>
+      </h1>
+      <p>VENEZIA LEAGUE · 2026/2027</p>
+    </section>
+
+    <div id="contenitore-galleria">
+      <div class="messaggio-galleria">
+        CARICAMENTO FOTOGRAFIE...
+      </div>
+    </div>
+
+    <section class="sezione-foto" id="sezione-foto">
+      <div class="intestazione-foto">
+        <h2 id="titolo-foto">FOTOGRAFIE</h2>
+
+        <button
+          type="button"
+          class="pulsante-indietro"
+          id="pulsante-indietro"
+        >
+          ← TORNA ALLE GIORNATE
+        </button>
+      </div>
+
+      <div class="griglia-foto" id="griglia-foto"></div>
+    </section>
+
+  </main>
+
+  <!-- VISUALIZZATORE FOTO -->
+
+  <div class="visualizzatore" id="visualizzatore">
+
+    <button
+      class="chiudi-foto"
+      id="chiudi-foto"
+      aria-label="Chiudi"
+    >
+      &times;
+    </button>
+
+    <button
+      class="freccia-foto foto-precedente"
+      id="foto-precedente"
+      aria-label="Foto precedente"
+    >
+      &#10094;
+    </button>
+
+    <img id="foto-grande" src="" alt="Fotografia Gransi Blu">
+
+    <button
+      class="freccia-foto foto-successiva"
+      id="foto-successiva"
+      aria-label="Foto successiva"
+    >
+      &#10095;
+    </button>
+
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/menu.js"></script>
+
+  <script type="module">
+    import { supabase } from './js/supabase.js';
+
+    const contenitore = document.getElementById('contenitore-galleria');
+    const sezioneFoto = document.getElementById('sezione-foto');
+    const grigliaFoto = document.getElementById('griglia-foto');
+    const titoloFoto = document.getElementById('titolo-foto');
+
+    const visualizzatore = document.getElementById('visualizzatore');
+    const fotoGrande = document.getElementById('foto-grande');
+
+    let giornate = [];
+    let tutteLeFoto = [];
+    let indiceFoto = 0;
+
+    const BUCKET = 'galleria';
+
+    function escapeHTML(valore) {
+      return String(valore ?? '').replace(/[&<>"']/g, carattere => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      })[carattere]);
+    }
+
+    function titoloGiornata(numero) {
+      return `${numero}ª GIORNATA`;
+    }
+
+    function urlFoto(percorso) {
+      const { data } = supabase
+        .storage
+        .from(BUCKET)
+        .getPublicUrl(percorso);
+
+      return data.publicUrl;
+    }
+
+    async function caricaGalleria() {
+      try {
+        const { data: foto, error } = await supabase
+          .from('gallery_photos')
+          .select('id, matchday, file_name, storage_path, sort_order, is_cover')
+          .eq('published', true)
+          .order('matchday', { ascending: true })
+          .order('sort_order', { ascending: true });
+
+        if (error) throw error;
+
+        if (!foto || foto.length === 0) {
+          contenitore.innerHTML = `
+            <div class="messaggio-galleria">
+              LE FOTOGRAFIE DELLE NOSTRE GIORNATE
+              SARANNO DISPONIBILI PROSSIMAMENTE.
+            </div>
+          `;
+          return;
+        }
+
+        // Recupera i nomi degli avversari dalle partite
+
+        const { data: partite, error: errorePartite } = await supabase
+          .from('matches')
+          .select('matchday, opponent');
+
+        if (errorePartite) {
+          console.warn('Impossibile recuperare gli avversari:', errorePartite);
+        }
+
+        const elencoPartite = partite || [];
+
+        // Raggruppa le foto per giornata
+
+        const gruppi = {};
+
+        foto.forEach(elemento => {
+          const numero = Number(elemento.matchday);
+
+          if (!gruppi[numero]) {
+            gruppi[numero] = [];
+          }
+
+          gruppi[numero].push({
+            ...elemento,
+            url: urlFoto(elemento.storage_path)
+          });
+        });
+
+        giornate = Object.keys(gruppi)
+          .map(Number)
+          .sort((a, b) => a - b)
+          .map(numero => ({
+            numero,
+            foto: gruppi[numero],
+            avversario: elencoPartite.find(
+              partita => Number(partita.matchday) === numero
+            )?.opponent || ''
+          }));
+
+        mostraCartelle();
+
+      } catch (errore) {
+        console.error('Errore caricamento galleria:', errore);
+
+        contenitore.innerHTML = `
+          <div class="errore-galleria">
+            ERRORE NEL CARICAMENTO DELLA GALLERIA.
+            <br>
+            ${escapeHTML(errore.message)}
+          </div>
+        `;
+      }
+    }
+
+    // Mostra le cartelle delle giornate
+
+    function mostraCartelle() {
+      sezioneFoto.classList.remove('visibile');
+      contenitore.style.display = 'block';
+
+      contenitore.innerHTML = `
+        <div class="griglia-giornate">
+          ${giornate.map(giornata => {
+
+            const fotoCopertina =
+              giornata.foto.find(elemento => elemento.is_cover);
+
+            const copertina =
+              fotoCopertina || giornata.foto[0];
+
+            const avversario = giornata.avversario
+              ? `GRANSI BLU - ${giornata.avversario}`
+              : 'VENEZIA LEAGUE';
+
+            return `
+              <article
+                class="cartella-giornata"
+                data-giornata="${giornata.numero}"
+                tabindex="0"
+                role="button"
+                aria-label="Apri ${titoloGiornata(giornata.numero)}"
+              >
+                <div class="copertina-giornata">
+
+                  <img
+                    src="${escapeHTML(copertina.url)}"
+                    alt="${escapeHTML(titoloGiornata(giornata.numero))}"
+                    loading="lazy"
+                  >
+
+                  <span class="etichetta-foto">
+                    ${giornata.foto.length} FOTO
+                  </span>
+
+                </div>
+
+                <div class="info-cartella">
+                  <h2>${titoloGiornata(giornata.numero)}</h2>
+                  <p>${escapeHTML(avversario)}</p>
+                  <span class="apri-cartella">
+                    APRI GALLERIA →
+                  </span>
+                </div>
+
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      document.querySelectorAll('.cartella-giornata').forEach(cartella => {
+        const apri = () => {
+          apriCartella(Number(cartella.dataset.giornata));
+        };
+
+        cartella.addEventListener('click', apri);
+
+        cartella.addEventListener('keydown', evento => {
+          if (evento.key === 'Enter' || evento.key === ' ') {
+            evento.preventDefault();
+            apri();
+          }
+        });
+      });
+    }
+
+    // Apre la galleria della giornata selezionata
+
+    function apriCartella(numero) {
+      const giornata = giornate.find(
+        elemento => elemento.numero === numero
+      );
+
+      if (!giornata) return;
+
+      tutteLeFoto = giornata.foto;
+
+      titoloFoto.textContent =
+        `${titoloGiornata(numero)}${giornata.avversario ? ' · ' + giornata.avversario : ''}`;
+
+      grigliaFoto.innerHTML = giornata.foto.map((elemento, indice) => `
+        <button
+          class="foto-galleria"
+          type="button"
+          data-indice="${indice}"
+          aria-label="Ingrandisci ${escapeHTML(elemento.file_name)}"
+        >
+          <img
+            src="${escapeHTML(elemento.url)}"
+            alt="${escapeHTML(elemento.file_name)}"
+            loading="lazy"
+          >
+        </button>
+      `).join('');
+
+      grigliaFoto.querySelectorAll('.foto-galleria').forEach(pulsante => {
+        pulsante.addEventListener('click', () => {
+          apriFoto(Number(pulsante.dataset.indice));
+        });
+      });
+
+      contenitore.style.display = 'none';
+      sezioneFoto.classList.add('visibile');
+
+      sezioneFoto.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+
+    // Visualizzatore
+
+    function apriFoto(indice) {
+      if (!tutteLeFoto.length) return;
+
+      indiceFoto = indice;
+      mostraFoto();
+
+      visualizzatore.classList.add('aperto');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function mostraFoto() {
+      fotoGrande.src = tutteLeFoto[indiceFoto].url;
+      fotoGrande.alt = tutteLeFoto[indiceFoto].file_name || 'Fotografia Gransi Blu';
+    }
+
+    function chiudiFoto() {
+      visualizzatore.classList.remove('aperto');
+      document.body.style.overflow = '';
+    }
+
+    function fotoSuccessiva() {
+      if (!tutteLeFoto.length) return;
+
+      indiceFoto = (indiceFoto + 1) % tutteLeFoto.length;
+      mostraFoto();
+    }
+
+    function fotoPrecedente() {
+      if (!tutteLeFoto.length) return;
+
+      indiceFoto =
+        (indiceFoto - 1 + tutteLeFoto.length) % tutteLeFoto.length;
+
+      mostraFoto();
+    }
+
+    // Eventi
+
+    document.getElementById('pulsante-indietro')
+      .addEventListener('click', mostraCartelle);
+
+    document.getElementById('chiudi-foto')
+      .addEventListener('click', chiudiFoto);
+
+    document.getElementById('foto-successiva')
+      .addEventListener('click', fotoSuccessiva);
+
+    document.getElementById('foto-precedente')
+      .addEventListener('click', fotoPrecedente);
+
+    visualizzatore.addEventListener('click', evento => {
+      if (evento.target === visualizzatore) {
+        chiudiFoto();
+      }
+    });
+
+    document.addEventListener('keydown', evento => {
+      if (!visualizzatore.classList.contains('aperto')) return;
+
+      if (evento.key === 'Escape') chiudiFoto();
+      if (evento.key === 'ArrowRight') fotoSuccessiva();
+      if (evento.key === 'ArrowLeft') fotoPrecedente();
+    });
+
+    // Avvio
+
+    caricaGalleria();
+  </script>
+
+</body>
+</html>

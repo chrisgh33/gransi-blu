@@ -1,0 +1,840 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#011b55">
+  <title>Giornalino Gransio | Gransi Blu</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* PULSANTE INDIETRO */
+
+    .giornalino-indietro {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 22px 7% 0;
+    }
+
+    .torna {
+      display: inline-block;
+      color: #38aefb;
+      text-decoration: none;
+      font-size: 18px;
+      transition: color .25s, transform .25s;
+    }
+
+    .torna:hover {
+      color: white;
+      transform: translateX(-4px);
+    }
+
+    /* HERO */
+
+    .giornalino-hero {
+      background: #02287d;
+      padding: 65px 7%;
+      border-bottom: 4px solid #38aefb;
+    }
+
+    .giornalino-hero h1 {
+      font-family: 'Antonio', sans-serif;
+      font-size: clamp(55px, 9vw, 110px);
+      font-style: italic;
+      line-height: .95;
+      color: white;
+      text-transform: uppercase;
+    }
+
+    .giornalino-hero h1 span {
+      color: #38aefb;
+    }
+
+    .giornalino-hero p {
+      color: white;
+      font-size: 20px;
+      margin-top: 20px;
+    }
+
+    /* INTRO */
+
+    .giornalino-intro {
+      background: #02287d;
+      padding: 30px 7% 35px;
+      border-bottom: 4px solid #38aefb;
+      margin: 0;
+    }
+
+    .giornalino-intro p {
+      max-width: 1500px;
+      margin: 0 auto;
+      color: white;
+      font-family: 'Antonio', sans-serif;
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: center;
+    }
+
+    /* CONTENUTO */
+
+    .giornalino-contenuto {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 35px 7% 80px;
+    }
+
+    .giornalino-sezione-titolo {
+      font-family: 'Antonio', sans-serif;
+      font-size: 38px;
+      color: white;
+      text-transform: uppercase;
+      margin: 0 0 25px;
+      padding: 0;
+      border: none;
+    }
+
+    .giornalino-articoli {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .articolo-card {
+      background: #fff;
+      border: none;
+      border-bottom: 6px solid #38aefb;
+      padding: 0;
+      box-shadow: 0 5px 18px rgba(0,0,0,.10);
+      text-align: left;
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform .25s, box-shadow .25s;
+      width: 100%;
+    }
+
+    .articolo-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 9px 24px rgba(0,0,0,.18);
+    }
+
+    .articolo-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .articolo-card-contenuto {
+      padding: 23px;
+    }
+
+    .articolo-card .categoria {
+      color: #168bd5;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .articolo-card h3 {
+      font-family: 'Antonio', sans-serif;
+      font-size: 27px;
+      color: #02287d;
+      text-transform: uppercase;
+      margin: 15px 0;
+    }
+
+    .articolo-card p {
+      font-size: 17px;
+      line-height: 1.5;
+      color: #222;
+    }
+
+    .articolo-leggi {
+      display: inline-block;
+      margin-top: 18px;
+      color: #02287d;
+      font-weight: bold;
+      border-bottom: 2px solid #38aefb;
+      padding-bottom: 4px;
+    }
+
+    .articoli-vuoto {
+      grid-column: 1 / -1;
+      padding: 35px;
+      background: #f0f6fc;
+      border-left: 6px solid #38aefb;
+      text-align: center;
+    }
+
+    .articoli-vuoto h3 {
+      color: #02287d;
+      font-family: 'Antonio', sans-serif;
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .articoli-vuoto p {
+      font-size: 18px;
+    }
+
+    .torna-home {
+      display: inline-block;
+      margin-top: 45px;
+      padding: 14px 25px;
+      background: #02287d;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      border-bottom: 4px solid #38aefb;
+      transition: .2s;
+    }
+
+    .torna-home:hover {
+      background: #38aefb;
+    }
+
+    /* ARTICOLO COMPLETO */
+
+    .articolo-dettaglio {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0,0,0,.85);
+      padding: 25px;
+      overflow-y: auto;
+    }
+
+    .articolo-dettaglio.visibile {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .articolo-dettaglio-contenuto {
+      background: white;
+      width: 100%;
+      max-width: 850px;
+      margin: 30px auto;
+      padding: 40px;
+      border-bottom: 7px solid #38aefb;
+      position: relative;
+    }
+
+    .articolo-dettaglio-chiudi {
+      position: absolute;
+      top: 10px;
+      right: 18px;
+      border: none;
+      background: none;
+      color: #02287d;
+      font-size: 38px;
+      cursor: pointer;
+    }
+
+    .articolo-dettaglio h2 {
+      font-family: 'Antonio', sans-serif;
+      font-size: clamp(32px, 6vw, 52px);
+      color: #02287d;
+      text-transform: uppercase;
+      margin: 20px 0 10px;
+    }
+
+    .articolo-dettaglio .data {
+      color: #168bd5;
+      font-weight: bold;
+      margin-bottom: 25px;
+    }
+
+    .articolo-dettaglio img {
+      width: 100%;
+      max-height: 430px;
+      object-fit: cover;
+      margin-bottom: 25px;
+    }
+
+    .articolo-dettaglio .testo {
+      font-size: 18px;
+      line-height: 1.8;
+      color: #222;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    /* GALLERIA FOTO ARTICOLO */
+
+    .articolo-galleria {
+      position: relative;
+      width: 100%;
+      margin: 15px 0 28px;
+    }
+
+    .articolo-galleria-viewport {
+      width: 100%;
+      overflow: hidden;
+      background: #071b3d;
+    }
+
+    .articolo-galleria-track {
+      display: flex;
+      width: 100%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .articolo-galleria-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .articolo-galleria-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      scroll-snap-align: start;
+    }
+
+    .articolo-galleria-slide img {
+      display: block;
+      width: 100%;
+      height: 430px;
+      max-height: 65vh;
+      object-fit: contain;
+      background: #071b3d;
+      margin: 0;
+    }
+
+    .articolo-galleria-controlli {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 12px;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .articolo-galleria-freccia {
+      width: 42px;
+      height: 42px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(2, 40, 125, .88);
+      color: white;
+      font-size: 34px;
+      line-height: 1;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+
+    .articolo-galleria-freccia:disabled {
+      opacity: .3;
+      cursor: default;
+    }
+
+    .articolo-galleria-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding-top: 13px;
+    }
+
+    .articolo-galleria-dot {
+      width: 9px;
+      height: 9px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: #c5d0df;
+      cursor: pointer;
+    }
+
+    .articolo-galleria-dot.attivo {
+      background: #168bd5;
+      transform: scale(1.25);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 850px) {
+      .giornalino-articoli {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 750px) {
+      .giornalino-indietro {
+        padding: 18px 6% 0;
+      }
+
+      .giornalino-articoli {
+        grid-template-columns: 1fr;
+      }
+
+      .giornalino-hero {
+        padding: 45px 6%;
+      }
+
+      .giornalino-intro {
+        padding: 25px 6% 30px;
+      }
+
+      .giornalino-intro p {
+        font-size: 25px;
+      }
+
+      .giornalino-contenuto {
+        padding: 30px 18px 60px;
+      }
+
+      .articolo-dettaglio {
+        padding: 10px;
+      }
+
+      .articolo-dettaglio-contenuto {
+        padding: 30px 20px;
+        margin: 10px auto;
+      }
+
+      .articolo-galleria-slide img {
+        height: 300px;
+        max-height: 55vh;
+      }
+
+      .articolo-galleria-freccia {
+        width: 36px;
+        height: 36px;
+        font-size: 29px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER GRANSI BLU: SOLO LOGO -->
+
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <img src="images/logo.png" alt="Gransi Blu">
+    </a>
+  </header>
+
+  <!-- PULSANTE INDIETRO -->
+
+  <div class="giornalino-indietro">
+    <a href="index.html" class="torna">
+      ← INDIETRO
+    </a>
+  </div>
+
+  <main>
+
+    <section class="giornalino-hero">
+      <h1>GIORNALINO <span>GRANSIO</span></h1>
+      <p>LA VOCE UFFICIALE DEI GRANSI BLU</p>
+    </section>
+
+    <section class="giornalino-intro">
+      <p>
+        Il giornalino ufficiale dei Gransi Blu: uno spazio dedicato
+        alle storie della squadra, alle partite, ai protagonisti
+        e a tutto quello che succede dentro e fuori dal Campo.
+      </p>
+    </section>
+
+    <section class="giornalino-contenuto">
+
+      <h2 class="giornalino-sezione-titolo">ULTIMI ARTICOLI</h2>
+
+      <div class="giornalino-articoli" id="giornalino-articoli">
+        <div class="articoli-vuoto">
+          <h3>CARICAMENTO...</h3>
+          <p>Stiamo recuperando gli articoli del Giornalino Gransio.</p>
+        </div>
+      </div>
+
+      <a href="index.html" class="torna-home">← TORNA ALLA HOME</a>
+
+    </section>
+
+  </main>
+
+  <div class="articolo-dettaglio" id="articolo-dettaglio">
+
+    <article class="articolo-dettaglio-contenuto">
+
+      <button
+        type="button"
+        class="articolo-dettaglio-chiudi"
+        id="chiudi-articolo"
+        aria-label="Chiudi articolo"
+      >&times;</button>
+
+      <div id="dettaglio-articolo-contenuto"></div>
+
+    </article>
+
+  </div>
+
+  <footer>
+    © 2026 GRANSI BLU · SITO UFFICIALE
+  </footer>
+
+  <script src="js/app.js"></script>
+
+  <script type="module">
+
+    import { supabase } from './js/supabase.js';
+
+    const TABLE = 'gb_news_articles';
+    const BUCKET = 'editorial-images';
+
+    const articlesContainer =
+      document.getElementById('giornalino-articoli');
+
+    const dettaglio =
+      document.getElementById('articolo-dettaglio');
+
+    const dettaglioContenuto =
+      document.getElementById('dettaglio-articolo-contenuto');
+
+    const chiudiButton =
+      document.getElementById('chiudi-articolo');
+
+    function formattaData(data) {
+      if (!data) return '';
+
+      const parti = data.split('-');
+
+      if (parti.length !== 3) return data;
+
+      return `${parti[2]}/${parti[1]}/${parti[0]}`;
+    }
+
+    function urlCopertina(percorso) {
+      if (!percorso) return null;
+
+      const { data } = supabase.storage
+        .from(BUCKET)
+        .getPublicUrl(percorso);
+
+      return data.publicUrl;
+    }
+
+    function creaGalleriaFoto(urls, titolo) {
+
+      if (!urls.length) return null;
+
+      const gallery = document.createElement('div');
+      gallery.className = 'articolo-galleria';
+
+      const viewport = document.createElement('div');
+      viewport.className = 'articolo-galleria-viewport';
+
+      const track = document.createElement('div');
+      track.className = 'articolo-galleria-track';
+
+      const dots = document.createElement('div');
+      dots.className = 'articolo-galleria-dots';
+
+      let indiceAttivo = 0;
+
+      urls.forEach((url, index) => {
+
+        const slide = document.createElement('div');
+        slide.className = 'articolo-galleria-slide';
+
+        const image = document.createElement('img');
+        image.src = url;
+        image.alt = `${titolo} - foto ${index + 1}`;
+        image.loading = index === 0 ? 'eager' : 'lazy';
+
+        slide.appendChild(image);
+        track.appendChild(slide);
+
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'articolo-galleria-dot';
+        dot.setAttribute('aria-label', `Vai alla foto ${index + 1}`);
+
+        dot.addEventListener('click', () => {
+          track.scrollTo({
+            left: slide.offsetLeft,
+            behavior: 'smooth'
+          });
+        });
+
+        dots.appendChild(dot);
+      });
+
+      const controlli = document.createElement('div');
+      controlli.className = 'articolo-galleria-controlli';
+
+      const precedente = document.createElement('button');
+      precedente.type = 'button';
+      precedente.className = 'articolo-galleria-freccia';
+      precedente.textContent = '‹';
+      precedente.setAttribute('aria-label', 'Foto precedente');
+
+      const successiva = document.createElement('button');
+      successiva.type = 'button';
+      successiva.className = 'articolo-galleria-freccia';
+      successiva.textContent = '›';
+      successiva.setAttribute('aria-label', 'Foto successiva');
+
+      function aggiornaControlli() {
+        const larghezza = viewport.clientWidth || 1;
+
+        indiceAttivo = Math.max(
+          0,
+          Math.min(urls.length - 1, Math.round(track.scrollLeft / larghezza))
+        );
+
+        Array.from(dots.children).forEach((dot, index) => {
+          dot.classList.toggle('attivo', index === indiceAttivo);
+        });
+
+        precedente.disabled = indiceAttivo === 0;
+        successiva.disabled = indiceAttivo === urls.length - 1;
+      }
+
+      precedente.addEventListener('click', () => {
+        track.scrollBy({
+          left: -viewport.clientWidth,
+          behavior: 'smooth'
+        });
+      });
+
+      successiva.addEventListener('click', () => {
+        track.scrollBy({
+          left: viewport.clientWidth,
+          behavior: 'smooth'
+        });
+      });
+
+      controlli.append(precedente, successiva);
+      viewport.appendChild(track);
+      gallery.append(viewport, controlli, dots);
+
+      track.addEventListener('scroll', aggiornaControlli, { passive: true });
+
+      requestAnimationFrame(aggiornaControlli);
+
+      if (urls.length === 1) {
+        controlli.style.display = 'none';
+        dots.style.display = 'none';
+      }
+
+      return gallery;
+    }
+
+    async function apriArticolo(article) {
+
+      dettaglioContenuto.innerHTML = '';
+
+      const loading = document.createElement('p');
+      loading.textContent = 'CARICAMENTO FOTO...';
+      loading.style.color = '#526078';
+      dettaglioContenuto.appendChild(loading);
+
+      dettaglio.classList.add('visibile');
+      document.body.style.overflow = 'hidden';
+
+      const urls = [];
+
+      // NELL'ARTICOLO COMPLETO SI USA SEMPRE LA FOTO ORIGINALE.
+      if (article.cover_path) {
+        urls.push(urlCopertina(article.cover_path));
+      }
+
+      const { data: photos, error: photosError } = await supabase
+        .from('gb_news_article_photos')
+        .select('storage_path, sort_order')
+        .eq('article_id', article.id)
+        .order('sort_order', { ascending: true });
+
+      if (photosError) {
+        console.error('Errore caricamento foto articolo:', photosError);
+      } else {
+        (photos || []).forEach(photo => {
+          const url = urlCopertina(photo.storage_path);
+          if (url) urls.push(url);
+        });
+      }
+
+      dettaglioContenuto.innerHTML = '';
+
+      const gallery = creaGalleriaFoto(urls, article.title);
+
+      if (gallery) {
+        dettaglioContenuto.appendChild(gallery);
+      }
+
+      const title = document.createElement('h2');
+      title.textContent = article.title;
+
+      const subtitle = document.createElement('p');
+      subtitle.textContent = article.subtitle || '';
+      subtitle.style.fontSize = '20px';
+      subtitle.style.color = '#526078';
+      subtitle.style.lineHeight = '1.5';
+
+      const date = document.createElement('p');
+      date.className = 'data';
+      date.textContent = formattaData(article.article_date);
+
+      const content = document.createElement('div');
+      content.className = 'testo';
+      content.textContent = article.content || '';
+
+      dettaglioContenuto.append(
+        title,
+        subtitle,
+        date,
+        content
+      );
+    }
+
+    function chiudiArticolo() {
+      dettaglio.classList.remove('visibile');
+      document.body.style.overflow = '';
+    }
+
+    chiudiButton.addEventListener('click', chiudiArticolo);
+
+    dettaglio.addEventListener('click', event => {
+      if (event.target === dettaglio) {
+        chiudiArticolo();
+      }
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        chiudiArticolo();
+      }
+    });
+
+    async function caricaArticoli() {
+
+      const { data: articles, error } = await supabase
+        .from(TABLE)
+        .select(`
+          id,
+          title,
+          subtitle,
+          content,
+          cover_path,
+          cover_thumb_path,
+          article_date,
+          published,
+          created_at
+        `)
+        .eq('published', true)
+        .order('article_date', { ascending: false, nullsFirst: false })
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        console.error('Errore caricamento Giornalino:', error);
+
+        articlesContainer.innerHTML = `
+          <div class="articoli-vuoto">
+            <h3>ERRORE DI CARICAMENTO</h3>
+            <p>Non è stato possibile recuperare gli articoli. Riprova più tardi.</p>
+          </div>
+        `;
+
+        return;
+      }
+
+      articlesContainer.innerHTML = '';
+
+      if (!articles || articles.length === 0) {
+        articlesContainer.innerHTML = `
+          <div class="articoli-vuoto">
+            <h3>PROSSIMAMENTE</h3>
+            <p>
+              I primi articoli del Giornalino Gransio arriveranno presto.
+              Preparati a scoprire storie, interviste, retroscena
+              e curiosità dal mondo Gransi Blu!
+            </p>
+          </div>
+        `;
+
+        return;
+      }
+
+      articles.forEach(article => {
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'articolo-card';
+
+        // NELLA CARD SI USA LA MINIATURA.
+        // Se non esiste ancora, viene utilizzata la foto originale.
+        const percorsoCopertina =
+          article.cover_thumb_path || article.cover_path;
+
+        if (percorsoCopertina) {
+          const image = document.createElement('img');
+          image.src = urlCopertina(percorsoCopertina);
+          image.alt = article.title;
+          image.loading = 'lazy';
+          card.appendChild(image);
+        }
+
+        const cardContent = document.createElement('div');
+        cardContent.className = 'articolo-card-contenuto';
+
+        const category = document.createElement('span');
+        category.className = 'categoria';
+        category.textContent = 'GRANSI BLU · GIORNALINO';
+
+        const title = document.createElement('h3');
+        title.textContent = article.title;
+
+        const subtitle = document.createElement('p');
+        subtitle.textContent = article.subtitle || '';
+
+        const date = document.createElement('p');
+        date.style.marginTop = '12px';
+        date.style.color = '#168bd5';
+        date.style.fontWeight = 'bold';
+        date.textContent = formattaData(article.article_date);
+
+        const read = document.createElement('span');
+        read.className = 'articolo-leggi';
+        read.textContent = 'LEGGI L’ARTICOLO →';
+
+        cardContent.append(
+          category,
+          title,
+          subtitle,
+          date,
+          read
+        );
+
+        card.appendChild(cardContent);
+
+        card.addEventListener('click', () => {
+          apriArticolo(article);
+        });
+
+        articlesContainer.appendChild(card);
+      });
+    }
+
+    caricaArticoli();
+
+  </script>
+
+</body>
+</html>

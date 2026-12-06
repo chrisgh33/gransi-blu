@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#02287d">
+  <title>Gransi Blu | Gestione Rosa</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .rosa-admin {
+      max-width: 900px;
+      margin: 35px auto;
+      padding: 20px;
+      color: white;
+    }
+
+    .rosa-admin h1 {
+      color: #38aefb;
+      font-family: 'Antonio', sans-serif;
+      font-style: italic;
+      font-size: 40px;
+      text-align: center;
+    }
+
+    .form-giocatore {
+      background: #02287d;
+      border: 2px solid #38aefb;
+      padding: 22px;
+      margin-bottom: 30px;
+    }
+
+    .form-giocatore label {
+      display: block;
+      color: #38aefb;
+      margin: 15px 0 7px;
+    }
+
+    .form-giocatore input,
+    .form-giocatore select {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      border: 1px solid #38aefb;
+    }
+
+    .form-giocatore button,
+    .giocatore-admin button {
+      border: none;
+      padding: 11px 15px;
+      margin-top: 15px;
+      background: #38aefb;
+      color: white;
+      font-family: 'Antonio', sans-serif;
+      font-size: 17px;
+      font-style: italic;
+      cursor: pointer;
+    }
+
+    .selezione-foto {
+      border: 2px dashed #38aefb;
+      padding: 18px;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .selezione-foto input {
+      border: none;
+      color: white;
+      padding: 10px 0;
+    }
+
+    #foto-anteprima {
+      display: none;
+      width: 125px;
+      height: 125px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #38aefb;
+      margin: 15px auto 5px;
+    }
+
+    .giocatore-admin {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #02287d;
+      border-left: 4px solid #38aefb;
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+
+    .giocatore-admin p {
+      margin-bottom: 0;
+      color: #38aefb;
+    }
+
+    .giocatore-admin .elimina {
+      background: #c62828;
+    }
+
+    .foto-giocatore-admin {
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #38aefb;
+    }
+
+    #messaggio {
+      text-align: center;
+      margin: 15px 0;
+      color: #38aefb;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 600px) {
+      .giocatore-admin {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .giocatore-admin button {
+        width: 100%;
+        margin-top: 5px;
+      }
+
+      .foto-giocatore-admin {
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="admin.html">TORNA ALL'ADMIN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="rosa-admin">
+    <h1>GESTIONE ROSA</h1>
+    <p style="text-align:center;">GRANSI BLU · PANNELLO RISERVATO</p>
+
+    <form id="form-giocatore" class="form-giocatore">
+      <input type="hidden" id="id-giocatore">
+
+      <h2>AGGIUNGI / MODIFICA GIOCATORE</h2>
+
+      <label for="numero">NUMERO MAGLIA</label>
+      <input type="number" id="numero" min="0" required>
+
+      <label for="nome">NOME</label>
+      <input type="text" id="nome" required>
+
+      <label for="cognome">COGNOME</label>
+      <input type="text" id="cognome" required>
+
+      <label for="ruolo">RUOLO</label>
+      <select id="ruolo" required>
+        <option value="">Seleziona ruolo</option>
+        <option value="Portiere">Portiere</option>
+        <option value="Difensore">Difensore</option>
+        <option value="Centrocampista">Centrocampista</option>
+        <option value="Attaccante">Attaccante</option>
+      </select>
+
+      <label for="foto-file">FOTOGRAFIA DEL GIOCATORE</label>
+
+      <div class="selezione-foto">
+        <p>Seleziona una foto dal tuo dispositivo</p>
+        <input
+          type="file"
+          id="foto-file"
+          accept="image/jpeg,image/png,image/webp"
+        >
+        <img id="foto-anteprima" alt="Anteprima fotografia">
+        <p style="color:#38aefb; font-size:13px;">
+          Formati JPG, PNG e WEBP · Massimo 5 MB
+        </p>
+      </div>
+
+      <button type="submit">SALVA GIOCATORE</button>
+      <button type="button" id="nuovo-giocatore">NUOVO GIOCATORE</button>
+    </form>
+
+    <div id="messaggio"></div>
+
+    <h2>ROSA ATTUALE</h2>
+    <div id="lista-giocatori"></div>
+  </main>
+
+  <script type="module" src="js/gestione-rosa.js"></script>
+</body>
+</html>

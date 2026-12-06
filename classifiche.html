@@ -1,0 +1,493 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#02287d">
+  <title>Gransi Blu | Classifica</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .classifica-navigazione {
+      padding: 18px 8% 0;
+      background: transparent;
+    }
+
+    .classifica-navigazione .torna {
+      display: inline-block;
+      color: #38aefb;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 0;
+      transition: color .25s ease;
+    }
+
+    .classifica-navigazione .torna:hover {
+      color: white;
+    }
+
+    .classifica-pagina {
+      padding: 45px 8% 80px;
+    }
+
+    .classifica-titolo {
+      font-size: clamp(55px, 9vw, 100px);
+      line-height: .95;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .classifica-titolo span {
+      color: var(--azzurro);
+    }
+
+    .classifica-stagione {
+      font-size: 21px;
+      letter-spacing: 3px;
+      color: var(--azzurro);
+      font-weight: 700;
+      margin-bottom: 45px;
+    }
+
+    .classifica-intestazione {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .classifica-intestazione h2 {
+      font-size: 32px;
+      text-transform: uppercase;
+    }
+
+    .classifica-intestazione p {
+      font-size: 17px;
+      color: var(--azzurro);
+      font-weight: 700;
+    }
+
+    .classifica-scroll {
+      width: 100%;
+      overflow-x: auto;
+      background: #06358f;
+      border: 1px solid rgba(255,255,255,.15);
+      border-bottom: 6px solid var(--azzurro);
+    }
+
+    .classifica-tabella {
+      width: 100%;
+      min-width: 780px;
+      border-collapse: collapse;
+      color: white;
+      text-align: center;
+      font-size: 18px;
+      font-style: italic;
+    }
+
+    .classifica-tabella th {
+      background: #011d5c;
+      color: var(--azzurro);
+      padding: 17px 10px;
+      font-size: 16px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .classifica-tabella td {
+      padding: 14px 10px;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+
+    .classifica-tabella tbody tr:nth-child(even) {
+      background: rgba(255,255,255,.045);
+    }
+
+    .classifica-tabella tbody tr:hover {
+      background: rgba(255,255,255,.09);
+    }
+
+    .classifica-tabella .posizione {
+      font-weight: 700;
+      color: white;
+      width: 55px;
+    }
+
+    .classifica-tabella .nome-squadra {
+      text-align: left;
+      font-weight: 700;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .classifica-tabella .punti {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .logo-squadra {
+      display: inline-block;
+      width: 38px;
+      height: 38px;
+      margin-right: 10px;
+      vertical-align: middle;
+      object-fit: contain;
+      object-position: center;
+      background: transparent;
+      border-radius: 0;
+      padding: 0;
+    }
+
+    .logo-mancante {
+      display: inline-flex;
+      width: 38px;
+      height: 38px;
+      margin-right: 10px;
+      vertical-align: middle;
+      align-items: center;
+      justify-content: center;
+      color: #38aefb;
+      font-size: 11px;
+      background: rgba(255,255,255,.1);
+    }
+
+    .classifica-tabella tr.acqua td:first-child {
+      border-left: 6px solid #38aefb;
+    }
+
+    .classifica-tabella tr.terra td:first-child {
+      border-left: 6px solid #b6a0ff;
+    }
+
+    .classifica-tabella tr.gransi {
+      background: rgba(56,174,251,.20) !important;
+      outline: 2px solid #38aefb;
+      outline-offset: -2px;
+    }
+
+    .classifica-tabella tr.gransi td {
+      font-weight: 700;
+    }
+
+    .classifica-tabella tr.gransi .nome-squadra,
+    .classifica-tabella tr.gransi .punti {
+      color: #38aefb;
+    }
+
+    .classifica-zone {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      margin-top: 20px;
+      font-size: 15px;
+    }
+
+    .classifica-zone-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .classifica-zone-colore {
+      width: 5px;
+      height: 23px;
+      border-radius: 3px;
+      background: #38aefb;
+      flex-shrink: 0;
+    }
+
+    .classifica-zone-colore.terra {
+      background: #b6a0ff;
+    }
+
+    .classifica-legenda {
+      margin-top: 28px;
+      font-size: 16px;
+      line-height: 1.9;
+      color: white;
+    }
+
+    .classifica-legenda strong {
+      color: var(--azzurro);
+    }
+
+    .classifica-nota {
+      margin-top: 25px;
+      padding: 20px;
+      background: #06358f;
+      color: white;
+      border-left: 5px solid var(--azzurro);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .classifica-aggiornamento {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 14px;
+      opacity: .75;
+    }
+
+    .classifica-caricamento {
+      padding: 30px;
+      text-align: center;
+      color: white;
+    }
+
+    @media (max-width: 750px) {
+      .classifica-navigazione {
+        padding: 16px 5% 0;
+      }
+
+      .classifica-pagina {
+        padding: 35px 5% 60px;
+      }
+
+      .classifica-stagione {
+        font-size: 17px;
+        margin-bottom: 32px;
+      }
+
+      .classifica-intestazione h2 {
+        font-size: 26px;
+      }
+
+      .classifica-zone {
+        gap: 14px;
+        font-size: 13px;
+      }
+
+      .classifica-legenda {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <img src="images/logo.png" alt="Gransi Blu">
+    </a>
+  </header>
+
+  <div class="classifica-navigazione">
+    <a href="index.html" class="torna">← INDIETRO</a>
+  </div>
+
+  <main class="classifica-pagina">
+    <h1 class="classifica-titolo">LA <span>CLASSIFICA</span></h1>
+
+    <p class="classifica-stagione">
+      VENEZIA LEAGUE · 2026/2027
+    </p>
+
+    <section>
+      <div class="classifica-intestazione">
+        <h2>Campionato</h2>
+        <p>CLASSIFICA GENERALE</p>
+      </div>
+
+      <div class="classifica-scroll">
+        <table class="classifica-tabella">
+          <thead>
+            <tr>
+              <th>POS</th>
+              <th>SQUADRA</th>
+              <th>G</th>
+              <th>V</th>
+              <th>N</th>
+              <th>P</th>
+              <th>GF</th>
+              <th>GS</th>
+              <th>DR</th>
+              <th>PTI</th>
+            </tr>
+          </thead>
+
+          <tbody id="corpo-classifica">
+            <tr>
+              <td colspan="10" class="classifica-caricamento">
+                Caricamento classifica...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="classifica-zone">
+        <div class="classifica-zone-item">
+          <span class="classifica-zone-colore"></span>
+          <span>TORNEO DI ACQUA · 1°–4° POSTO</span>
+        </div>
+
+        <div class="classifica-zone-item">
+          <span class="classifica-zone-colore terra"></span>
+          <span>TORNEO DI TERRA · 5°–10° POSTO</span>
+        </div>
+      </div>
+
+      <div class="classifica-legenda">
+        <strong>G</strong> Giocate ·
+        <strong>V</strong> Vittorie ·
+        <strong>N</strong> Pareggi ·
+        <strong>P</strong> Sconfitte<br>
+
+        <strong>GF</strong> Gol fatti ·
+        <strong>GS</strong> Gol subiti ·
+        <strong>DR</strong> Differenza reti ·
+        <strong>PTI</strong> Punti
+      </div>
+
+      <div class="classifica-nota" id="nota-classifica">
+        Classifica ufficiale Venezia League.
+      </div>
+
+      <p class="classifica-aggiornamento">
+        GRANSI BLU · VENEZIA LEAGUE
+      </p>
+    </section>
+  </main>
+
+  <script type="module">
+    import { supabase } from './js/supabase.js';
+
+    const corpo = document.getElementById('corpo-classifica');
+    const nota = document.getElementById('nota-classifica');
+
+    function escapeHTML(testo) {
+      return String(testo ?? '').replace(/[&<>"']/g, carattere => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      })[carattere]);
+    }
+
+    async function caricaClassifica() {
+      const { data: classifica, error: erroreClassifica } = await supabase
+        .from('league_standings')
+        .select('*')
+        .order('position', { ascending: true });
+
+      if (erroreClassifica) {
+        mostraErrore(erroreClassifica.message);
+        return;
+      }
+
+      const { data: squadre, error: erroreSquadre } = await supabase
+        .from('league_teams')
+        .select('id, name, logo_url');
+
+      if (erroreSquadre) {
+        mostraErrore(erroreSquadre.message);
+        return;
+      }
+
+      const mappaSquadre = new Map(
+        (squadre || []).map(squadra => [
+          String(squadra.id),
+          squadra
+        ])
+      );
+
+      if (!classifica || classifica.length === 0) {
+        corpo.innerHTML = `
+          <tr>
+            <td colspan="10" class="classifica-caricamento">
+              La classifica non è ancora stata inserita.
+            </td>
+          </tr>
+        `;
+
+        nota.textContent = 'La classifica verrà aggiornata dal pannello amministratore.';
+        return;
+      }
+
+      corpo.innerHTML = '';
+
+      classifica.forEach(riga => {
+        const squadraCollegata = riga.team_id
+          ? mappaSquadre.get(String(riga.team_id))
+          : null;
+
+        const nome = squadraCollegata?.name || riga.team_name || 'Squadra';
+        const logo = squadraCollegata?.logo_url || riga.logo_url || '';
+
+        const posizione = Number(riga.position) || 0;
+        const giocate = Number(riga.played) || 0;
+        const vittorie = Number(riga.wins) || 0;
+        const pareggi = Number(riga.draws) || 0;
+        const sconfitte = Number(riga.losses) || 0;
+        const golFatti = Number(riga.goals_for) || 0;
+        const golSubiti = Number(riga.goals_against) || 0;
+        const punti = Number(riga.points) || 0;
+
+        const differenza = golFatti - golSubiti;
+        const isGransi = nome.trim().toLowerCase() === 'gransi blu';
+
+        const tr = document.createElement('tr');
+
+        if (posizione <= 4) {
+          tr.classList.add('acqua');
+        } else if (posizione <= 10) {
+          tr.classList.add('terra');
+        }
+
+        if (isGransi) {
+          tr.classList.add('gransi');
+        }
+
+        const logoHTML = logo
+          ? `<img
+                class="logo-squadra"
+                src="${escapeHTML(logo)}"
+                alt="Logo ${escapeHTML(nome)}"
+                loading="lazy"
+                onerror="this.replaceWith(Object.assign(document.createElement('span'), {
+                  className: 'logo-mancante',
+                  textContent: 'LOGO'
+                }))"
+             >`
+          : `<span class="logo-mancante">LOGO</span>`;
+
+        tr.innerHTML = `
+          <td class="posizione">${posizione}</td>
+          <td class="nome-squadra">${logoHTML}${escapeHTML(nome)}</td>
+          <td>${giocate}</td>
+          <td>${vittorie}</td>
+          <td>${pareggi}</td>
+          <td>${sconfitte}</td>
+          <td>${golFatti}</td>
+          <td>${golSubiti}</td>
+          <td>${differenza > 0 ? '+' : ''}${differenza}</td>
+          <td class="punti">${punti}</td>
+        `;
+
+        corpo.appendChild(tr);
+      });
+
+      nota.textContent = 'Classifica aggiornata manualmente dalla direzione del campionato.';
+    }
+
+    function mostraErrore(messaggio) {
+      corpo.innerHTML = `
+        <tr>
+          <td colspan="10" class="classifica-caricamento">
+            Errore classifica: ${escapeHTML(messaggio)}
+          </td>
+        </tr>
+      `;
+    }
+
+    await caricaClassifica();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#011b55">
+  <meta name="description" content="I Matchday Vlog ufficiali dei Gransi Blu.">
+
+  <title>Matchday Vlog | Gransi Blu</title>
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .vlog-page {
+      min-height: 100vh;
+      background: #011b55;
+      color: #fff;
+    }
+
+    /* NAVIGAZIONE INTERNA */
+
+    .vlog-navigazione {
+      padding: 18px 7% 0;
+      background: transparent;
+    }
+
+    .vlog-back {
+      display: inline-block;
+      color: #38aefb;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 700;
+      transition: color .2s;
+    }
+
+    .vlog-back:hover {
+      color: #fff;
+    }
+
+    /* HERO */
+
+    .vlog-hero {
+      padding: 85px 7% 55px;
+      background: linear-gradient(135deg, #02287d, #011b55);
+      border-bottom: 1px solid rgba(56,174,251,.25);
+    }
+
+    .vlog-kicker {
+      color: #38aefb;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+
+    .vlog-hero h1 {
+      font-size: clamp(55px, 9vw, 115px);
+      line-height: .9;
+      margin: 20px 0;
+      font-weight: 700;
+    }
+
+    .vlog-hero h1 span {
+      color: #38aefb;
+    }
+
+    .vlog-hero p {
+      max-width: 500px;
+      color: rgba(255,255,255,.75);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    /* CONTENUTO */
+
+    .vlog-content {
+      padding: 65px 7% 90px;
+    }
+
+    .vlog-section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 35px;
+    }
+
+    .vlog-section-heading h2 {
+      font-size: clamp(27px, 4vw, 42px);
+      margin: 0;
+    }
+
+    .vlog-section-heading h2 span {
+      color: #38aefb;
+    }
+
+    .vlog-count {
+      color: #38aefb;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .vlog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 25px;
+      align-items: start;
+    }
+
+    .vlog-card {
+      background: #02287d;
+      border: 1px solid rgba(56,174,251,.3);
+      padding: 15px;
+      min-width: 0;
+      transition: transform .25s, border-color .25s;
+    }
+
+    .vlog-card:hover {
+      transform: translateY(-5px);
+      border-color: #38aefb;
+    }
+
+    .vlog-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      gap: 10px;
+    }
+
+    .vlog-number {
+      color: #38aefb;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .vlog-tag {
+      color: rgba(255,255,255,.6);
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    .vlog-embed {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+      background: #011b55;
+    }
+
+    .vlog-embed .instagram-media {
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      margin: 0 auto !important;
+    }
+
+    .vlog-card-footer {
+      margin-top: 15px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,.15);
+      color: rgba(255,255,255,.65);
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    /* FOOTER */
+
+    .vlog-bottom {
+      padding: 25px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      border-top: 1px solid rgba(255,255,255,.15);
+      color: rgba(255,255,255,.6);
+      font-size: 11px;
+      letter-spacing: 1.5px;
+    }
+
+    .vlog-bottom a {
+      color: #38aefb;
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .vlog-bottom a:hover {
+      color: #fff;
+    }
+
+    @media (max-width: 900px) {
+      .vlog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .vlog-navigazione {
+        padding: 18px 5% 0;
+      }
+
+      .vlog-hero {
+        padding: 65px 5% 45px;
+      }
+
+      .vlog-content {
+        padding: 50px 5% 65px;
+      }
+
+      .vlog-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .vlog-section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .vlog-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body class="vlog-page">
+
+  <!-- HEADER: SOLO LOGO -->
+
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <img src="images/logo.png" alt="Gransi Blu">
+    </a>
+  </header>
+
+  <!-- PULSANTE INDIETRO FUORI DALLA BARRA -->
+
+  <div class="vlog-navigazione">
+    <a href="index.html#venezia-league" class="vlog-back">
+      ← INDIETRO
+    </a>
+  </div>
+
+  <main>
+
+    <section class="vlog-hero">
+      <span class="vlog-kicker">GRANSI BLU · VENEZIA LEAGUE</span>
+
+      <h1>
+        MATCHDAY<br>
+        <span>VLOG.</span>
+      </h1>
+
+      <p>
+        Non soltanto quello che succede in campo.
+        L'attesa, lo spogliatoio, le emozioni,
+        gli amici e tutto quello che rende speciale
+        il giorno della partita.
+      </p>
+    </section>
+
+    <section class="vlog-content">
+
+      <div class="vlog-section-heading">
+        <h2>I NOSTRI <span>VLOG.</span></h2>
+        <span class="vlog-count">03 EPISODI</span>
+      </div>
+
+      <div class="vlog-grid">
+
+        <!-- MATCHDAY VLOG 01 -->
+
+        <article class="vlog-card">
+          <div class="vlog-card-header">
+            <span class="vlog-number">MD 01 / GRANSI BLU - REAL MESTRE</span>
+            <span class="vlog-tag">GRANSI BLU</span>
+          </div>
+
+          <div class="vlog-embed">
+            <blockquote
+              class="instagram-media"
+              data-instgrm-permalink="https://www.instagram.com/reel/DfHSQB7ILy5/"
+              data-instgrm-version="14">
+            </blockquote>
+          </div>
+
+          <div class="vlog-card-footer">
+            MATCHDAY VLOG · GRANSI BLU
+          </div>
+        </article>
+
+        <!-- MATCHDAY VLOG 02 -->
+
+        <article class="vlog-card">
+          <div class="vlog-card-header">
+            <span class="vlog-number">MD 02 / GRANSI BLU - MAGOGHE</span>
+            <span class="vlog-tag">GRANSI BLU</span>
+          </div>
+
+          <div class="vlog-embed">
+            <blockquote
+              class="instagram-media"
+              data-instgrm-permalink="https://www.instagram.com/reel/Dfmy9RQoY4n/"
+              data-instgrm-version="14">
+            </blockquote>
+          </div>
+
+          <div class="vlog-card-footer">
+            MATCHDAY VLOG · GRANSI BLU
+          </div>
+        </article>
+
+        <!-- MATCHDAY VLOG 03 -->
+
+        <article class="vlog-card">
+          <div class="vlog-card-header">
+            <span class="vlog-number">MD 03 / GRANSIBLU CASTELLANI</span>
+            <span class="vlog-tag">GRANSI BLU</span>
+          </div>
+
+          <div class="vlog-embed">
+            <blockquote
+              class="instagram-media"
+              data-instgrm-permalink="https://www.instagram.com/reel/DgMzDGmIsbl/"
+              data-instgrm-version="14">
+            </blockquote>
+          </div>
+
+          <div class="vlog-card-footer">
+            MATCHDAY VLOG · GRANSI BLU
+          </div>
+        </article>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="vlog-bottom">
+    <span>GRANSI BLU · VINCERE TUTTO</span>
+    <span>VENEZIA LEAGUE · MATCHDAY VLOG</span>
+    <a href="index.html">TORNA ALLA HOME ↑</a>
+  </footer>
+
+  <!-- EMBED INSTAGRAM -->
+
+  <script async src="https://www.instagram.com/embed.js"></script>
+
+</body>
+</html>

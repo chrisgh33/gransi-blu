@@ -1,0 +1,1055 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#02287d">
+  <title>Storia dei Gransi | Gransi Blu</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* HEADER INTERNO: SOLO LOGO */
+    .site-header {
+      min-height: 82px;
+      padding: 10px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      background: #011b55;
+      border-bottom: 1px solid rgba(255,255,255,.15);
+      position: relative;
+      z-index: 10;
+      box-sizing: border-box;
+    }
+
+    .site-header .brand {
+      display: flex;
+      align-items: center;
+      height: 58px;
+      width: auto;
+      max-width: 200px;
+    }
+
+    .site-header .brand img {
+      display: block;
+      width: auto;
+      height: 55px;
+      max-width: 190px;
+      object-fit: contain;
+    }
+
+    /* PULSANTE INDIETRO FUORI DALLA BARRA BLU */
+    .storia-navigazione {
+      padding: 18px 7% 0;
+      background: transparent;
+    }
+
+    .torna {
+      display: inline-block;
+      color: #38aefb;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 700;
+      transition: color .2s;
+    }
+
+    .torna:hover {
+      color: white;
+    }
+
+    .storia-hero {
+      background: #02287d;
+      padding: 65px 7%;
+      border-bottom: 4px solid #38aefb;
+    }
+
+    .storia-hero h1 {
+      font-family: 'Antonio', sans-serif;
+      font-size: clamp(55px, 9vw, 110px);
+      font-style: italic;
+      line-height: .95;
+      color: white;
+      text-transform: uppercase;
+    }
+
+    .storia-hero h1 span {
+      color: #38aefb;
+    }
+
+    .storia-hero p {
+      color: white;
+      font-size: 20px;
+      margin-top: 20px;
+    }
+
+    .storia-intro {
+      background: #02287d;
+      padding: 30px 7% 35px;
+      border-bottom: 4px solid #38aefb;
+    }
+
+    .storia-intro p {
+      max-width: 1500px;
+      margin: 0 auto;
+      color: white;
+      font-family: 'Antonio', sans-serif;
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: center;
+    }
+
+    .storia-contenuto {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 40px 7% 80px;
+    }
+
+    .storia-titolo {
+      font-family: 'Antonio', sans-serif;
+      font-size: 38px;
+      color: white;
+      text-transform: uppercase;
+      margin: 0 0 30px;
+      padding: 0;
+      border: none;
+    }
+
+    .storia-griglia {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .storia-card {
+      background: white;
+      border-bottom: 5px solid #38aefb;
+      box-shadow: 0 5px 18px rgba(0,0,0,.10);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .storia-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 9px 24px rgba(0,0,0,.16);
+    }
+
+    .storia-card-immagine {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      display: block;
+      background: #e8f1fa;
+    }
+
+    .storia-card-senza-immagine {
+      height: 100px;
+      background: #02287d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #38aefb;
+      font-family: 'Antonio', sans-serif;
+      font-size: 32px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .storia-card-contenuto {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .storia-card-data {
+      color: #168bd5;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .storia-card h3 {
+      font-family: 'Antonio', sans-serif;
+      font-size: 24px;
+      line-height: 1.15;
+      color: #02287d;
+      text-transform: uppercase;
+      margin: 0 0 9px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .storia-card-descrizione {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #333;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      min-width: 0;
+    }
+
+    .storia-card-apri {
+      color: #168bd5;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-top: auto;
+      padding-top: 14px;
+    }
+
+    .storia-messaggio {
+      padding: 35px 20px;
+      background: #f0f6fc;
+      border-left: 5px solid #38aefb;
+      text-align: center;
+      grid-column: 1 / -1;
+    }
+
+    .storia-messaggio h3 {
+      color: #02287d;
+      font-family: 'Antonio', sans-serif;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .storia-messaggio p {
+      font-size: 16px;
+      line-height: 1.5;
+      color: #222;
+    }
+
+    /* FINESTRA ARTICOLO */
+
+    .storia-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0,0,0,.78);
+      padding: 25px;
+      overflow-y: auto;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .storia-overlay.aperto {
+      display: flex;
+    }
+
+    .storia-articolo {
+      position: relative;
+      width: 100%;
+      max-width: 850px;
+      min-width: 0;
+      background: white;
+      margin: auto;
+      border-bottom: 6px solid #38aefb;
+      box-shadow: 0 10px 40px rgba(0,0,0,.3);
+      overflow: hidden;
+    }
+
+    .storia-chiudi {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 10;
+      width: 40px;
+      height: 40px;
+      border: none;
+      border-radius: 50%;
+      background: #02287d;
+      color: white;
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    /* GALLERIA FOTOGRAFICA */
+
+    .storia-galleria {
+      position: relative;
+      width: 100%;
+      background: #06152d;
+      overflow: hidden;
+      display: none;
+    }
+
+    .storia-galleria-track {
+      display: flex;
+      width: 100%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .storia-galleria-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .storia-galleria-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      min-width: 100%;
+      height: 420px;
+      scroll-snap-align: start;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #06152d;
+    }
+
+    .storia-galleria-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .storia-galleria-freccia {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(2,40,125,.85);
+      color: white;
+      font-size: 25px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: .2s;
+    }
+
+    .storia-galleria-freccia:hover {
+      background: #38aefb;
+      color: #02287d;
+    }
+
+    .storia-galleria-precedente {
+      left: 12px;
+    }
+
+    .storia-galleria-successiva {
+      right: 12px;
+    }
+
+    .storia-galleria-indicatori {
+      position: absolute;
+      bottom: 12px;
+      left: 0;
+      right: 0;
+      z-index: 4;
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      pointer-events: none;
+    }
+
+    .storia-galleria-pallino {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.5);
+      border: none;
+      padding: 0;
+      transition: .2s;
+    }
+
+    .storia-galleria-pallino.attivo {
+      background: #38aefb;
+      transform: scale(1.25);
+    }
+
+    .storia-galleria-contatore {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 4;
+      background: rgba(2,40,125,.85);
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 7px 10px;
+      border-radius: 20px;
+    }
+
+    .storia-articolo-corpo {
+      padding: 30px;
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      box-sizing: border-box;
+    }
+
+    .storia-articolo-data {
+      color: #168bd5;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+    }
+
+    .storia-articolo-titolo {
+      font-family: 'Antonio', sans-serif;
+      font-size: clamp(30px, 5vw, 45px);
+      line-height: 1.1;
+      color: #02287d;
+      text-transform: uppercase;
+      margin: 0 0 20px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .storia-articolo-testo {
+      color: #222;
+      font-size: 17px;
+      line-height: 1.75;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    .torna-home {
+      display: inline-block;
+      margin-top: 40px;
+      padding: 14px 25px;
+      background: #02287d;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      border-bottom: 4px solid #38aefb;
+      transition: .2s;
+    }
+
+    .torna-home:hover {
+      background: #38aefb;
+    }
+
+    @media (max-width: 1000px) {
+      .storia-griglia {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .site-header {
+        min-height: 72px;
+        padding: 8px 6%;
+      }
+
+      .site-header .brand {
+        height: 52px;
+      }
+
+      .site-header .brand img {
+        height: 49px;
+      }
+
+      .storia-navigazione {
+        padding: 16px 6% 0;
+      }
+
+      .storia-hero {
+        padding: 45px 6%;
+      }
+
+      .storia-intro {
+        padding: 25px 6% 30px;
+      }
+
+      .storia-intro p {
+        font-size: 25px;
+      }
+
+      .storia-contenuto {
+        padding: 30px 18px 60px;
+      }
+
+      .storia-titolo {
+        font-size: 32px;
+      }
+
+      .storia-griglia {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .storia-card-immagine {
+        height: 190px;
+      }
+
+      .storia-card-contenuto {
+        padding: 14px 16px;
+      }
+
+      .storia-overlay {
+        padding: 12px;
+      }
+
+      .storia-articolo-corpo {
+        padding: 22px 18px;
+      }
+
+      .storia-articolo-testo {
+        font-size: 15px;
+      }
+
+      .storia-galleria-slide {
+        height: 280px;
+      }
+
+      .storia-galleria-freccia {
+        width: 35px;
+        height: 35px;
+        font-size: 21px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- BARRA BLU: SOLO LOGO -->
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <img src="images/logo.png" alt="Gransi Blu">
+    </a>
+  </header>
+
+  <!-- PULSANTE INDIETRO: FUORI DALLA BARRA BLU -->
+  <div class="storia-navigazione">
+    <a href="index.html" class="torna">← INDIETRO</a>
+  </div>
+
+  <main>
+
+    <section class="storia-hero">
+      <h1>LA STORIA <span>DEI GRANSI</span></h1>
+      <p>UN PERCORSO FATTO DI PASSIONE, AMICIZIA E CALCIO</p>
+    </section>
+
+    <section class="storia-intro">
+      <p>
+        Ogni squadra ha una storia da raccontare.
+        Quella dei Gransi Blu è fatta di persone, partite,
+        sacrifici, vittorie, sconfitte e amicizie.
+        Un percorso che continua a scriversi stagione dopo stagione.
+      </p>
+    </section>
+
+    <section class="storia-contenuto">
+
+      <h2 class="storia-titolo">IL NOSTRO PERCORSO</h2>
+
+      <div class="storia-griglia" id="storiaGriglia">
+
+        <div class="storia-messaggio">
+          <p>Caricamento della storia dei Gransi Blu...</p>
+        </div>
+
+      </div>
+
+      <a href="index.html" class="torna-home">← TORNA ALLA HOME</a>
+
+    </section>
+
+  </main>
+
+  <!-- FINESTRA ARTICOLO COMPLETO -->
+
+  <div class="storia-overlay" id="storiaOverlay">
+
+    <article class="storia-articolo">
+
+      <button class="storia-chiudi" id="storiaChiudi" aria-label="Chiudi">×</button>
+
+      <!-- GALLERIA FOTO -->
+
+      <div class="storia-galleria" id="storiaGalleria">
+
+        <div class="storia-galleria-track" id="storiaGalleriaTrack"></div>
+
+        <div class="storia-galleria-contatore" id="storiaGalleriaContatore">
+          1 / 1
+        </div>
+
+        <button
+          type="button"
+          class="storia-galleria-freccia storia-galleria-precedente"
+          id="storiaFotoPrecedente"
+          aria-label="Fotografia precedente"
+        >‹</button>
+
+        <button
+          type="button"
+          class="storia-galleria-freccia storia-galleria-successiva"
+          id="storiaFotoSuccessiva"
+          aria-label="Fotografia successiva"
+        >›</button>
+
+        <div
+          class="storia-galleria-indicatori"
+          id="storiaGalleriaIndicatori"
+        ></div>
+
+      </div>
+
+      <div class="storia-articolo-corpo">
+
+        <div class="storia-articolo-data" id="storiaArticoloData"></div>
+
+        <h2 class="storia-articolo-titolo" id="storiaArticoloTitolo"></h2>
+
+        <div class="storia-articolo-testo" id="storiaArticoloTesto"></div>
+
+      </div>
+
+    </article>
+
+  </div>
+
+  <footer>
+    © 2026 GRANSI BLU · SITO UFFICIALE
+  </footer>
+
+  <script src="js/app.js"></script>
+
+  <script type="module">
+
+    import { supabase } from './js/supabase.js';
+
+    const TABLE = 'gb_history_events';
+    const PHOTO_TABLE = 'gb_history_event_photos';
+    const BUCKET = 'editorial-images';
+
+    const griglia = document.getElementById('storiaGriglia');
+    const overlay = document.getElementById('storiaOverlay');
+    const pulsanteChiudi = document.getElementById('storiaChiudi');
+
+    const articoloData = document.getElementById('storiaArticoloData');
+    const articoloTitolo = document.getElementById('storiaArticoloTitolo');
+    const articoloTesto = document.getElementById('storiaArticoloTesto');
+
+    const galleria = document.getElementById('storiaGalleria');
+    const galleriaTrack = document.getElementById('storiaGalleriaTrack');
+    const galleriaIndicatori = document.getElementById('storiaGalleriaIndicatori');
+    const galleriaContatore = document.getElementById('storiaGalleriaContatore');
+
+    const fotoPrecedente = document.getElementById('storiaFotoPrecedente');
+    const fotoSuccessiva = document.getElementById('storiaFotoSuccessiva');
+
+    let fotoCorrenti = [];
+    let indiceFotoCorrente = 0;
+
+    function formattaData(data) {
+      if (!data) return 'DATA NON INDICATA';
+
+      const parti = data.split('-');
+
+      if (parti.length !== 3) return data;
+
+      return `${parti[2]}/${parti[1]}/${parti[0]}`;
+    }
+
+    function urlImmagine(percorso) {
+      if (!percorso) return null;
+
+      const { data } = supabase.storage
+        .from(BUCKET)
+        .getPublicUrl(percorso);
+
+      return data.publicUrl;
+    }
+
+    function mostraMessaggio(titolo, testo) {
+
+      griglia.innerHTML = '';
+
+      const messaggio = document.createElement('div');
+      messaggio.className = 'storia-messaggio';
+
+      const heading = document.createElement('h3');
+      heading.textContent = titolo;
+
+      const paragrafo = document.createElement('p');
+      paragrafo.textContent = testo;
+
+      messaggio.append(heading, paragrafo);
+      griglia.appendChild(messaggio);
+    }
+
+    function aggiornaGalleria() {
+
+      if (!fotoCorrenti.length) return;
+
+      const larghezza = galleriaTrack.clientWidth;
+
+      if (!larghezza) return;
+
+      indiceFotoCorrente = Math.round(
+        galleriaTrack.scrollLeft / larghezza
+      );
+
+      indiceFotoCorrente = Math.max(
+        0,
+        Math.min(indiceFotoCorrente, fotoCorrenti.length - 1)
+      );
+
+      galleriaContatore.textContent =
+        `${indiceFotoCorrente + 1} / ${fotoCorrenti.length}`;
+
+      const pallini = galleriaIndicatori.querySelectorAll('.storia-galleria-pallino');
+
+      pallini.forEach((pallino, indice) => {
+        pallino.classList.toggle(
+          'attivo',
+          indice === indiceFotoCorrente
+        );
+      });
+
+      fotoPrecedente.style.display =
+        indiceFotoCorrente === 0 ? 'none' : 'flex';
+
+      fotoSuccessiva.style.display =
+        indiceFotoCorrente === fotoCorrenti.length - 1 ? 'none' : 'flex';
+    }
+
+    function vaiAllaFoto(indice) {
+
+      if (!fotoCorrenti.length) return;
+
+      indice = Math.max(
+        0,
+        Math.min(indice, fotoCorrenti.length - 1)
+      );
+
+      const slide = galleriaTrack.children[indice];
+
+      if (!slide) return;
+
+      galleriaTrack.scrollTo({
+        left: slide.offsetLeft,
+        behavior: 'smooth'
+      });
+
+      indiceFotoCorrente = indice;
+      aggiornaGalleria();
+    }
+
+    function creaGalleria(foto) {
+
+      fotoCorrenti = foto || [];
+      indiceFotoCorrente = 0;
+
+      galleriaTrack.innerHTML = '';
+      galleriaIndicatori.innerHTML = '';
+
+      if (!fotoCorrenti.length) {
+        galleria.style.display = 'none';
+        return;
+      }
+
+      galleria.style.display = 'block';
+
+      fotoCorrenti.forEach((fotoItem, indice) => {
+
+        const slide = document.createElement('div');
+        slide.className = 'storia-galleria-slide';
+
+        const immagine = document.createElement('img');
+        immagine.src = fotoItem.url;
+        immagine.alt = fotoItem.alt || 'Fotografia della storia dei Gransi Blu';
+        immagine.loading = indice === 0 ? 'eager' : 'lazy';
+
+        slide.appendChild(immagine);
+        galleriaTrack.appendChild(slide);
+
+        const pallino = document.createElement('span');
+        pallino.className = 'storia-galleria-pallino';
+
+        if (indice === 0) {
+          pallino.classList.add('attivo');
+        }
+
+        galleriaIndicatori.appendChild(pallino);
+      });
+
+      const mostraControlli = fotoCorrenti.length > 1;
+
+      fotoPrecedente.style.display = mostraControlli ? 'flex' : 'none';
+      fotoSuccessiva.style.display = mostraControlli ? 'flex' : 'none';
+      galleriaIndicatori.style.display = mostraControlli ? 'flex' : 'none';
+      galleriaContatore.style.display = mostraControlli ? 'block' : 'none';
+
+      galleriaTrack.scrollLeft = 0;
+
+      aggiornaGalleria();
+    }
+
+    async function apriArticolo(evento) {
+
+      articoloData.textContent = formattaData(evento.event_date);
+      articoloTitolo.textContent = evento.title || 'Senza titolo';
+      articoloTesto.textContent = evento.description || '';
+
+      // La fotografia originale viene inserita per prima.
+
+      const foto = [];
+
+      if (evento.image_path) {
+        foto.push({
+          url: urlImmagine(evento.image_path),
+          alt: evento.title || 'Storia dei Gransi Blu'
+        });
+      }
+
+      // Recuperiamo le fotografie aggiuntive dalla tabella Supabase.
+
+      try {
+
+        const { data: fotoAggiuntive, error } = await supabase
+          .from(PHOTO_TABLE)
+          .select('id, storage_path, file_name, sort_order')
+          .eq('event_id', evento.id)
+          .order('sort_order', { ascending: true });
+
+        if (error) {
+          throw error;
+        }
+
+        (fotoAggiuntive || []).forEach(fotoItem => {
+
+          foto.push({
+            url: urlImmagine(fotoItem.storage_path),
+            alt: fotoItem.file_name || evento.title || 'Fotografia della storia'
+          });
+
+        });
+
+      } catch (error) {
+
+        console.error('Errore caricamento fotografie aggiuntive:', error);
+
+      }
+
+      creaGalleria(foto);
+
+      overlay.classList.add('aperto');
+      document.body.style.overflow = 'hidden';
+
+      galleriaTrack.scrollLeft = 0;
+      aggiornaGalleria();
+    }
+
+    function chiudiArticolo() {
+
+      overlay.classList.remove('aperto');
+      document.body.style.overflow = '';
+
+      galleriaTrack.innerHTML = '';
+      galleriaIndicatori.innerHTML = '';
+
+      fotoCorrenti = [];
+      indiceFotoCorrente = 0;
+    }
+
+    pulsanteChiudi.addEventListener('click', chiudiArticolo);
+
+    overlay.addEventListener('click', (event) => {
+
+      if (event.target === overlay) {
+        chiudiArticolo();
+      }
+
+    });
+
+    document.addEventListener('keydown', (event) => {
+
+      if (!overlay.classList.contains('aperto')) return;
+
+      if (event.key === 'Escape') {
+        chiudiArticolo();
+      }
+
+      if (event.key === 'ArrowRight') {
+        vaiAllaFoto(indiceFotoCorrente + 1);
+      }
+
+      if (event.key === 'ArrowLeft') {
+        vaiAllaFoto(indiceFotoCorrente - 1);
+      }
+
+    });
+
+    fotoPrecedente.addEventListener('click', () => {
+      vaiAllaFoto(indiceFotoCorrente - 1);
+    });
+
+    fotoSuccessiva.addEventListener('click', () => {
+      vaiAllaFoto(indiceFotoCorrente + 1);
+    });
+
+    galleriaTrack.addEventListener('scroll', () => {
+      aggiornaGalleria();
+    });
+
+    window.addEventListener('resize', () => {
+      if (overlay.classList.contains('aperto')) {
+        vaiAllaFoto(indiceFotoCorrente);
+      }
+    });
+
+    async function caricaStoria() {
+
+      try {
+
+        const { data: eventi, error } = await supabase
+          .from(TABLE)
+          .select('id, event_date, title, description, image_path, image_thumb_path, published, sort_order, created_at')
+          .eq('published', true)
+          .order('sort_order', { ascending: true })
+          .order('event_date', { ascending: true, nullsFirst: false })
+          .order('created_at', { ascending: true });
+
+        if (error) {
+          throw error;
+        }
+
+        griglia.innerHTML = '';
+
+        if (!eventi || eventi.length === 0) {
+
+          mostraMessaggio(
+            'LA NOSTRA STORIA CONTINUA',
+            'Qui raccoglieremo le tappe più importanti della storia dei Gransi Blu: dalla nascita della squadra ai campionati, dai traguardi raggiunti ai momenti che non dimenticheremo.'
+          );
+
+          return;
+        }
+
+        eventi.forEach(evento => {
+
+          const card = document.createElement('article');
+          card.className = 'storia-card';
+          card.tabIndex = 0;
+          card.setAttribute('role', 'button');
+
+          card.setAttribute(
+            'aria-label',
+            `Apri ${evento.title || 'articolo'}`
+          );
+
+          const percorsoCopertina =
+            evento.image_thumb_path || evento.image_path;
+
+          if (percorsoCopertina) {
+
+            const immagine = document.createElement('img');
+
+            immagine.src = urlImmagine(percorsoCopertina);
+            immagine.alt = evento.title || 'Storia dei Gransi Blu';
+            immagine.className = 'storia-card-immagine';
+            immagine.loading = 'lazy';
+
+            card.appendChild(immagine);
+
+          } else {
+
+            const immagineVuota = document.createElement('div');
+            immagineVuota.className = 'storia-card-senza-immagine';
+            immagineVuota.textContent = 'GRANSI BLU';
+
+            card.appendChild(immagineVuota);
+
+          }
+
+          const contenuto = document.createElement('div');
+          contenuto.className = 'storia-card-contenuto';
+
+          const data = document.createElement('div');
+          data.className = 'storia-card-data';
+          data.textContent = formattaData(evento.event_date);
+
+          const titolo = document.createElement('h3');
+          titolo.textContent = evento.title || 'Senza titolo';
+
+          const descrizione = document.createElement('p');
+          descrizione.className = 'storia-card-descrizione';
+          descrizione.textContent = evento.description || '';
+
+          const apri = document.createElement('div');
+          apri.className = 'storia-card-apri';
+          apri.textContent = 'LEGGI LA STORIA →';
+
+          contenuto.append(
+            data,
+            titolo,
+            descrizione,
+            apri
+          );
+
+          card.appendChild(contenuto);
+
+          card.addEventListener('click', () => {
+            apriArticolo(evento);
+          });
+
+          card.addEventListener('keydown', (e) => {
+
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              apriArticolo(evento);
+            }
+
+          });
+
+          griglia.appendChild(card);
+
+        });
+
+      } catch (error) {
+
+        console.error('Errore caricamento storia:', error);
+
+        mostraMessaggio(
+          'ERRORE DI CARICAMENTO',
+          'Non è stato possibile caricare la storia dei Gransi Blu. Riprova più tardi.'
+        );
+
+      }
+
+    }
+
+    caricaStoria();
+
+  </script>
+
+</body>
+</html>

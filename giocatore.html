@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#011b55">
+  <title>Giocatore | Gransi Blu</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* PROFILO GIOCATORE */
+
+    .profilo {
+      max-width: 900px;
+      margin: 55px auto;
+      padding: 20px;
+    }
+
+    .torna {
+      display: inline-block;
+      color: #38aefb;
+      text-decoration: none;
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    .torna:hover {
+      color: white;
+    }
+
+    .profilo-header {
+      text-align: center;
+      padding: 35px 20px;
+      background: linear-gradient(135deg, #02287d, #0646a5);
+      border: 2px solid #38aefb;
+      border-radius: 18px;
+    }
+
+    .foto-profilo {
+      width: 190px;
+      height: 190px;
+      object-fit: cover;
+      border: 4px solid #38aefb;
+      border-radius: 50%;
+      background: white;
+      margin: 0 auto 20px;
+      display: block;
+    }
+
+    .numero {
+      font-size: 100px;
+      line-height: 1;
+      color: #38aefb;
+      font-weight: 700;
+    }
+
+    .nome {
+      font-size: clamp(32px, 7vw, 55px);
+      font-style: italic;
+      text-transform: uppercase;
+      margin: 15px 0 5px;
+    }
+
+    .sottotitolo {
+      color: #38aefb;
+      letter-spacing: 3px;
+    }
+
+    .titolo-statistiche {
+      margin: 40px 0 20px;
+      font-size: 30px;
+      font-style: italic;
+      color: #38aefb;
+    }
+
+    .statistiche {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .statistica {
+      background: #ffffff;
+      color: #02287d;
+      border-radius: 12px;
+      padding: 22px 10px;
+      text-align: center;
+    }
+
+    .statistica .valore {
+      display: block;
+      font-size: 38px;
+      font-weight: 700;
+    }
+
+    .statistica .etichetta {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .giallo .valore {
+      color: #c58b00;
+    }
+
+    .rosso .valore {
+      color: #d62828;
+    }
+
+    #messaggio {
+      text-align: center;
+      color: white;
+      margin: 20px 0;
+    }
+
+    @media (max-width: 450px) {
+      .profilo {
+        margin: 25px auto;
+        padding: 14px;
+      }
+
+      .numero {
+        font-size: 80px;
+      }
+
+      .foto-profilo {
+        width: 150px;
+        height: 150px;
+      }
+
+      .statistica {
+        padding: 18px 5px;
+      }
+
+      .statistica .valore {
+        font-size: 32px;
+      }
+
+      .statistica .etichetta {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER GRANSI BLU -->
+
+  <header class="site-header">
+
+    <a href="index.html" class="brand">
+      <img src="images/logo.png" alt="Gransi Blu">
+    </a>
+
+    <button
+      class="menu-apertura"
+      id="apri-menu"
+      type="button"
+      aria-label="Apri menu"
+      aria-expanded="false"
+      aria-controls="menu-laterale"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </header>
+
+  <!-- SFONDO MENU -->
+
+  <div class="menu-sfondo" id="menu-sfondo"></div>
+
+  <!-- MENU LATERALE -->
+
+  <nav class="menu-laterale" id="menu-laterale" aria-label="Menu principale">
+
+    <div class="menu-intestazione">
+      <div>GRANSI <span>BLU</span></div>
+
+      <button
+        class="menu-chiudi"
+        id="chiudi-menu"
+        type="button"
+        aria-label="Chiudi menu"
+      >
+        ×
+      </button>
+    </div>
+
+    <a href="index.html#news" class="menu-link">NEWS</a>
+    <a href="squadra.html" class="menu-link">SQUADRA</a>
+    <a href="partite.html" class="menu-link">PARTITE</a>
+    <a href="classifica.html" class="menu-link">CLASSIFICHE</a>
+    <a href="statistiche.html" class="menu-link">STATISTICHE</a>
+
+  </nav>
+
+  <!-- PROFILO GIOCATORE -->
+
+  <main class="profilo">
+
+    <a href="squadra.html" class="torna">
+      ← INDIETRO
+    </a>
+
+    <div id="messaggio">CARICAMENTO GIOCATORE...</div>
+
+    <section class="profilo-header" id="profilo-header" hidden>
+
+      <img
+        class="foto-profilo"
+        id="foto"
+        src="images/logo.png"
+        alt="Foto giocatore"
+      >
+
+      <div class="numero" id="numero"></div>
+      <h1 class="nome" id="nome"></h1>
+      <div class="sottotitolo" id="ruolo"></div>
+
+    </section>
+
+    <div id="contenuto-statistiche" hidden>
+
+      <h2 class="titolo-statistiche">STATISTICHE STAGIONALI</h2>
+
+      <section class="statistiche">
+
+        <div class="statistica">
+          <span class="valore" id="presenze">0</span>
+          <span class="etichetta">PRESENZE</span>
+        </div>
+
+        <div class="statistica">
+          <span class="valore" id="gol">0</span>
+          <span class="etichetta">GOL</span>
+        </div>
+
+        <div class="statistica">
+          <span class="valore" id="assist">0</span>
+          <span class="etichetta">ASSIST</span>
+        </div>
+
+        <div class="statistica">
+          <span class="valore" id="minuti">0'</span>
+          <span class="etichetta">MINUTI</span>
+        </div>
+
+        <div class="statistica giallo">
+          <span class="valore" id="gialli">0</span>
+          <span class="etichetta">🟨 CARTELLINI GIALLI</span>
+        </div>
+
+        <div class="statistica rosso">
+          <span class="valore" id="rossi">0</span>
+          <span class="etichetta">🟥 CARTELLINI ROSSI</span>
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- MENU JAVASCRIPT -->
+
+  <script>
+    const apriMenu = document.getElementById('apri-menu');
+    const chiudiMenu = document.getElementById('chiudi-menu');
+    const menuLaterale = document.getElementById('menu-laterale');
+    const menuSfondo = document.getElementById('menu-sfondo');
+
+    function apriMenuLaterale() {
+      menuLaterale.classList.add('aperto');
+      menuSfondo.classList.add('aperto');
+      document.body.classList.add('menu-bloccato');
+      apriMenu.setAttribute('aria-expanded', 'true');
+    }
+
+    function chiudiMenuLaterale() {
+      menuLaterale.classList.remove('aperto');
+      menuSfondo.classList.remove('aperto');
+      document.body.classList.remove('menu-bloccato');
+      apriMenu.setAttribute('aria-expanded', 'false');
+    }
+
+    apriMenu.addEventListener('click', apriMenuLaterale);
+    chiudiMenu.addEventListener('click', chiudiMenuLaterale);
+    menuSfondo.addEventListener('click', chiudiMenuLaterale);
+
+    document.querySelectorAll('.menu-link').forEach(link => {
+      link.addEventListener('click', chiudiMenuLaterale);
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        chiudiMenuLaterale();
+      }
+    });
+  </script>
+
+  <!-- DATI GIOCATORE E STATISTICHE SUPABASE -->
+
+  <script type="module">
+    import { supabase } from './js/supabase.js';
+
+    async function caricaGiocatore() {
+      const messaggio = document.getElementById('messaggio');
+
+      const id = new URLSearchParams(window.location.search).get('id');
+
+      if (!id) {
+        messaggio.textContent = 'GIOCATORE NON TROVATO.';
+        return;
+      }
+
+      const { data: giocatore, error } = await supabase
+        .from('players')
+        .select('id, shirt_number, first_name, last_name, role, photo_url')
+        .eq('id', id)
+        .eq('active', true)
+        .maybeSingle();
+
+      if (error) {
+        console.error(error);
+        messaggio.textContent = 'ERRORE: ' + error.message;
+        return;
+      }
+
+      if (!giocatore) {
+        messaggio.textContent = 'GIOCATORE NON TROVATO O NON ATTIVO.';
+        return;
+      }
+
+      const foto = document.getElementById('foto');
+
+      foto.src = giocatore.photo_url || 'images/logo.png';
+
+      foto.onerror = function () {
+        this.onerror = null;
+        this.src = 'images/logo.png';
+      };
+
+      document.getElementById('numero').textContent =
+        giocatore.shirt_number;
+
+      document.getElementById('nome').textContent =
+        `${giocatore.first_name} ${giocatore.last_name}`;
+
+      document.getElementById('ruolo').textContent =
+        `${giocatore.role.toUpperCase()} · VENEZIA LEAGUE`;
+
+      document.title =
+        `${giocatore.first_name} ${giocatore.last_name} | Gransi Blu`;
+
+      const { data: partite, error: errorePartite } = await supabase
+        .from('matches')
+        .select('id')
+        .eq('status', 'terminata');
+
+      if (errorePartite) {
+        console.error(errorePartite);
+        messaggio.textContent = 'ERRORE PARTITE: ' + errorePartite.message;
+        return;
+      }
+
+      const idPartite = (partite || []).map(partita => partita.id);
+
+      let presenze = 0;
+      let minuti = 0;
+      let gol = 0;
+      let assist = 0;
+      let gialli = 0;
+      let rossi = 0;
+
+      if (idPartite.length > 0) {
+
+        const { data: partecipazioni, error: errorePresenze } =
+          await supabase
+            .from('match_players')
+            .select('match_id, minutes_played')
+            .eq('player_id', id)
+            .in('match_id', idPartite);
+
+        if (errorePresenze) {
+          console.error(errorePresenze);
+          messaggio.textContent = 'ERRORE PRESENZE: ' + errorePresenze.message;
+          return;
+        }
+
+        (partecipazioni || []).forEach(partecipazione => {
+          const minutiGiocati =
+            Number(partecipazione.minutes_played) || 0;
+
+          if (minutiGiocati > 0) {
+            presenze++;
+            minuti += minutiGiocati;
+          }
+        });
+
+        const { data: eventi, error: erroreEventi } = await supabase
+          .from('match_events')
+          .select('event_type')
+          .eq('player_id', id)
+          .eq('team_side', 'gransi_blu')
+          .in('match_id', idPartite);
+
+        if (erroreEventi) {
+          console.error(erroreEventi);
+          messaggio.textContent = 'ERRORE EVENTI: ' + erroreEventi.message;
+          return;
+        }
+
+        (eventi || []).forEach(evento => {
+          switch (evento.event_type) {
+            case 'goal':
+              gol++;
+              break;
+
+            case 'assist':
+              assist++;
+              break;
+
+            case 'yellow_card':
+              gialli++;
+              break;
+
+            case 'red_card':
+              rossi++;
+              break;
+          }
+        });
+      }
+
+      document.getElementById('presenze').textContent = presenze;
+      document.getElementById('gol').textContent = gol;
+      document.getElementById('assist').textContent = assist;
+      document.getElementById('minuti').textContent = minuti + "'";
+      document.getElementById('gialli').textContent = gialli;
+      document.getElementById('rossi').textContent = rossi;
+
+      document.getElementById('profilo-header').hidden = false;
+      document.getElementById('contenuto-statistiche').hidden = false;
+
+      messaggio.textContent = '';
+    }
+
+    caricaGiocatore();
+  </script>
+
+</body>
+</html>

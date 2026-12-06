@@ -1,0 +1,1300 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#02287d">
+  <title>Gestione Galleria | Gransi Blu</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .gestione-galleria {
+      max-width: 1250px;
+      margin: 0 auto;
+      padding: 40px 6% 80px;
+    }
+
+    .torna-admin {
+      display: inline-block;
+      margin: 20px 6%;
+      padding: 12px 20px;
+      color: white;
+      border: 1px solid #38aefb;
+      text-decoration: none;
+      font-family: 'Antonio', sans-serif;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .torna-admin:hover {
+      background: #38aefb;
+      color: #02287d;
+    }
+
+    .intro-galleria {
+      margin: 25px 0 45px;
+    }
+
+    .intro-galleria h1 {
+      color: white;
+      font-family: 'Antonio', sans-serif;
+      font-size: clamp(55px, 8vw, 100px);
+      font-style: italic;
+      line-height: .95;
+      text-transform: uppercase;
+    }
+
+    .intro-galleria h1 span {
+      color: #38aefb;
+    }
+
+    .intro-galleria p {
+      margin-top: 15px;
+      color: #38aefb;
+      font-family: 'Antonio', sans-serif;
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .blocco-galleria {
+      margin-bottom: 35px;
+      padding: 30px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(56,174,251,.45);
+    }
+
+    .blocco-galleria h2 {
+      margin-bottom: 12px;
+      color: #38aefb;
+      font-family: 'Antonio', sans-serif;
+      font-size: 32px;
+      font-style: italic;
+      text-transform: uppercase;
+    }
+
+    .descrizione {
+      margin-bottom: 25px;
+      color: rgba(255,255,255,.8);
+      line-height: 1.6;
+    }
+
+    .form-caricamento {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 18px;
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .campo.intero {
+      grid-column: 1 / -1;
+    }
+
+    .campo label {
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .campo input {
+      width: 100%;
+      padding: 14px;
+      color: white;
+      background: rgba(0,0,0,.25);
+      border: 1px solid rgba(56,174,251,.6);
+      outline: none;
+      font: inherit;
+    }
+
+    .campo input:focus {
+      border-color: white;
+    }
+
+    .campo input[type="file"] {
+      cursor: pointer;
+    }
+
+    .campo input::file-selector-button {
+      margin-right: 12px;
+      padding: 8px 12px;
+      border: 0;
+      background: #38aefb;
+      color: #02287d;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .info-selezione {
+      margin-top: 10px;
+      padding: 14px;
+      color: #38aefb;
+      background: rgba(56,174,251,.08);
+      border: 1px dashed rgba(56,174,251,.5);
+      font-size: 14px;
+      line-height: 1.6;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+
+    .pulsante {
+      padding: 13px 18px;
+      border: none;
+      background: #38aefb;
+      color: #02287d;
+      font-family: 'Antonio', sans-serif;
+      font-size: 18px;
+      font-weight: bold;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .pulsante:hover {
+      background: white;
+    }
+
+    .pulsante:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+
+    .pulsante.secondario {
+      color: white;
+      background: transparent;
+      border: 1px solid #38aefb;
+    }
+
+    .pulsante.secondario:hover {
+      color: #02287d;
+      background: #38aefb;
+    }
+
+    .pulsante.danger {
+      color: #ff9999;
+      background: transparent;
+      border: 1px solid #ff7777;
+    }
+
+    .pulsante.danger:hover {
+      color: white;
+      background: #ff7777;
+    }
+
+    .messaggio {
+      display: none;
+      margin-top: 20px;
+      padding: 15px;
+      color: white;
+      border: 1px solid #38aefb;
+      line-height: 1.5;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+
+    .messaggio.visibile {
+      display: block;
+    }
+
+    .messaggio.errore {
+      border-color: #ff7777;
+    }
+
+    .lista-foto {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 25px;
+    }
+
+    .foto-card {
+      position: relative;
+      overflow: hidden;
+      background: rgba(0,0,0,.28);
+      border: 1px solid rgba(56,174,251,.4);
+    }
+
+    .foto-card.selezionata {
+      border: 2px solid #38aefb;
+      box-shadow: 0 0 12px rgba(56,174,251,.3);
+    }
+
+    .foto-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      background: #111;
+    }
+
+    .seleziona-foto {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 15px;
+      color: white;
+      background: rgba(56,174,251,.10);
+      border-bottom: 1px solid rgba(56,174,251,.3);
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .seleziona-foto input {
+      width: 19px;
+      height: 19px;
+      accent-color: #38aefb;
+      cursor: pointer;
+    }
+
+    .foto-dettagli {
+      padding: 15px;
+    }
+
+    .foto-dettagli h3 {
+      color: white;
+      font-family: 'Antonio', sans-serif;
+      font-size: 21px;
+      overflow-wrap: anywhere;
+    }
+
+    .foto-dettagli p {
+      margin-top: 5px;
+      color: rgba(255,255,255,.7);
+      font-size: 13px;
+    }
+
+    .stato-foto {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 6px 10px;
+      color: #ffbb55;
+      border: 1px solid #ffbb55;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .stato-foto.pubblicata {
+      border-color: #5bd58b;
+      color: #5bd58b;
+    }
+
+    .stato-copertina {
+      display: inline-block;
+      margin-top: 8px;
+      margin-left: 5px;
+      padding: 6px 10px;
+      color: #38aefb;
+      border: 1px solid #38aefb;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .azioni-foto {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .azioni-foto button {
+      width: 100%;
+      padding: 10px 7px;
+      border: 1px solid #38aefb;
+      background: transparent;
+      color: white;
+      font-family: 'Antonio', sans-serif;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .azioni-foto button:hover {
+      background: #38aefb;
+      color: #02287d;
+    }
+
+    .azioni-foto .elimina-foto {
+      border-color: #ff7777;
+      color: #ff9999;
+    }
+
+    .azioni-foto .elimina-foto:hover {
+      background: #ff7777;
+      color: white;
+    }
+
+    .azioni-foto .copertina-foto {
+      border-color: #38aefb;
+      color: #38aefb;
+    }
+
+    .azioni-foto .copertina-foto:hover {
+      color: #02287d;
+    }
+
+    .barra-gestione {
+      margin: 20px 0;
+      padding: 20px;
+      background: rgba(56,174,251,.08);
+      border: 1px solid rgba(56,174,251,.4);
+    }
+
+    .barra-gestione h3 {
+      margin-bottom: 12px;
+      color: white;
+      font-family: 'Antonio', sans-serif;
+      font-size: 23px;
+    }
+
+    .contatore-selezione {
+      margin-bottom: 15px;
+      color: #38aefb;
+      font-weight: bold;
+    }
+
+    .azioni-multiple {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .lista-vuota {
+      grid-column: 1 / -1;
+      padding: 25px;
+      color: rgba(255,255,255,.75);
+      border: 1px dashed rgba(56,174,251,.5);
+      text-align: center;
+    }
+
+    .nota {
+      margin-top: 20px;
+      padding: 18px;
+      color: rgba(255,255,255,.8);
+      background: rgba(56,174,251,.08);
+      border-left: 3px solid #38aefb;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .progresso {
+      display: none;
+      margin-top: 20px;
+    }
+
+    .progresso.visibile {
+      display: block;
+    }
+
+    .progresso-testo {
+      margin-bottom: 8px;
+      color: white;
+      font-size: 14px;
+    }
+
+    .progresso-barra {
+      width: 100%;
+      height: 12px;
+      overflow: hidden;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(56,174,251,.5);
+    }
+
+    .progresso-riempimento {
+      width: 0%;
+      height: 100%;
+      background: #38aefb;
+      transition: width .2s;
+    }
+
+    @media (max-width: 850px) {
+      .lista-foto {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .blocco-galleria {
+        padding: 20px;
+      }
+
+      .form-caricamento {
+        grid-template-columns: 1fr;
+      }
+
+      .campo.intero {
+        grid-column: auto;
+      }
+
+      .lista-foto {
+        grid-template-columns: 1fr;
+      }
+
+      .azioni-multiple {
+        flex-direction: column;
+      }
+
+      .azioni-multiple .pulsante {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a class="brand" href="index.html">GRANSI <span>BLU</span></a>
+  </header>
+
+  <a class="torna-admin" href="admin.html">← TORNA ALLA SALA ADMIN</a>
+
+  <main class="gestione-galleria">
+
+    <section class="intro-galleria">
+      <h1>GESTIONE <span>GALLERIA</span></h1>
+      <p>AREA RISERVATA · GRANSI BLU</p>
+    </section>
+
+    <section class="blocco-galleria">
+      <h2>CARICA UNA CARTELLA</h2>
+
+      <p class="descrizione">
+        Scegli la giornata e seleziona direttamente la cartella
+        del computer che contiene tutte le fotografie.
+        Il sito caricherà automaticamente tutte le immagini.
+      </p>
+
+      <form id="form-caricamento" class="form-caricamento">
+
+        <div class="campo">
+          <label for="giornata">Giornata</label>
+          <input type="number" id="giornata" min="1" max="99"
+            placeholder="Es. 1" required>
+        </div>
+
+        <div class="campo">
+          <label for="fotografie">Seleziona cartella con le foto</label>
+
+          <input type="file" id="fotografie"
+            accept="image/jpeg,image/png,image/webp,image/gif"
+            webkitdirectory directory multiple required>
+
+          <div class="info-selezione" id="info-selezione">
+            NESSUNA CARTELLA SELEZIONATA.
+            Scegli la cartella che contiene le fotografie.
+          </div>
+        </div>
+
+        <div class="campo intero">
+          <button class="pulsante" id="pulsante-carica" type="submit">
+            + CARICA TUTTA LA CARTELLA
+          </button>
+        </div>
+
+      </form>
+
+      <div class="progresso" id="progresso">
+        <div class="progresso-testo" id="progresso-testo">
+          CARICAMENTO...
+        </div>
+        <div class="progresso-barra">
+          <div class="progresso-riempimento" id="progresso-riempimento"></div>
+        </div>
+      </div>
+
+      <div id="messaggio-caricamento" class="messaggio"></div>
+
+      <div class="nota">
+        <strong>COME FUNZIONA:</strong>
+        <ol>
+          <li>Inserisci il numero della giornata.</li>
+          <li>Seleziona la cartella delle fotografie.</li>
+          <li>Premi CARICA TUTTA LA CARTELLA.</li>
+          <li>Le foto saranno inizialmente nascoste.</li>
+        </ol>
+        Gli originali su Google Drive non vengono modificati.
+      </div>
+    </section>
+
+    <section class="blocco-galleria">
+      <h2>FOTOGRAFIE CARICATE</h2>
+
+      <p class="descrizione">
+        Seleziona le foto per pubblicarle, nasconderle o eliminarle
+        tutte insieme. Puoi anche scegliere una copertina per ogni giornata.
+      </p>
+
+      <div class="barra-gestione">
+        <h3>GESTIONE GENERALE</h3>
+
+        <div class="contatore-selezione" id="contatore-selezione">
+          0 FOTO SELEZIONATE
+        </div>
+
+        <div class="azioni-multiple">
+          <button type="button" class="pulsante secondario"
+            id="seleziona-tutte">
+            SELEZIONA TUTTE
+          </button>
+
+          <button type="button" class="pulsante secondario"
+            id="deseleziona-tutte">
+            DESELEZIONA TUTTE
+          </button>
+
+          <button type="button" class="pulsante"
+            id="pubblica-selezionate" disabled>
+            PUBBLICA SELEZIONATE
+          </button>
+
+          <button type="button" class="pulsante secondario"
+            id="nascondi-selezionate" disabled>
+            NASCONDI SELEZIONATE
+          </button>
+
+          <button type="button" class="pulsante danger"
+            id="elimina-selezionate" disabled>
+            ELIMINA SELEZIONATE
+          </button>
+        </div>
+
+        <div class="azioni-multiple">
+          <button type="button" class="pulsante"
+            id="pubblica-tutte">
+            PUBBLICA TUTTE LE FOTO
+          </button>
+        </div>
+      </div>
+
+      <div id="lista-foto" class="lista-foto">
+        <div class="lista-vuota">CARICAMENTO FOTOGRAFIE...</div>
+      </div>
+
+      <div id="messaggio-azioni" class="messaggio"></div>
+    </section>
+
+  </main>
+
+  <script type="module">
+    import { supabase } from './js/supabase.js';
+
+    const BUCKET = 'galleria';
+
+    const form = document.getElementById('form-caricamento');
+    const inputGiornata = document.getElementById('giornata');
+    const inputFotografie = document.getElementById('fotografie');
+    const pulsanteCarica = document.getElementById('pulsante-carica');
+
+    const lista = document.getElementById('lista-foto');
+    const infoSelezione = document.getElementById('info-selezione');
+
+    const messaggioCaricamento =
+      document.getElementById('messaggio-caricamento');
+
+    const messaggioAzioni =
+      document.getElementById('messaggio-azioni');
+
+    const progresso = document.getElementById('progresso');
+    const progressoTesto = document.getElementById('progresso-testo');
+    const progressoRiempimento =
+      document.getElementById('progresso-riempimento');
+
+    const contatoreSelezione =
+      document.getElementById('contatore-selezione');
+
+    const pulsantePubblica =
+      document.getElementById('pubblica-selezionate');
+
+    const pulsanteNascondi =
+      document.getElementById('nascondi-selezionate');
+
+    const pulsanteElimina =
+      document.getElementById('elimina-selezionate');
+
+    let amministratoreAutorizzato = false;
+    let fotografie = [];
+    const selezionate = new Set();
+
+    function escapeHTML(valore) {
+      return String(valore ?? '').replace(/[&<>"']/g, carattere => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      })[carattere]);
+    }
+
+    function mostraMessaggio(elemento, testo, errore = false) {
+      elemento.textContent = testo;
+      elemento.className = 'messaggio visibile';
+
+      if (errore) elemento.classList.add('errore');
+    }
+
+    function urlFoto(percorso) {
+      const { data } = supabase.storage
+        .from(BUCKET)
+        .getPublicUrl(percorso);
+
+      return data.publicUrl;
+    }
+
+    function generaId() {
+      if (crypto.randomUUID) return crypto.randomUUID();
+
+      return Date.now() + '-' + Math.random().toString(16).slice(2);
+    }
+
+    function eImmagine(file) {
+      const estensione = file.name.split('.').pop().toLowerCase();
+
+      return file.type.startsWith('image/') ||
+        ['jpg', 'jpeg', 'png', 'webp', 'gif'].includes(estensione);
+    }
+
+    function aggiornaSelezioneCartella() {
+      const files = Array.from(inputFotografie.files || []);
+      const immagini = files.filter(eImmagine);
+
+      if (!files.length) {
+        infoSelezione.textContent =
+          'NESSUNA CARTELLA SELEZIONATA. Scegli la cartella con le fotografie.';
+        return;
+      }
+
+      const primoPercorso = files[0].webkitRelativePath || '';
+      const nomeCartella = primoPercorso.split('/')[0] || 'Cartella selezionata';
+
+      infoSelezione.textContent =
+        `CARTELLA: ${nomeCartella}\n` +
+        `FILE TROVATI: ${files.length}\n` +
+        `FOTOGRAFIE: ${immagini.length}\n` +
+        `ALTRI FILE IGNORATI: ${files.length - immagini.length}`;
+    }
+
+    function aggiornaContatore() {
+      const numero = selezionate.size;
+
+      contatoreSelezione.textContent =
+        `${numero} ${numero === 1 ? 'FOTO SELEZIONATA' : 'FOTO SELEZIONATE'}`;
+
+      pulsantePubblica.disabled = numero === 0;
+      pulsanteNascondi.disabled = numero === 0;
+      pulsanteElimina.disabled = numero === 0;
+
+      document.querySelectorAll('.foto-card').forEach(card => {
+        card.classList.toggle(
+          'selezionata',
+          selezionate.has(card.dataset.id)
+        );
+      });
+    }
+
+    async function verificaAdmin() {
+      const { data: sessionData, error: erroreSessione } =
+        await supabase.auth.getSession();
+
+      if (erroreSessione) throw erroreSessione;
+
+      const sessione = sessionData.session;
+
+      if (!sessione) {
+        form.style.display = 'none';
+        lista.innerHTML = `
+          <div class="lista-vuota">
+            DEVI ACCEDERE CON IL TUO ACCOUNT AMMINISTRATORE.
+          </div>`;
+        return false;
+      }
+
+      const { data: admin, error } = await supabase
+        .from('admin_users')
+        .select('user_id')
+        .eq('user_id', sessione.user.id)
+        .maybeSingle();
+
+      if (error) throw error;
+
+      if (!admin) {
+        form.style.display = 'none';
+        lista.innerHTML = `
+          <div class="lista-vuota">
+            NON HAI I PERMESSI PER GESTIRE LA GALLERIA.
+          </div>`;
+        return false;
+      }
+
+      return true;
+    }
+
+    async function caricaListaFoto() {
+      lista.innerHTML =
+        '<div class="lista-vuota">CARICAMENTO...</div>';
+
+      const { data: foto, error } = await supabase
+        .from('gallery_photos')
+        .select('id, matchday, file_name, storage_path, published, sort_order, created_at, is_cover')
+        .order('matchday', { ascending: true })
+        .order('created_at', { ascending: false });
+
+      if (error) throw error;
+
+      fotografie = foto || [];
+
+      if (!fotografie.length) {
+        selezionate.clear();
+        aggiornaContatore();
+
+        lista.innerHTML = `
+          <div class="lista-vuota">
+            NON HAI ANCORA CARICATO FOTOGRAFIE.
+          </div>`;
+        return;
+      }
+
+      const idsPresenti = new Set(fotografie.map(f => f.id));
+
+      for (const id of selezionate) {
+        if (!idsPresenti.has(id)) selezionate.delete(id);
+      }
+
+      lista.innerHTML = fotografie.map(elemento => `
+        <article class="foto-card ${selezionate.has(elemento.id) ? 'selezionata' : ''}"
+          data-id="${escapeHTML(elemento.id)}">
+
+          <label class="seleziona-foto">
+            <input
+              type="checkbox"
+              class="checkbox-foto"
+              data-id="${escapeHTML(elemento.id)}"
+              ${selezionate.has(elemento.id) ? 'checked' : ''}>
+            SELEZIONA QUESTA FOTO
+          </label>
+
+          <img
+            src="${escapeHTML(urlFoto(elemento.storage_path))}"
+            alt="${escapeHTML(elemento.file_name)}"
+            loading="lazy">
+
+          <div class="foto-dettagli">
+            <h3>${escapeHTML(elemento.file_name)}</h3>
+
+            <p>${escapeHTML(elemento.matchday)}ª GIORNATA</p>
+
+            <span class="stato-foto ${elemento.published ? 'pubblicata' : ''}">
+              ${elemento.published ? 'PUBBLICATA SUL SITO' : 'NASCOSTA'}
+            </span>
+
+            ${elemento.is_cover
+              ? '<span class="stato-copertina">★ COPERTINA</span>'
+              : ''}
+
+            <div class="azioni-foto">
+              <button
+                type="button"
+                class="toggle-pubblicazione"
+                data-id="${escapeHTML(elemento.id)}"
+                data-published="${elemento.published}">
+                ${elemento.published ? 'NASCONDI FOTO' : 'PUBBLICA FOTO'}
+              </button>
+
+              <button
+                type="button"
+                class="copertina-foto"
+                data-id="${escapeHTML(elemento.id)}"
+                data-giornata="${escapeHTML(elemento.matchday)}">
+                ${elemento.is_cover ? 'COPERTINA ATTUALE' : '★ IMPOSTA COPERTINA'}
+              </button>
+
+              <button
+                type="button"
+                class="elimina-foto"
+                data-id="${escapeHTML(elemento.id)}">
+                ELIMINA FOTO
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      aggiornaContatore();
+    }
+
+    // CARICAMENTO CARTELLA
+
+    async function caricaFotografie(evento) {
+      evento.preventDefault();
+
+      if (!amministratoreAutorizzato) return;
+
+      const giornata = Number(inputGiornata.value);
+      const filesSelezionati = Array.from(inputFotografie.files || []);
+      const files = filesSelezionati.filter(eImmagine);
+
+      if (!giornata || giornata < 1 || giornata > 99) {
+        mostraMessaggio(
+          messaggioCaricamento,
+          'INSERISCI UNA GIORNATA VALIDA.',
+          true
+        );
+        return;
+      }
+
+      if (!files.length) {
+        mostraMessaggio(
+          messaggioCaricamento,
+          'SELEZIONA UNA CARTELLA CHE CONTENGA ALMENO UNA FOTOGRAFIA.',
+          true
+        );
+        return;
+      }
+
+      if (!confirm(
+        `Stai per caricare ${files.length} fotografie nella ${giornata}ª giornata.\n\n` +
+        'Le immagini saranno inizialmente nascoste.\n\nVuoi continuare?'
+      )) return;
+
+      pulsanteCarica.disabled = true;
+      pulsanteCarica.textContent = 'CARICAMENTO IN CORSO...';
+      inputGiornata.disabled = true;
+      inputFotografie.disabled = true;
+
+      progresso.classList.add('visibile');
+      progressoRiempimento.style.width = '0%';
+
+      let caricate = 0;
+      const errori = [];
+
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+
+        const nomePulito = file.name
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-zA-Z0-9._-]/g, '_');
+
+        const percorso =
+          `giornata-${giornata}/${generaId()}-${nomePulito}`;
+
+        progressoTesto.textContent =
+          `CARICAMENTO ${i + 1} DI ${files.length}: ${file.name}`;
+
+        try {
+          const { error: erroreUpload } = await supabase.storage
+            .from(BUCKET)
+            .upload(percorso, file, {
+              contentType: file.type || 'application/octet-stream',
+              upsert: false
+            });
+
+          if (erroreUpload) {
+            errori.push(`${file.name}: ${erroreUpload.message}`);
+            continue;
+          }
+
+          const { error: erroreDatabase } = await supabase
+            .from('gallery_photos')
+            .insert({
+              matchday: giornata,
+              drive_file_id: null,
+              folder_id: null,
+              file_name: file.name,
+              storage_path: percorso,
+              published: false,
+              sort_order: 0,
+              is_cover: false
+            });
+
+          if (erroreDatabase) {
+            await supabase.storage.from(BUCKET).remove([percorso]);
+            errori.push(`${file.name}: ${erroreDatabase.message}`);
+            continue;
+          }
+
+          caricate++;
+
+        } catch (errore) {
+          errori.push(`${file.name}: ${errore.message}`);
+        } finally {
+          const percentuale = Math.round(
+            ((i + 1) / files.length) * 100
+          );
+
+          progressoRiempimento.style.width = `${percentuale}%`;
+        }
+      }
+
+      inputGiornata.disabled = false;
+      inputFotografie.disabled = false;
+      pulsanteCarica.disabled = false;
+      pulsanteCarica.textContent = '+ CARICA TUTTA LA CARTELLA';
+
+      progressoTesto.textContent =
+        `OPERAZIONE TERMINATA: ${caricate} DI ${files.length} FOTO CARICATE.`;
+
+      if (errori.length) {
+        mostraMessaggio(
+          messaggioCaricamento,
+          `CARICATE: ${caricate} SU ${files.length}.\n\nERRORI:\n` +
+          errori.slice(0, 15).join('\n') +
+          (errori.length > 15 ? `\n... E ALTRI ${errori.length - 15} ERRORI.` : ''),
+          true
+        );
+      } else {
+        mostraMessaggio(
+          messaggioCaricamento,
+          `${caricate} FOTOGRAFIE CARICATE CORRETTAMENTE!\nSONO TUTTE NASCOSTE.`
+        );
+      }
+
+      form.reset();
+      aggiornaSelezioneCartella();
+
+      try {
+        await caricaListaFoto();
+      } catch (errore) {
+        mostraMessaggio(
+          messaggioAzioni,
+          'FOTO CARICATE, MA ERRORE NELLA LISTA: ' + errore.message,
+          true
+        );
+      }
+    }
+
+    // PUBBLICAZIONE O NASCONDIMENTO SINGOLO
+
+    async function cambiaPubblicazione(id, pubblicata) {
+      const { error } = await supabase
+        .from('gallery_photos')
+        .update({ published: !pubblicata })
+        .eq('id', id);
+
+      if (error) throw error;
+
+      mostraMessaggio(
+        messaggioAzioni,
+        pubblicata
+          ? 'FOTOGRAFIA NASCOSTA DAL SITO.'
+          : 'FOTOGRAFIA PUBBLICATA SUL SITO.'
+      );
+
+      await caricaListaFoto();
+    }
+
+    // IMPOSTA COPERTINA DELLA GIORNATA
+
+    async function impostaCopertina(id, giornata) {
+      const conferma = confirm(
+        `Vuoi impostare questa foto come copertina della ${giornata}ª giornata?\n\n` +
+        'La copertina precedente di questa giornata verrà sostituita.'
+      );
+
+      if (!conferma) return;
+
+      const { error: errorePrecedente } = await supabase
+        .from('gallery_photos')
+        .update({ is_cover: false })
+        .eq('matchday', giornata);
+
+      if (errorePrecedente) throw errorePrecedente;
+
+      const { error: erroreNuova } = await supabase
+        .from('gallery_photos')
+        .update({ is_cover: true })
+        .eq('id', id);
+
+      if (erroreNuova) throw erroreNuova;
+
+      mostraMessaggio(
+        messaggioAzioni,
+        `COPERTINA DELLA ${giornata}ª GIORNATA AGGIORNATA!`
+      );
+
+      await caricaListaFoto();
+    }
+
+    // ELIMINAZIONE SINGOLA
+
+    async function eliminaFotografia(id) {
+      const foto = fotografie.find(elemento => elemento.id === id);
+      if (!foto) return;
+
+      if (!confirm(
+        'Vuoi eliminare questa fotografia dal sito?\n\n' +
+        'L’originale su Google Drive non verrà modificato.'
+      )) return;
+
+      const { error: erroreStorage } = await supabase.storage
+        .from(BUCKET)
+        .remove([foto.storage_path]);
+
+      if (erroreStorage) throw erroreStorage;
+
+      const { error } = await supabase
+        .from('gallery_photos')
+        .delete()
+        .eq('id', id);
+
+      if (error) throw error;
+
+      selezionate.delete(id);
+
+      mostraMessaggio(messaggioAzioni, 'FOTOGRAFIA ELIMINATA DAL SITO.');
+      await caricaListaFoto();
+    }
+
+    // SELEZIONE MULTIPLA
+
+    lista.addEventListener('change', evento => {
+      const checkbox = evento.target.closest('.checkbox-foto');
+      if (!checkbox) return;
+
+      const id = checkbox.dataset.id;
+
+      if (checkbox.checked) {
+        selezionate.add(id);
+      } else {
+        selezionate.delete(id);
+      }
+
+      aggiornaContatore();
+    });
+
+    document.getElementById('seleziona-tutte').addEventListener('click', () => {
+      fotografie.forEach(foto => selezionate.add(foto.id));
+      lista.querySelectorAll('.checkbox-foto').forEach(checkbox => {
+        checkbox.checked = true;
+      });
+      aggiornaContatore();
+    });
+
+    document.getElementById('deseleziona-tutte').addEventListener('click', () => {
+      selezionate.clear();
+      lista.querySelectorAll('.checkbox-foto').forEach(checkbox => {
+        checkbox.checked = false;
+      });
+      aggiornaContatore();
+    });
+
+    // PUBBLICA O NASCONDE LE FOTO SELEZIONATE
+
+    async function modificaSelezionate(valore, descrizione) {
+      const ids = Array.from(selezionate);
+      if (!ids.length) return;
+
+      if (!confirm(
+        `Vuoi ${descrizione.toLowerCase()} ${ids.length} fotografie selezionate?`
+      )) return;
+
+      pulsantePubblica.disabled = true;
+      pulsanteNascondi.disabled = true;
+      pulsanteElimina.disabled = true;
+
+      const { error } = await supabase
+        .from('gallery_photos')
+        .update({ published: valore })
+        .in('id', ids);
+
+      if (error) throw error;
+
+      selezionate.clear();
+
+      mostraMessaggio(
+        messaggioAzioni,
+        `${ids.length} FOTOGRAFIE AGGIORNATE CORRETTAMENTE.`
+      );
+
+      await caricaListaFoto();
+    }
+
+    pulsantePubblica.addEventListener('click', async () => {
+      try {
+        await modificaSelezionate(true, 'Pubblicare');
+      } catch (errore) {
+        mostraMessaggio(messaggioAzioni, 'ERRORE: ' + errore.message, true);
+        aggiornaContatore();
+      }
+    });
+
+    pulsanteNascondi.addEventListener('click', async () => {
+      try {
+        await modificaSelezionate(false, 'Nascondere');
+      } catch (errore) {
+        mostraMessaggio(messaggioAzioni, 'ERRORE: ' + errore.message, true);
+        aggiornaContatore();
+      }
+    });
+
+    // PUBBLICA TUTTE LE FOTO
+
+    document.getElementById('pubblica-tutte').addEventListener('click', async () => {
+      const nascoste = fotografie.filter(foto => !foto.published);
+
+      if (!nascoste.length) {
+        mostraMessaggio(messaggioAzioni, 'TUTTE LE FOTO SONO GIÀ PUBBLICATE.');
+        return;
+      }
+
+      if (!confirm(
+        `Vuoi pubblicare TUTTE le ${nascoste.length} fotografie attualmente nascoste?\n\n` +
+        'Saranno visibili nella galleria del sito.'
+      )) return;
+
+      const { error } = await supabase
+        .from('gallery_photos')
+        .update({ published: true })
+        .eq('published', false);
+
+      if (error) {
+        mostraMessaggio(messaggioAzioni, 'ERRORE: ' + error.message, true);
+        return;
+      }
+
+      selezionate.clear();
+
+      mostraMessaggio(
+        messaggioAzioni,
+        `${nascoste.length} FOTOGRAFIE PUBBLICATE SUL SITO!`
+      );
+
+      await caricaListaFoto();
+    });
+
+    // ELIMINA TUTTE LE FOTO SELEZIONATE
+
+    pulsanteElimina.addEventListener('click', async () => {
+      const ids = Array.from(selezionate);
+      if (!ids.length) return;
+
+      if (!confirm(
+        `ATTENZIONE!\n\nStai per eliminare definitivamente ${ids.length} fotografie dal sito.\n\n` +
+        'Gli originali su Google Drive non verranno modificati.\n\nVuoi continuare?'
+      )) return;
+
+      pulsanteElimina.disabled = true;
+
+      let eliminate = 0;
+      const errori = [];
+
+      for (const id of ids) {
+        const foto = fotografie.find(elemento => elemento.id === id);
+        if (!foto) continue;
+
+        try {
+          const { error: erroreStorage } = await supabase.storage
+            .from(BUCKET)
+            .remove([foto.storage_path]);
+
+          if (erroreStorage) throw erroreStorage;
+
+          const { error } = await supabase
+            .from('gallery_photos')
+            .delete()
+            .eq('id', id);
+
+          if (error) throw error;
+
+          selezionate.delete(id);
+          eliminate++;
+
+        } catch (errore) {
+          errori.push(`${foto.file_name}: ${errore.message}`);
+        }
+      }
+
+      if (errori.length) {
+        mostraMessaggio(
+          messaggioAzioni,
+          `ELIMINATE: ${eliminate} SU ${ids.length}.\n\nERRORI:\n` +
+          errori.slice(0, 10).join('\n'),
+          true
+        );
+      } else {
+        mostraMessaggio(
+          messaggioAzioni,
+          `${eliminate} FOTOGRAFIE ELIMINATE CORRETTAMENTE.`
+        );
+      }
+
+      await caricaListaFoto();
+    });
+
+    // EVENTI SUI PULSANTI DELLE SINGOLE FOTO
+
+    lista.addEventListener('click', async evento => {
+      const pubblicazione =
+        evento.target.closest('.toggle-pubblicazione');
+
+      const eliminazione =
+        evento.target.closest('.elimina-foto');
+
+      const copertina =
+        evento.target.closest('.copertina-foto');
+
+      try {
+        if (pubblicazione) {
+          await cambiaPubblicazione(
+            pubblicazione.dataset.id,
+            pubblicazione.dataset.published === 'true'
+          );
+        }
+
+        if (eliminazione) {
+          await eliminaFotografia(eliminazione.dataset.id);
+        }
+
+        if (copertina) {
+          await impostaCopertina(
+            copertina.dataset.id,
+            Number(copertina.dataset.giornata)
+          );
+        }
+
+      } catch (errore) {
+        console.error(errore);
+
+        mostraMessaggio(
+          messaggioAzioni,
+          'SI È VERIFICATO UN ERRORE: ' + errore.message,
+          true
+        );
+      }
+    });
+
+    // EVENTI CARICAMENTO
+
+    inputFotografie.addEventListener('change', aggiornaSelezioneCartella);
+    form.addEventListener('submit', caricaFotografie);
+
+    // AVVIO
+
+    async function avvia() {
+      try {
+        amministratoreAutorizzato = await verificaAdmin();
+
+        if (amministratoreAutorizzato) {
+          await caricaListaFoto();
+        }
+
+      } catch (errore) {
+        console.error(errore);
+
+        lista.innerHTML = `
+          <div class="lista-vuota">
+            ERRORE: ${escapeHTML(errore.message)}
+          </div>`;
+      }
+    }
+
+    avvia();
+  </script>
+</body>
+</html>

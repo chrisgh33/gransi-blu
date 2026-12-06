@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#02287d">
+  <title>Gransi Blu | Centro di Controllo</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .admin-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 45px 7% 70px;
+    }
+
+    .admin-brand {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 45px;
+    }
+
+    .admin-brand span {
+      color: #38aefb;
+    }
+
+    .admin-eyebrow {
+      display: inline-block;
+      background: #38aefb;
+      color: #02287d;
+      padding: 8px 18px;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 22px;
+      text-transform: uppercase;
+    }
+
+    .admin-container h1 {
+      font-size: clamp(48px, 8vw, 85px);
+      line-height: .95;
+      color: white;
+      text-transform: uppercase;
+      margin-bottom: 35px;
+    }
+
+    .admin-container h1 span {
+      color: #38aefb;
+      display: block;
+    }
+
+    .admin-ticker {
+      background: #38aefb;
+      color: #02287d;
+      padding: 14px;
+      text-align: center;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin-bottom: 45px;
+    }
+
+    .admin-sezione {
+      margin-bottom: 50px;
+    }
+
+    .admin-sezione-titolo {
+      color: white;
+      font-family: 'Antonio', sans-serif;
+      font-size: 34px;
+      text-transform: uppercase;
+      border-bottom: 3px solid #38aefb;
+      padding-bottom: 12px;
+      margin-bottom: 22px;
+    }
+
+    .admin-menu {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .admin-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 175px;
+      padding: 25px;
+      background: white;
+      color: #02287d;
+      border-bottom: 7px solid #38aefb;
+      text-decoration: none;
+      transition: .2s;
+    }
+
+    .admin-card:hover {
+      transform: translateY(-4px);
+      background: #eaf6ff;
+    }
+
+    .admin-card h2 {
+      font-size: 34px;
+      line-height: 1;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .admin-card p {
+      font-size: 19px;
+      line-height: 1.3;
+    }
+
+    .admin-arrow {
+      font-size: 28px;
+      text-align: right;
+      font-weight: bold;
+      color: #38aefb;
+    }
+
+    .admin-card-principale {
+      background: #38aefb;
+      color: #02287d;
+    }
+
+    .admin-card-principale .admin-arrow {
+      color: white;
+    }
+
+    .logout-button {
+      display: block;
+      margin: 40px auto 0;
+      padding: 14px 40px;
+      background: #38aefb;
+      color: #02287d;
+      border: none;
+      font-family: 'Antonio', sans-serif;
+      font-size: 23px;
+      font-style: italic;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .logout-button:hover {
+      background: white;
+    }
+
+    @media (max-width: 600px) {
+      .admin-container {
+        padding: 35px 7% 55px;
+      }
+
+      .admin-menu {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .admin-card {
+        min-height: 145px;
+      }
+
+      .admin-card h2 {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="brand">
+      GRANSI <span>BLU</span>
+    </div>
+    <nav>
+      <a href="index.html">HOME</a>
+    </nav>
+  </header>
+
+  <main class="admin-container">
+
+    <div class="admin-brand">
+      GRANSI <span>BLU</span>
+    </div>
+
+    <div class="admin-eyebrow">Area riservata</div>
+
+    <h1>
+      CENTRO DI
+      <span>CONTROLLO</span>
+    </h1>
+
+    <div class="admin-ticker">
+      GESTIONE UFFICIALE · GRANSI BLU
+    </div>
+
+    <!-- CONTENUTI DEL SITO -->
+
+    <section class="admin-sezione">
+
+      <h2 class="admin-sezione-titolo">CONTENUTI DEL SITO</h2>
+
+      <div class="admin-menu">
+
+        <a href="gestione-giornalino.html" class="admin-card admin-card-principale">
+          <div>
+            <h2>GIORNALINO GRANSIO</h2>
+            <p>Scrivi articoli, aggiungi fotografie e gestisci le pubblicazioni.</p>
+          </div>
+          <div class="admin-arrow">→</div>
+        </a>
+
+        <a href="gestione-progetti.html" class="admin-card admin-card-principale">
+          <div>
+            <h2>PROGETTI FUTURI</h2>
+            <p>Crea, modifica e organizza tutti i progetti della squadra.</p>
+          </div>
+          <div class="admin-arrow">→</div>
+        </a>
+
+        <a href="gestione-storia.html" class="admin-card admin-card-principale">
+          <div>
+            <h2>STORIA DEI GRANSI</h2>
+            <p>Aggiungi eventi, date, racconti e fotografie storiche.</p>
+          </div>
+          <div class="admin-arrow">→</div>
+        </a>
+
+        
+        <!-- NUOVA GALLERIA DELLA HOME -->
+
+        
+
+        <!-- GALLERIA DELLE GIORNATE, GIÀ ESISTENTE -->
+
+        <a href="gestione-galleria.html" class="admin-card admin-card-principale">
+          <div>
+            <h2>GALLERIA FOTOGRAFICA</h2>
+            <p>Carica foto, crea album, sposta le immagini e personalizza il loro ordine.</p>
+          </div>
+          <div class="admin-arrow">→</div>
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- GESTIONE SQUADRA E CAMPIONATO -->
+
+    <section class="admin-sezione">
+
+      <h2 class="admin-sezione-titolo">SQUADRA E CAMPIONATO</h2>
+
+      <div class="admin-menu">
+
+        <a href="gestione-rosa.html" class="admin-card">
+          <div>
+            <h2>ROSA</h2>
+            <p>Gestisci giocatori, fotografie e ruoli.</p>
+          </div>
+          <div class="admin-arrow">→</div>
+        </a>
+
+        <a href="gestione-partite.html" class="admin-card">
+          <div>
+            <h2>PARTITE</h2>
+            <p>Calendario, risultati e orari dei Gransi Blu.</p>
+          </div>
+          <div class="admin-arrow">→</div>
+        </a>
+
+        <a href="gestione-campionato.html" class="admin-card">
+          <div>
+            <h2>CAMPIONATO</h2>
+            <p>Gestisci squadre, risultati, loghi e penalizzazioni.</p>
+          </div>
+          <div class="admin-arrow">→</div>
+        </a>
+
+        <a href="gestione-classifica.html" class="admin-card">
+          <div>
+            <h2>CLASSIFICA</h2>
+            <p>Modifica posizioni, punti e statistiche del campionato.</p>
+          </div>
+          <div class="admin-arrow">→</div>
+        </a>
+
+        <a href="gestione-convocati.html" class="admin-card">
+          <div>
+            <h2>CONVOCATI</h2>
+            <p>Scegli i giocatori da convocare per ogni partita.</p>
+          </div>
+          <div class="admin-arrow">→</div>
+        </a>
+
+        <a href="gestione-pagelle.html" class="admin-card">
+          <div>
+            <h2>PAGELLE E MVP</h2>
+            <p>Inserisci voti, minuti giocati e migliore in campo.</p>
+          </div>
+          <div class="admin-arrow">→</div>
+        </a>
+
+        <a href="gestione-eventi.html" class="admin-card">
+          <div>
+            <h2>GOL E ASSIST</h2>
+            <p>Registra marcatori, assist e minuti degli eventi.</p>
+          </div>
+          <div class="admin-arrow">→</div>
+        </a>
+
+        <a href="statistiche.html" class="admin-card">
+          <div>
+            <h2>STATISTICHE</h2>
+            <p>Gol, assist, presenze e statistiche individuali.</p>
+          </div>
+          <div class="admin-arrow">→</div>
+        </a>
+
+      </div>
+
+    </section>
+
+    <button class="logout-button" id="logout-button">
+      ESCI DALL'AREA RISERVATA
+    </button>
+
+  </main>
+
+  <script type="module">
+    import { supabase } from './js/supabase.js';
+
+    const { data } = await supabase.auth.getSession();
+
+    if (!data.session) {
+      window.location.href = 'accesso-admin.html';
+    } else {
+      const { data: admin, error } = await supabase
+        .from('admin_users')
+        .select('user_id')
+        .eq('user_id', data.session.user.id)
+        .maybeSingle();
+
+      if (error || !admin) {
+        await supabase.auth.signOut();
+        window.location.href = 'accesso-admin.html';
+      }
+    }
+
+    document.getElementById('logout-button').addEventListener('click', async () => {
+      await supabase.auth.signOut();
+      window.location.href = 'accesso-admin.html';
+    });
+  </script>
+
+</body>
+</html>

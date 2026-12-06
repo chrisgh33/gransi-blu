@@ -1,0 +1,669 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#02287d">
+  <title>Pagelle e MVP | Gransi Blu</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .pagelle-admin {
+      max-width: 950px;
+      margin: 35px auto;
+      padding: 20px;
+      color: white;
+    }
+
+    .pagelle-admin h1 {
+      color: #38aefb;
+      font-size: 42px;
+      text-align: center;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .sottotitolo {
+      text-align: center;
+      font-size: 19px;
+      margin-bottom: 30px;
+    }
+
+    .pannello {
+      background: #02287d;
+      border: 2px solid #38aefb;
+      padding: 22px;
+      margin-bottom: 25px;
+    }
+
+    .pannello h2 {
+      color: #38aefb;
+      font-size: 28px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .pannello label {
+      display: block;
+      color: #38aefb;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .pannello select {
+      width: 100%;
+      padding: 13px;
+      border: 2px solid #38aefb;
+      background: white;
+      color: #02287d;
+      font-family: 'Antonio', sans-serif;
+      font-size: 18px;
+    }
+
+    .istruzioni {
+      margin-top: 12px;
+      font-size: 16px;
+      line-height: 1.5;
+      opacity: .85;
+    }
+
+    .ruolo {
+      background: #38aefb;
+      color: #02287d;
+      padding: 12px 16px;
+      margin: 25px 0 10px;
+      font-size: 23px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .giocatore {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 85px 85px 90px;
+      gap: 12px;
+      align-items: center;
+      padding: 13px 10px;
+      border-bottom: 1px solid rgba(255,255,255,.2);
+    }
+
+    .nome-giocatore {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .numero {
+      color: #38aefb;
+      margin-right: 9px;
+    }
+
+    .campo {
+      text-align: center;
+    }
+
+    .campo label {
+      display: block;
+      color: #38aefb;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .campo input[type="number"] {
+      width: 100%;
+      padding: 9px 4px;
+      border: 2px solid #38aefb;
+      background: white;
+      color: #02287d;
+      text-align: center;
+      font-family: 'Antonio', sans-serif;
+      font-size: 18px;
+    }
+
+    .campo input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      accent-color: #38aefb;
+      cursor: pointer;
+    }
+
+    .mvp-campo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .riepilogo {
+      background: rgba(56,174,251,.12);
+      border: 1px solid #38aefb;
+      padding: 15px;
+      margin-top: 22px;
+      text-align: center;
+      font-size: 20px;
+    }
+
+    .azioni {
+      display: flex;
+      gap: 12px;
+      margin-top: 25px;
+      flex-wrap: wrap;
+    }
+
+    .azioni button {
+      flex: 1;
+      min-width: 180px;
+      padding: 15px 20px;
+      border: 0;
+      background: #38aefb;
+      color: #02287d;
+      font-family: 'Antonio', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .azioni button:hover {
+      background: white;
+    }
+
+    .azioni .indietro {
+      background: white;
+      color: #02287d;
+    }
+
+    .azioni button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    #messaggio {
+      margin-top: 18px;
+      font-size: 18px;
+      text-align: center;
+    }
+
+    .nessun-giocatore {
+      padding: 25px 10px;
+      text-align: center;
+      font-size: 19px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 600px) {
+      .pagelle-admin {
+        padding: 12px;
+        margin: 20px auto;
+      }
+
+      .pagelle-admin h1 {
+        font-size: 34px;
+      }
+
+      .pannello {
+        padding: 14px;
+      }
+
+      .giocatore {
+        grid-template-columns: minmax(0, 1fr) 55px 55px 55px;
+        gap: 5px;
+        padding: 12px 2px;
+      }
+
+      .nome-giocatore {
+        font-size: 15px;
+      }
+
+      .numero {
+        margin-right: 4px;
+        font-size: 13px;
+      }
+
+      .campo label {
+        font-size: 12px;
+      }
+
+      .campo input[type="number"] {
+        padding: 8px 1px;
+        font-size: 15px;
+      }
+
+      .azioni {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="admin.html">TORNA ALL'ADMIN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pagelle-admin">
+
+    <h1>Pagelle e MVP</h1>
+    <p class="sottotitolo">
+      Voti, prestazioni e migliore in campo
+    </p>
+
+    <section class="pannello">
+      <label for="partita">SELEZIONA LA PARTITA</label>
+      <select id="partita">
+        <option value="">Caricamento partite...</option>
+      </select>
+
+      <p class="istruzioni">
+        Verranno mostrati esclusivamente i giocatori convocati
+        per la partita selezionata.
+      </p>
+    </section>
+
+    <section class="pannello" id="pannello-giocatori" hidden>
+
+      <h2>Pagelle Gransi Blu</h2>
+
+      <p class="istruzioni">
+        Inserisci il voto e i minuti giocati. Puoi scegliere
+        un solo MVP per partita.
+      </p>
+
+      <div id="elenco-giocatori"></div>
+
+      <div class="riepilogo">
+        Giocatori convocati: <strong id="conteggio">0</strong>
+      </div>
+
+      <div class="azioni">
+        <button id="salva" type="button">SALVA PAGELLE E MVP</button>
+        <button class="indietro" type="button"
+          onclick="location.href='admin.html'">
+          TORNA ALL'ADMIN
+        </button>
+      </div>
+
+      <div id="messaggio"></div>
+
+    </section>
+
+  </main>
+
+  <script type="module">
+    import { supabase } from './js/supabase.js';
+
+    const selettore = document.getElementById('partita');
+    const elenco = document.getElementById('elenco-giocatori');
+    const pannello = document.getElementById('pannello-giocatori');
+    const messaggio = document.getElementById('messaggio');
+    const bottoneSalva = document.getElementById('salva');
+    const conteggio = document.getElementById('conteggio');
+
+    let giocatori = [];
+    let partitaSelezionata = null;
+
+    const ruoli = [
+      { nome: 'Portiere', titolo: 'Portieri' },
+      { nome: 'Difensore', titolo: 'Difensori' },
+      { nome: 'Centrocampista', titolo: 'Centrocampisti' },
+      { nome: 'Attaccante', titolo: 'Attaccanti' }
+    ];
+
+    function mostraMessaggio(testo, errore = false) {
+      messaggio.textContent = testo;
+      messaggio.style.color = errore ? '#ff7777' : '#38aefb';
+    }
+
+    function dataItaliana(data) {
+      if (!data) return '';
+      return new Date(data + 'T12:00:00').toLocaleDateString('it-IT');
+    }
+
+    async function controllaAdmin() {
+      const { data: sessione } = await supabase.auth.getSession();
+
+      if (!sessione.session) {
+        location.href = 'accesso-admin.html';
+        return false;
+      }
+
+      const { data, error } = await supabase
+        .from('admin_users')
+        .select('*')
+        .eq('user_id', sessione.session.user.id)
+        .maybeSingle();
+
+      if (error || !data) {
+        alert('Non hai i permessi per accedere.');
+        location.href = 'accesso-admin.html';
+        return false;
+      }
+
+      return true;
+    }
+
+    async function caricaPartite() {
+      const { data, error } = await supabase
+        .from('matches')
+        .select('id, match_date, opponent, status, matchday')
+        .order('match_date', { ascending: false });
+
+      if (error) {
+        mostraMessaggio('Errore caricamento partite: ' + error.message, true);
+        return;
+      }
+
+      selettore.innerHTML =
+        '<option value="">Seleziona una partita</option>';
+
+      data.forEach(partita => {
+        const option = document.createElement('option');
+        option.value = partita.id;
+
+        let descrizione = dataItaliana(partita.match_date);
+        descrizione += ' - ' + partita.opponent;
+
+        if (partita.matchday) {
+          descrizione += ' - Giornata ' + partita.matchday;
+        }
+
+        if (partita.status === 'terminata') {
+          descrizione += ' (Terminata)';
+        }
+
+        option.textContent = descrizione;
+        selettore.appendChild(option);
+      });
+    }
+
+    async function caricaGiocatori(partitaId) {
+      mostraMessaggio('Caricamento pagelle...');
+
+      const { data: convocazioni, error: erroreConvocazioni } =
+        await supabase
+          .from('match_players')
+          .select('player_id, rating, is_mvp, minutes_played')
+          .eq('match_id', partitaId)
+          .eq('called_up', true);
+
+      if (erroreConvocazioni) {
+        mostraMessaggio(
+          'Errore caricamento convocati: ' + erroreConvocazioni.message,
+          true
+        );
+        return;
+      }
+
+      const idGiocatori = (convocazioni || []).map(
+        elemento => elemento.player_id
+      );
+
+      if (idGiocatori.length === 0) {
+        giocatori = [];
+        disegnaGiocatori();
+        pannello.hidden = false;
+        mostraMessaggio('Non ci sono ancora giocatori convocati per questa partita.');
+        return;
+      }
+
+      const { data: rosa, error: erroreRosa } = await supabase
+        .from('players')
+        .select('id, shirt_number, first_name, last_name, role')
+        .in('id', idGiocatori)
+        .eq('active', true)
+        .order('shirt_number', { ascending: true });
+
+      if (erroreRosa) {
+        mostraMessaggio(
+          'Errore caricamento rosa: ' + erroreRosa.message,
+          true
+        );
+        return;
+      }
+
+      giocatori = (rosa || []).map(giocatore => {
+        const dati = convocazioni.find(
+          elemento => elemento.player_id === giocatore.id
+        );
+
+        return {
+          ...giocatore,
+          rating: dati?.rating ?? '',
+          is_mvp: dati?.is_mvp ?? false,
+          minutes_played: dati?.minutes_played ?? 0
+        };
+      });
+
+      disegnaGiocatori();
+      pannello.hidden = false;
+      mostraMessaggio('');
+    }
+
+    function disegnaGiocatori() {
+      elenco.innerHTML = '';
+
+      if (giocatori.length === 0) {
+        elenco.innerHTML = `
+          <div class="nessun-giocatore">
+            Nessun convocato per questa partita.<br>
+            Vai su Gestione Convocati per selezionare i giocatori.
+          </div>
+        `;
+        conteggio.textContent = '0';
+        return;
+      }
+
+      ruoli.forEach(ruolo => {
+        const gruppo = giocatori.filter(
+          giocatore => giocatore.role === ruolo.nome
+        );
+
+        if (!gruppo.length) return;
+
+        const titolo = document.createElement('div');
+        titolo.className = 'ruolo';
+        titolo.textContent = ruolo.titolo;
+        elenco.appendChild(titolo);
+
+        gruppo.forEach(giocatore => {
+          const riga = document.createElement('div');
+          riga.className = 'giocatore';
+          riga.dataset.id = giocatore.id;
+
+          const nome = document.createElement('div');
+          nome.className = 'nome-giocatore';
+
+          const numero = document.createElement('span');
+          numero.className = 'numero';
+          numero.textContent = '#' + giocatore.shirt_number;
+
+          nome.append(
+            numero,
+            document.createTextNode(
+              giocatore.first_name + ' ' + giocatore.last_name
+            )
+          );
+
+          riga.appendChild(nome);
+
+          riga.appendChild(
+            creaCampo('Voto', 'number', 'voto', giocatore.rating)
+          );
+
+          riga.appendChild(
+            creaCampo('Minuti', 'number', 'minuti', giocatore.minutes_played)
+          );
+
+          riga.appendChild(
+            creaCampo('MVP ⭐', 'checkbox', 'mvp', giocatore.is_mvp)
+          );
+
+          elenco.appendChild(riga);
+        });
+      });
+
+      conteggio.textContent = giocatori.length;
+
+      elenco.querySelectorAll('[name="mvp"]').forEach(input => {
+        input.addEventListener('change', () => {
+          if (!input.checked) return;
+
+          elenco.querySelectorAll('[name="mvp"]').forEach(altro => {
+            if (altro !== input) altro.checked = false;
+          });
+        });
+      });
+    }
+
+    function creaCampo(titolo, tipo, nome, valore) {
+      const contenitore = document.createElement('div');
+      contenitore.className = 'campo';
+
+      const label = document.createElement('label');
+      label.textContent = titolo;
+
+      const input = document.createElement('input');
+      input.type = tipo;
+      input.name = nome;
+
+      if (tipo === 'checkbox') {
+        input.checked = valore;
+        contenitore.classList.add('mvp-campo');
+      } else {
+        input.value = valore;
+        input.min = 0;
+
+        if (nome === 'voto') {
+          input.max = 10;
+          input.step = 0.5;
+          input.placeholder = '-';
+        }
+
+        if (nome === 'minuti') {
+          input.max = 120;
+          input.step = 1;
+        }
+      }
+
+      contenitore.append(label, input);
+      return contenitore;
+    }
+
+    async function salvaPagelle() {
+      if (!partitaSelezionata || giocatori.length === 0) return;
+
+      bottoneSalva.disabled = true;
+      bottoneSalva.textContent = 'SALVATAGGIO...';
+      mostraMessaggio('Salvataggio in corso...');
+
+      const righe = [...elenco.querySelectorAll('.giocatore')];
+
+      const dati = [];
+
+      for (const riga of righe) {
+        const playerId = riga.dataset.id;
+        const votoInput = riga.querySelector('[name="voto"]').value;
+        const minutiInput = riga.querySelector('[name="minuti"]').value;
+        const mvp = riga.querySelector('[name="mvp"]').checked;
+
+        const voto = votoInput === '' ? null : Number(votoInput);
+        const minuti = minutiInput === '' ? 0 : Number(minutiInput);
+
+        if (voto !== null &&
+            (!Number.isFinite(voto) || voto < 0 || voto > 10 ||
+             voto * 2 !== Math.round(voto * 2))) {
+          mostraMessaggio(
+            'Il voto deve essere tra 0 e 10, con incrementi di 0,5.',
+            true
+          );
+          bottoneSalva.disabled = false;
+          bottoneSalva.textContent = 'SALVA PAGELLE E MVP';
+          return;
+        }
+
+        if (!Number.isInteger(minuti) || minuti < 0 || minuti > 120) {
+          mostraMessaggio(
+            'I minuti devono essere un numero intero tra 0 e 120.',
+            true
+          );
+          bottoneSalva.disabled = false;
+          bottoneSalva.textContent = 'SALVA PAGELLE E MVP';
+          return;
+        }
+
+        dati.push({
+          player_id: playerId,
+          rating: voto,
+          is_mvp: mvp,
+          minutes_played: minuti
+        });
+      }
+
+      const mvpSelezionati = dati.filter(elemento => elemento.is_mvp);
+
+      if (mvpSelezionati.length > 1) {
+        mostraMessaggio('Puoi selezionare un solo MVP.', true);
+        bottoneSalva.disabled = false;
+        bottoneSalva.textContent = 'SALVA PAGELLE E MVP';
+        return;
+      }
+
+      let erroreSalvataggio = null;
+
+      for (const dato of dati) {
+        const { error } = await supabase
+          .from('match_players')
+          .update({
+            rating: dato.rating,
+            is_mvp: dato.is_mvp,
+            minutes_played: dato.minutes_played
+          })
+          .eq('match_id', partitaSelezionata)
+          .eq('player_id', dato.player_id)
+          .eq('called_up', true);
+
+        if (error) {
+          erroreSalvataggio = error;
+          break;
+        }
+      }
+
+      if (erroreSalvataggio) {
+        mostraMessaggio(
+          'Errore salvataggio: ' + erroreSalvataggio.message,
+          true
+        );
+      } else {
+        mostraMessaggio('Pagelle, minuti e MVP salvati correttamente!');
+        await caricaGiocatori(partitaSelezionata);
+      }
+
+      bottoneSalva.disabled = false;
+      bottoneSalva.textContent = 'SALVA PAGELLE E MVP';
+    }
+
+    selettore.addEventListener('change', async () => {
+      partitaSelezionata = selettore.value;
+
+      if (!partitaSelezionata) {
+        pannello.hidden = true;
+        return;
+      }
+
+      await caricaGiocatori(partitaSelezionata);
+    });
+
+    bottoneSalva.addEventListener('click', salvaPagelle);
+
+    const autorizzato = await controllaAdmin();
+
+    if (autorizzato) {
+      await caricaPartite();
+    }
+  </script>
+
+</body>
+</html>

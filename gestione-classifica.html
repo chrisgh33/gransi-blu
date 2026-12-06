@@ -1,0 +1,582 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#02287d">
+  <title>Gransi Blu | Gestione Classifica</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .gestione-classifica {
+      max-width: 1050px;
+      margin: 35px auto;
+      padding: 20px;
+      color: white;
+    }
+
+    .gestione-classifica h1 {
+      color: #38aefb;
+      font-size: clamp(35px, 7vw, 55px);
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .gestione-classifica h2 {
+      color: #38aefb;
+      font-size: 28px;
+      margin: 30px 0 15px;
+    }
+
+    .form-classifica {
+      background: #02287d;
+      border: 2px solid #38aefb;
+      padding: 22px;
+    }
+
+    .form-classifica label {
+      display: block;
+      color: #38aefb;
+      margin: 13px 0 6px;
+    }
+
+    .form-classifica input,
+    .form-classifica select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      font-size: 16px;
+      color: #111;
+      background: white;
+      border: 1px solid #38aefb;
+    }
+
+    .griglia-statistiche {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .form-classifica button,
+    .riga-classifica button {
+      border: 0;
+      padding: 12px 18px;
+      margin-top: 18px;
+      background: #38aefb;
+      color: white;
+      font-family: 'Antonio', sans-serif;
+      font-size: 18px;
+      font-style: italic;
+      cursor: pointer;
+    }
+
+    .form-classifica button:hover,
+    .riga-classifica button:hover {
+      opacity: .85;
+    }
+
+    .annulla {
+      background: #555 !important;
+      margin-left: 8px;
+    }
+
+    .riga-classifica {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 15px;
+      margin-bottom: 12px;
+      background: #02287d;
+      border-left: 5px solid #38aefb;
+    }
+
+    .riga-classifica img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      background: white;
+      padding: 3px;
+    }
+
+    .riga-classifica-info {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .riga-classifica-info p {
+      margin: 5px 0 0;
+      color: #38aefb;
+      font-size: 14px;
+    }
+
+    .riga-classifica .elimina {
+      background: #c62828;
+    }
+
+    .messaggio {
+      text-align: center;
+      margin: 18px 0;
+      overflow-wrap: anywhere;
+      color: #38aefb;
+    }
+
+    .nota {
+      opacity: .8;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-top: 15px;
+    }
+
+    @media (max-width: 700px) {
+      .griglia-statistiche {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .riga-classifica {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .riga-classifica button {
+        width: 100%;
+        margin-top: 5px;
+      }
+
+      .annulla {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="admin.html">TORNA ALL'ADMIN</a>
+        <a href="classifica.html">VEDI CLASSIFICA</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="gestione-classifica">
+    <h1>CLASSIFICA MANUALE</h1>
+    <p style="text-align:center;">GRANSI BLU · PANNELLO RISERVATO</p>
+
+    <h2 id="titolo-form">AGGIUNGI SQUADRA ALLA CLASSIFICA</h2>
+
+    <form id="form-classifica" class="form-classifica">
+      <input type="hidden" id="riga-id">
+
+      <label for="squadra">Squadra</label>
+      <select id="squadra" required>
+        <option value="">Caricamento squadre...</option>
+      </select>
+
+      <div class="griglia-statistiche">
+        <div>
+          <label for="posizione">Posizione</label>
+          <input type="number" id="posizione" min="1" required value="1">
+        </div>
+
+        <div>
+          <label for="giocate">Giocate (G)</label>
+          <input type="number" id="giocate" min="0" required value="0">
+        </div>
+
+        <div>
+          <label for="vittorie">Vittorie (V)</label>
+          <input type="number" id="vittorie" min="0" required value="0">
+        </div>
+
+        <div>
+          <label for="pareggi">Pareggi (N)</label>
+          <input type="number" id="pareggi" min="0" required value="0">
+        </div>
+
+        <div>
+          <label for="sconfitte">Sconfitte (P)</label>
+          <input type="number" id="sconfitte" min="0" required value="0">
+        </div>
+
+        <div>
+          <label for="gol-fatti">Gol fatti (GF)</label>
+          <input type="number" id="gol-fatti" min="0" required value="0">
+        </div>
+
+        <div>
+          <label for="gol-subiti">Gol subiti (GS)</label>
+          <input type="number" id="gol-subiti" min="0" required value="0">
+        </div>
+
+        <div>
+          <label for="punti">Punti (PTI)</label>
+          <input type="number" id="punti" required value="0">
+        </div>
+      </div>
+
+      <button type="submit" id="pulsante-salva">AGGIUNGI ALLA CLASSIFICA</button>
+      <button type="button" id="pulsante-annulla" class="annulla" hidden>
+        ANNULLA MODIFICA
+      </button>
+
+      <p class="nota">
+        Tutti i valori sono manuali. La differenza reti viene calcolata
+        automaticamente. I punti non vengono calcolati dai risultati.
+      </p>
+    </form>
+
+    <div id="messaggio" class="messaggio"></div>
+
+    <h2>SQUADRE IN CLASSIFICA</h2>
+    <div id="lista-classifica">Caricamento...</div>
+  </main>
+
+  <script type="module">
+    import { supabase } from './js/supabase.js';
+
+    const $ = id => document.getElementById(id);
+
+    const form = $('form-classifica');
+    const selectSquadra = $('squadra');
+    const lista = $('lista-classifica');
+    const messaggio = $('messaggio');
+
+    let squadre = [];
+    let classifica = [];
+
+    function avviso(testo, errore = false) {
+      messaggio.textContent = testo;
+      messaggio.style.color = errore ? '#ff7777' : '#38aefb';
+    }
+
+    function escapeHTML(testo) {
+      return String(testo ?? '').replace(/[&<>"']/g, carattere => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      })[carattere]);
+    }
+
+    async function verificaAmministratore() {
+      const { data: sessionData, error: sessionError } =
+        await supabase.auth.getSession();
+
+      if (sessionError || !sessionData.session) {
+        window.location.href = 'accesso-admin.html';
+        return false;
+      }
+
+      const { data: admin, error } = await supabase
+        .from('admin_users')
+        .select('user_id')
+        .eq('user_id', sessionData.session.user.id)
+        .maybeSingle();
+
+      if (error || !admin) {
+        alert('Non hai i permessi per accedere.');
+        window.location.href = 'accesso-admin.html';
+        return false;
+      }
+
+      return true;
+    }
+
+    async function caricaDati() {
+      avviso('Caricamento classifica...');
+
+      const [risultatoSquadre, risultatoClassifica] = await Promise.all([
+        supabase
+          .from('league_teams')
+          .select('id, name, logo_url')
+          .order('name', { ascending: true }),
+
+        supabase
+          .from('league_standings')
+          .select('*')
+          .order('position', { ascending: true })
+      ]);
+
+      if (risultatoSquadre.error) {
+        avviso('Errore squadre: ' + risultatoSquadre.error.message, true);
+        return;
+      }
+
+      if (risultatoClassifica.error) {
+        avviso('Errore classifica: ' + risultatoClassifica.error.message, true);
+        return;
+      }
+
+      squadre = risultatoSquadre.data || [];
+      classifica = risultatoClassifica.data || [];
+
+      // Se la classifica è vuota, importa automaticamente
+      // le squadre già presenti in Gestione Campionato.
+      if (classifica.length === 0 && squadre.length > 0) {
+        const iniziali = squadre.map((squadra, indice) => ({
+          team_id: squadra.id,
+          team_name: squadra.name,
+          logo_url: squadra.logo_url,
+          position: indice + 1,
+          played: 0,
+          wins: 0,
+          draws: 0,
+          losses: 0,
+          goals_for: 0,
+          goals_against: 0,
+          points: 0
+        }));
+
+        const { error } = await supabase
+          .from('league_standings')
+          .insert(iniziali);
+
+        if (error) {
+          avviso('Errore creazione classifica: ' + error.message, true);
+          return;
+        }
+
+        const { data, error: erroreRicarica } = await supabase
+          .from('league_standings')
+          .select('*')
+          .order('position', { ascending: true });
+
+        if (erroreRicarica) {
+          avviso('Errore: ' + erroreRicarica.message, true);
+          return;
+        }
+
+        classifica = data || [];
+      }
+
+      aggiornaSelect();
+      mostraClassifica();
+      avviso('Classifica caricata.');
+    }
+
+    function aggiornaSelect() {
+      const idInModifica = $('riga-id').value;
+      const valoreAttuale = selectSquadra.value;
+
+      selectSquadra.innerHTML = '<option value="">Seleziona squadra</option>';
+
+      const giaInserite = classifica
+        .filter(riga => riga.id !== idInModifica)
+        .map(riga => String(riga.team_id));
+
+      squadre.forEach(squadra => {
+        if (giaInserite.includes(String(squadra.id))) return;
+
+        const option = document.createElement('option');
+        option.value = squadra.id;
+        option.textContent = squadra.name;
+        selectSquadra.appendChild(option);
+      });
+
+      if (valoreAttuale) selectSquadra.value = valoreAttuale;
+    }
+
+    function mostraClassifica() {
+      lista.innerHTML = '';
+
+      if (classifica.length === 0) {
+        lista.textContent = 'Nessuna squadra in classifica.';
+        return;
+      }
+
+      classifica
+        .slice()
+        .sort((a, b) => Number(a.position) - Number(b.position))
+        .forEach(riga => {
+          const squadra = squadre.find(
+            s => String(s.id) === String(riga.team_id)
+          );
+
+          const nome = squadra?.name || riga.team_name || 'Squadra';
+          const logo = squadra?.logo_url || riga.logo_url;
+          const differenza = Number(riga.goals_for) - Number(riga.goals_against);
+
+          const elemento = document.createElement('div');
+          elemento.className = 'riga-classifica';
+
+          const info = document.createElement('div');
+          info.className = 'riga-classifica-info';
+
+          if (logo) {
+            const img = document.createElement('img');
+            img.src = logo;
+            img.alt = 'Logo ' + nome;
+            info.appendChild(img);
+          }
+
+          const testo = document.createElement('div');
+          testo.innerHTML = `
+            <strong>${Number(riga.position)}° · ${escapeHTML(nome)}</strong>
+            <p>
+              G ${riga.played} · V ${riga.wins} · N ${riga.draws} ·
+              P ${riga.losses} · GF ${riga.goals_for} ·
+              GS ${riga.goals_against} · DR ${differenza > 0 ? '+' : ''}${differenza} ·
+              PTI ${riga.points}
+            </p>
+          `;
+
+          info.appendChild(testo);
+
+          const modifica = document.createElement('button');
+          modifica.textContent = 'MODIFICA';
+          modifica.addEventListener('click', () => modificaRiga(riga));
+
+          const elimina = document.createElement('button');
+          elimina.className = 'elimina';
+          elimina.textContent = 'ELIMINA';
+          elimina.addEventListener('click', () => eliminaRiga(riga, nome));
+
+          elemento.append(info, modifica, elimina);
+          lista.appendChild(elemento);
+        });
+    }
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+
+      const id = $('riga-id').value;
+      const teamId = selectSquadra.value;
+      const squadra = squadre.find(s => String(s.id) === String(teamId));
+
+      if (!squadra) {
+        avviso('Seleziona una squadra.', true);
+        return;
+      }
+
+      const numeri = [
+        'posizione', 'giocate', 'vittorie', 'pareggi',
+        'sconfitte', 'gol-fatti', 'gol-subiti'
+      ];
+
+      for (const campo of numeri) {
+        const valore = Number($(campo).value);
+        if (!Number.isInteger(valore) || valore < 0) {
+          avviso('Inserisci numeri interi validi e non negativi.', true);
+          return;
+        }
+      }
+
+      const punti = Number($('punti').value);
+      if (!Number.isInteger(punti)) {
+        avviso('Inserisci un numero valido di punti.', true);
+        return;
+      }
+
+      const dati = {
+        team_id: squadra.id,
+        team_name: squadra.name,
+        logo_url: squadra.logo_url || null,
+        position: Number($('posizione').value),
+        played: Number($('giocate').value),
+        wins: Number($('vittorie').value),
+        draws: Number($('pareggi').value),
+        losses: Number($('sconfitte').value),
+        goals_for: Number($('gol-fatti').value),
+        goals_against: Number($('gol-subiti').value),
+        points: punti,
+        updated_at: new Date().toISOString()
+      };
+
+      avviso('Salvataggio in corso...');
+
+      let risultato;
+
+      if (id) {
+        risultato = await supabase
+          .from('league_standings')
+          .update(dati)
+          .eq('id', id);
+      } else {
+        risultato = await supabase
+          .from('league_standings')
+          .insert([dati]);
+      }
+
+      if (risultato.error) {
+        avviso('Errore salvataggio: ' + risultato.error.message, true);
+        return;
+      }
+
+      avviso(id ? 'Modifiche salvate!' : 'Squadra aggiunta alla classifica!');
+      resetForm();
+      await caricaDati();
+    });
+
+    function modificaRiga(riga) {
+      $('riga-id').value = riga.id;
+      aggiornaSelect();
+      selectSquadra.value = riga.team_id || '';
+
+      $('posizione').value = riga.position ?? 1;
+      $('giocate').value = riga.played ?? 0;
+      $('vittorie').value = riga.wins ?? 0;
+      $('pareggi').value = riga.draws ?? 0;
+      $('sconfitte').value = riga.losses ?? 0;
+      $('gol-fatti').value = riga.goals_for ?? 0;
+      $('gol-subiti').value = riga.goals_against ?? 0;
+      $('punti').value = riga.points ?? 0;
+
+      $('titolo-form').textContent = 'MODIFICA SQUADRA';
+      $('pulsante-salva').textContent = 'SALVA MODIFICHE';
+      $('pulsante-annulla').hidden = false;
+
+      form.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    async function eliminaRiga(riga, nome) {
+      if (!confirm(`Vuoi togliere ${nome} dalla classifica? La squadra non verrà eliminata dal campionato.`)) {
+        return;
+      }
+
+      const { error } = await supabase
+        .from('league_standings')
+        .delete()
+        .eq('id', riga.id);
+
+      if (error) {
+        avviso('Errore eliminazione: ' + error.message, true);
+        return;
+      }
+
+      avviso('Squadra rimossa dalla classifica.');
+      resetForm();
+      await caricaDati();
+    }
+
+    function resetForm() {
+      form.reset();
+      $('riga-id').value = '';
+      $('posizione').value = 1;
+      $('giocate').value = 0;
+      $('vittorie').value = 0;
+      $('pareggi').value = 0;
+      $('sconfitte').value = 0;
+      $('gol-fatti').value = 0;
+      $('gol-subiti').value = 0;
+      $('punti').value = 0;
+      $('titolo-form').textContent = 'AGGIUNGI SQUADRA ALLA CLASSIFICA';
+      $('pulsante-salva').textContent = 'AGGIUNGI ALLA CLASSIFICA';
+      $('pulsante-annulla').hidden = true;
+      aggiornaSelect();
+    }
+
+    $('pulsante-annulla').addEventListener('click', resetForm);
+
+    const autorizzato = await verificaAmministratore();
+    if (autorizzato) await caricaDati();
+  </script>
+</body>
+</html>

@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#02287d">
+  <title>Gestione Convocati | Gransi Blu</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .convocati-admin {
+      max-width: 950px;
+      margin: 35px auto;
+      padding: 20px;
+      color: white;
+    }
+
+    .convocati-admin h1 {
+      color: #38aefb;
+      font-size: 42px;
+      text-align: center;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .sottotitolo {
+      text-align: center;
+      font-size: 19px;
+      margin-bottom: 30px;
+    }
+
+    .pannello-convocati {
+      background: #02287d;
+      border: 2px solid #38aefb;
+      padding: 22px;
+      margin-bottom: 25px;
+    }
+
+    .pannello-convocati h2 {
+      color: #38aefb;
+      font-size: 28px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .pannello-convocati label {
+      display: block;
+      color: #38aefb;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .pannello-convocati select {
+      width: 100%;
+      padding: 13px;
+      border: 2px solid #38aefb;
+      background: white;
+      color: #02287d;
+      font-family: 'Antonio', sans-serif;
+      font-size: 18px;
+    }
+
+    .istruzioni {
+      margin-top: 12px;
+      font-size: 16px;
+      line-height: 1.5;
+      opacity: .85;
+    }
+
+    .ruolo {
+      background: #38aefb;
+      color: #02287d;
+      padding: 12px 16px;
+      margin: 25px 0 10px;
+      font-size: 23px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .giocatore {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 13px 10px;
+      border-bottom: 1px solid rgba(255,255,255,.2);
+    }
+
+    .nome-giocatore {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .numero {
+      color: #38aefb;
+      margin-right: 9px;
+    }
+
+    .selezione {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: white;
+      font-size: 17px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .selezione input {
+      width: 23px;
+      height: 23px;
+      accent-color: #38aefb;
+      cursor: pointer;
+    }
+
+    .riepilogo {
+      background: rgba(56,174,251,.12);
+      border: 1px solid #38aefb;
+      padding: 15px;
+      margin-top: 22px;
+      text-align: center;
+      font-size: 21px;
+    }
+
+    .azioni {
+      display: flex;
+      gap: 12px;
+      margin-top: 25px;
+      flex-wrap: wrap;
+    }
+
+    .azioni button {
+      flex: 1;
+      min-width: 180px;
+      padding: 15px 20px;
+      border: 0;
+      background: #38aefb;
+      color: #02287d;
+      font-family: 'Antonio', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .azioni button:hover {
+      background: white;
+    }
+
+    .azioni .indietro {
+      background: white;
+      color: #02287d;
+    }
+
+    .azioni button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    #messaggio {
+      margin-top: 18px;
+      font-size: 18px;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .convocati-admin {
+        padding: 12px;
+        margin: 20px auto;
+      }
+
+      .convocati-admin h1 {
+        font-size: 34px;
+      }
+
+      .pannello-convocati {
+        padding: 14px;
+      }
+
+      .nome-giocatore {
+        font-size: 17px;
+      }
+
+      .selezione {
+        font-size: 15px;
+      }
+
+      .azioni {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="admin.html">TORNA ALL'ADMIN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="convocati-admin">
+
+    <h1>Gestione convocati</h1>
+    <p class="sottotitolo">
+      Seleziona i giocatori che prenderanno parte alla partita
+    </p>
+
+    <section class="pannello-convocati">
+      <label for="partita">SELEZIONA LA PARTITA</label>
+      <select id="partita">
+        <option value="">Caricamento partite...</option>
+      </select>
+
+      <p class="istruzioni">
+        Scegli la partita e spunta i giocatori da convocare.
+        Ricordati di salvare le modifiche.
+      </p>
+    </section>
+
+    <section class="pannello-convocati" id="pannello-giocatori" hidden>
+
+      <h2>Rosa Gransi Blu</h2>
+
+      <p class="istruzioni">
+        Seleziona o deseleziona i giocatori per comporre la convocazione.
+      </p>
+
+      <div id="elenco-giocatori"></div>
+
+      <div class="riepilogo">
+        Giocatori convocati: <strong id="conteggio">0</strong>
+      </div>
+
+      <div class="azioni">
+        <button id="salva" type="button">SALVA CONVOCATI</button>
+        <button class="indietro" type="button"
+          onclick="location.href='admin.html'">
+          TORNA ALL'ADMIN
+        </button>
+      </div>
+
+      <div id="messaggio"></div>
+
+    </section>
+
+  </main>
+
+  <script type="module">
+    import { supabase } from './js/supabase.js';
+
+    const selettore = document.getElementById('partita');
+    const elenco = document.getElementById('elenco-giocatori');
+    const pannello = document.getElementById('pannello-giocatori');
+    const messaggio = document.getElementById('messaggio');
+    const bottoneSalva = document.getElementById('salva');
+    const conteggio = document.getElementById('conteggio');
+
+    let giocatori = [];
+    let datiEsistenti = [];
+    let partitaSelezionata = null;
+
+    const ruoli = [
+      { nome: 'Portiere', titolo: 'Portieri' },
+      { nome: 'Difensore', titolo: 'Difensori' },
+      { nome: 'Centrocampista', titolo: 'Centrocampisti' },
+      { nome: 'Attaccante', titolo: 'Attaccanti' }
+    ];
+
+    function mostraMessaggio(testo, errore = false) {
+      messaggio.textContent = testo;
+      messaggio.style.color = errore ? '#ff7777' : '#38aefb';
+    }
+
+    function dataItaliana(data) {
+      if (!data) return '';
+      return new Date(data + 'T12:00:00').toLocaleDateString('it-IT');
+    }
+
+    async function controllaAdmin() {
+      const { data: sessione } = await supabase.auth.getSession();
+
+      if (!sessione.session) {
+        location.href = 'accesso-admin.html';
+        return false;
+      }
+
+      const { data, error } = await supabase
+        .from('admin_users')
+        .select('*')
+        .eq('user_id', sessione.session.user.id)
+        .maybeSingle();
+
+      if (error || !data) {
+        alert('Non hai i permessi per accedere.');
+        location.href = 'accesso-admin.html';
+        return false;
+      }
+
+      return true;
+    }
+
+    async function caricaPartite() {
+      const { data, error } = await supabase
+        .from('matches')
+        .select('id, match_date, opponent, status, matchday')
+        .order('match_date', { ascending: false });
+
+      if (error) {
+        mostraMessaggio('Errore caricamento partite: ' + error.message, true);
+        return;
+      }
+
+      selettore.innerHTML =
+        '<option value="">Seleziona una partita</option>';
+
+      data.forEach(partita => {
+        const option = document.createElement('option');
+        option.value = partita.id;
+
+        let descrizione = dataItaliana(partita.match_date);
+        descrizione += ' - ' + partita.opponent;
+
+        if (partita.matchday) {
+          descrizione += ' - Giornata ' + partita.matchday;
+        }
+
+        if (partita.status === 'terminata') {
+          descrizione += ' (Terminata)';
+        }
+
+        option.textContent = descrizione;
+        selettore.appendChild(option);
+      });
+    }
+
+    async function caricaGiocatori(partitaId) {
+      mostraMessaggio('Caricamento giocatori...');
+
+      const [risultatoGiocatori, risultatoDati] = await Promise.all([
+        supabase
+          .from('players')
+          .select('id, shirt_number, first_name, last_name, role')
+          .eq('active', true)
+          .order('shirt_number', { ascending: true }),
+
+        supabase
+          .from('match_players')
+          .select('player_id, called_up')
+          .eq('match_id', partitaId)
+      ]);
+
+      if (risultatoGiocatori.error) {
+        mostraMessaggio(
+          'Errore giocatori: ' + risultatoGiocatori.error.message,
+          true
+        );
+        return;
+      }
+
+      if (risultatoDati.error) {
+        mostraMessaggio(
+          'Errore convocazioni: ' + risultatoDati.error.message,
+          true
+        );
+        return;
+      }
+
+      giocatori = risultatoGiocatori.data || [];
+      datiEsistenti = risultatoDati.data || [];
+
+      disegnaGiocatori();
+      pannello.hidden = false;
+      mostraMessaggio('');
+    }
+
+    function disegnaGiocatori() {
+      elenco.innerHTML = '';
+
+      ruoli.forEach(ruolo => {
+        const gruppo = giocatori.filter(
+          giocatore => giocatore.role === ruolo.nome
+        );
+
+        if (!gruppo.length) return;
+
+        const titolo = document.createElement('div');
+        titolo.className = 'ruolo';
+        titolo.textContent = ruolo.titolo;
+        elenco.appendChild(titolo);
+
+        gruppo.forEach(giocatore => {
+          const precedente = datiEsistenti.find(
+            dato => dato.player_id === giocatore.id
+          );
+
+          const riga = document.createElement('div');
+          riga.className = 'giocatore';
+          riga.dataset.id = giocatore.id;
+
+          const nome = document.createElement('div');
+          nome.className = 'nome-giocatore';
+
+          const numero = document.createElement('span');
+          numero.className = 'numero';
+          numero.textContent = '#' + giocatore.shirt_number;
+
+          nome.append(
+            numero,
+            document.createTextNode(
+              giocatore.first_name + ' ' + giocatore.last_name
+            )
+          );
+
+          const label = document.createElement('label');
+          label.className = 'selezione';
+
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.name = 'convocato';
+          checkbox.checked = precedente?.called_up ?? false;
+
+          checkbox.addEventListener('change', aggiornaConteggio);
+
+          label.append(checkbox, document.createTextNode('Convocato'));
+
+          riga.append(nome, label);
+          elenco.appendChild(riga);
+        });
+      });
+
+      aggiornaConteggio();
+    }
+
+    function aggiornaConteggio() {
+      const selezionati = elenco.querySelectorAll(
+        '[name="convocato"]:checked'
+      );
+
+      conteggio.textContent = selezionati.length;
+    }
+
+    async function salvaConvocati() {
+      if (!partitaSelezionata) return;
+
+      bottoneSalva.disabled = true;
+      bottoneSalva.textContent = 'SALVATAGGIO...';
+      mostraMessaggio('Salvataggio in corso...');
+
+      const righe = [...elenco.querySelectorAll('.giocatore')];
+
+      const dati = righe.map(riga => ({
+        match_id: partitaSelezionata,
+        player_id: riga.dataset.id,
+        called_up: riga.querySelector('[name="convocato"]').checked
+      }));
+
+      const { error } = await supabase
+        .from('match_players')
+        .upsert(dati, {
+          onConflict: 'match_id,player_id'
+        });
+
+      if (error) {
+        mostraMessaggio('Errore salvataggio: ' + error.message, true);
+      } else {
+        mostraMessaggio('Convocati salvati correttamente!');
+        await caricaGiocatori(partitaSelezionata);
+      }
+
+      bottoneSalva.disabled = false;
+      bottoneSalva.textContent = 'SALVA CONVOCATI';
+    }
+
+    selettore.addEventListener('change', async () => {
+      partitaSelezionata = selettore.value;
+
+      if (!partitaSelezionata) {
+        pannello.hidden = true;
+        return;
+      }
+
+      await caricaGiocatori(partitaSelezionata);
+    });
+
+    bottoneSalva.addEventListener('click', salvaConvocati);
+
+    const autorizzato = await controllaAdmin();
+
+    if (autorizzato) {
+      await caricaPartite();
+    }
+  </script>
+
+</body>
+</html>

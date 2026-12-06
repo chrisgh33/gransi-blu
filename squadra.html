@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#02287d">
+  <title>La Squadra | Gransi Blu</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* HEADER INTERNO: SOLO LOGO */
+
+    .site-header {
+      min-height: 82px;
+      padding: 10px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      background: #011b55;
+      border-bottom: 1px solid rgba(255,255,255,.15);
+      position: relative;
+      z-index: 10;
+      box-sizing: border-box;
+    }
+
+    .site-header .brand {
+      display: flex;
+      align-items: center;
+      height: 58px;
+      width: auto;
+      max-width: 200px;
+    }
+
+    .site-header .brand img {
+      display: block;
+      width: auto;
+      height: 55px;
+      max-width: 190px;
+      object-fit: contain;
+    }
+
+    /* PULSANTE INDIETRO FUORI DALLA BARRA BLU */
+
+    .squadra-navigazione {
+      padding: 18px 7% 0;
+      background: transparent;
+    }
+
+    .torna {
+      display: inline-block;
+      color: #38aefb;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 700;
+      transition: color .2s;
+    }
+
+    .torna:hover {
+      color: white;
+    }
+
+    .squadra-intro {
+      padding: 85px 8% 45px;
+    }
+
+    .squadra-intro h1 {
+      font-family: 'Antonio', sans-serif;
+      font-size: clamp(65px, 10vw, 125px);
+      line-height: .9;
+      font-style: italic;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .squadra-intro h1 span {
+      display: block;
+      color: #38aefb;
+    }
+
+    .squadra-sottotitolo {
+      color: #38aefb;
+      font-family: 'Antonio', sans-serif;
+      font-size: clamp(17px, 2.2vw, 27px);
+      font-style: italic;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-top: 15px;
+    }
+
+    .ruolo-sezione {
+      padding: 15px 5% 25px;
+    }
+
+    .titolo-ruolo {
+      color: #fff;
+      font-size: clamp(32px, 5vw, 48px);
+      font-style: italic;
+      text-transform: uppercase;
+      border-left: 8px solid #38aefb;
+      padding-left: 15px;
+      margin-bottom: 20px;
+    }
+
+    /* GRIGLIA GIOCATORI */
+
+    .rosa {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      width: 100%;
+    }
+
+    /* SCHEDA GIOCATORE */
+
+    .giocatore {
+      display: block;
+      min-width: 0;
+      background: #fff;
+      color: #02287d;
+      border-bottom: 4px solid #38aefb;
+      padding: 12px;
+      text-align: center;
+      text-decoration: none;
+      transition: all .25s ease;
+    }
+
+    /* EFFETTO AZZURRO AL PASSAGGIO DEL MOUSE */
+
+    .giocatore:hover {
+      background: #38aefb;
+      color: #fff;
+      transform: translateY(-5px);
+      border-bottom-color: #fff;
+    }
+
+    .giocatore:hover .numero {
+      color: #fff;
+    }
+
+    .foto-rosa {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      margin-bottom: 8px;
+      background: #e8f4fc;
+    }
+
+    .numero {
+      font-size: 42px;
+      font-weight: 700;
+      color: #38aefb;
+      line-height: 1;
+      transition: color .25s ease;
+    }
+
+    .giocatore h3 {
+      font-size: 17px;
+      line-height: 1.15;
+      margin-top: 8px;
+      text-transform: uppercase;
+      overflow-wrap: anywhere;
+    }
+
+    .giocatore p {
+      font-size: 11px;
+      margin-top: 6px;
+      opacity: .8;
+    }
+
+    #messaggio-rosa {
+      padding: 25px 8%;
+      color: white;
+      text-align: center;
+      font-size: 18px;
+    }
+
+    /* TABLET */
+
+    @media (max-width: 1100px) and (min-width: 751px) {
+      .rosa {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .giocatore {
+        padding: 12px;
+      }
+
+      .numero {
+        font-size: 44px;
+      }
+
+      .giocatore h3 {
+        font-size: 18px;
+      }
+    }
+
+    /* TELEFONO */
+
+    @media (max-width: 750px) {
+      .site-header {
+        min-height: 72px;
+        padding: 8px 6%;
+      }
+
+      .site-header .brand {
+        height: 52px;
+      }
+
+      .site-header .brand img {
+        height: 49px;
+      }
+
+      .squadra-navigazione {
+        padding: 16px 6% 0;
+      }
+
+      .rosa {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .ruolo-sezione {
+        padding: 15px 6% 20px;
+      }
+
+      .squadra-intro {
+        padding: 60px 6% 35px;
+      }
+
+      .numero {
+        font-size: 48px;
+      }
+
+      .giocatore {
+        padding: 12px;
+      }
+
+      .giocatore h3 {
+        font-size: 19px;
+      }
+
+      .giocatore p {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- BARRA BLU: SOLO LOGO -->
+
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <img src="images/logo.png" alt="Gransi Blu">
+    </a>
+  </header>
+
+  <!-- PULSANTE INDIETRO: FUORI DALLA BARRA BLU -->
+
+  <div class="squadra-navigazione">
+    <a href="index.html" class="torna">
+      ← INDIETRO
+    </a>
+  </div>
+
+  <main>
+
+    <section class="squadra-intro">
+      <h1>
+        LA
+        <span>SQUADRA</span>
+      </h1>
+
+      <div class="squadra-sottotitolo">
+        GRANSI BLU · 2026/2027
+      </div>
+    </section>
+
+    <div id="messaggio-rosa">CARICAMENTO ROSA...</div>
+
+    <section class="ruolo-sezione" id="sezione-portieri" hidden>
+      <h2 class="titolo-ruolo">PORTIERI</h2>
+      <div class="rosa" id="portieri"></div>
+    </section>
+
+    <section class="ruolo-sezione" id="sezione-difensori" hidden>
+      <h2 class="titolo-ruolo">DIFENSORI</h2>
+      <div class="rosa" id="difensori"></div>
+    </section>
+
+    <section class="ruolo-sezione" id="sezione-centrocampisti" hidden>
+      <h2 class="titolo-ruolo">CENTROCAMPISTI</h2>
+      <div class="rosa" id="centrocampisti"></div>
+    </section>
+
+    <section class="ruolo-sezione" id="sezione-attaccanti" hidden>
+      <h2 class="titolo-ruolo">ATTACCANTI</h2>
+      <div class="rosa" id="attaccanti"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 GRANSI BLU · SITO UFFICIALE
+  </footer>
+
+  <script type="module">
+    const messaggio = document.getElementById('messaggio-rosa');
+
+    const gruppi = {
+      'Portiere': {
+        contenitore: 'portieri',
+        sezione: 'sezione-portieri'
+      },
+      'Difensore': {
+        contenitore: 'difensori',
+        sezione: 'sezione-difensori'
+      },
+      'Centrocampista': {
+        contenitore: 'centrocampisti',
+        sezione: 'sezione-centrocampisti'
+      },
+      'Attaccante': {
+        contenitore: 'attaccanti',
+        sezione: 'sezione-attaccanti'
+      }
+    };
+
+    async function caricaRosa() {
+      try {
+        messaggio.textContent = 'CARICAMENTO ROSA...';
+
+        const { supabase } = await import('./js/supabase.js');
+
+        const { data: giocatori, error } = await supabase
+          .from('players')
+          .select('id, shirt_number, first_name, last_name, role, photo_url')
+          .eq('active', true)
+          .order('shirt_number', { ascending: true });
+
+        if (error) {
+          throw error;
+        }
+
+        Object.values(gruppi).forEach(gruppo => {
+          document.getElementById(gruppo.contenitore).innerHTML = '';
+          document.getElementById(gruppo.sezione).hidden = true;
+        });
+
+        if (!giocatori || giocatori.length === 0) {
+          messaggio.textContent = 'NESSUN GIOCATORE DISPONIBILE.';
+          return;
+        }
+
+        let giocatoriVisualizzati = 0;
+
+        giocatori.forEach(giocatore => {
+          const gruppo = gruppi[giocatore.role];
+
+          if (!gruppo) {
+            console.warn('Ruolo non riconosciuto:', giocatore.role);
+            return;
+          }
+
+          const sezione = document.getElementById(gruppo.sezione);
+          const contenitore = document.getElementById(gruppo.contenitore);
+
+          sezione.hidden = false;
+
+          const card = document.createElement('a');
+          card.className = 'giocatore';
+          card.href = `giocatore.html?id=${encodeURIComponent(giocatore.id)}`;
+
+          const foto = document.createElement('img');
+          foto.className = 'foto-rosa';
+          foto.alt = `Foto di ${giocatore.first_name} ${giocatore.last_name}`;
+          foto.src = giocatore.photo_url || 'images/logo.png';
+
+          foto.onerror = () => {
+            foto.onerror = null;
+            foto.src = 'images/logo.png';
+          };
+
+          const numero = document.createElement('div');
+          numero.className = 'numero';
+          numero.textContent = giocatore.shirt_number;
+
+          const nome = document.createElement('h3');
+          nome.textContent = `${giocatore.first_name} ${giocatore.last_name}`;
+
+          const ruolo = document.createElement('p');
+          ruolo.textContent = giocatore.role.toUpperCase();
+
+          card.append(foto, numero, nome, ruolo);
+          contenitore.appendChild(card);
+
+          giocatoriVisualizzati++;
+        });
+
+        messaggio.textContent = giocatoriVisualizzati > 0
+          ? `${giocatoriVisualizzati} GIOCATORI IN ROSA`
+          : 'NON CI SONO GIOCATORI CON UN RUOLO VALIDO.';
+
+      } catch (errore) {
+        console.error('Errore caricamento rosa:', errore);
+
+        messaggio.textContent =
+          'ERRORE CARICAMENTO ROSA: ' +
+          (errore.message || 'Errore sconosciuto. Controlla la connessione.');
+      }
+    }
+
+    caricaRosa();
+  </script>
+
+</body>
+</html>

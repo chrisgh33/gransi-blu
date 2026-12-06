@@ -1,0 +1,522 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#02287d">
+  <title>Gransi Blu | Gol e Assist</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .eventi-container {
+      max-width: 950px;
+      margin: 0 auto;
+      padding: 40px 7% 70px;
+    }
+
+    .eventi-container h1 {
+      color: white;
+      font-size: clamp(42px, 7vw, 75px);
+      text-align: center;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .eventi-container h1 span { color: #38aefb; }
+
+    .sottotitolo {
+      text-align: center;
+      font-size: 20px;
+      margin-bottom: 35px;
+    }
+
+    .eventi-pannello {
+      border: 2px solid #38aefb;
+      padding: 25px;
+      margin-bottom: 30px;
+      background: rgba(0, 20, 75, .35);
+    }
+
+    .eventi-pannello h2 {
+      color: #38aefb;
+      font-size: 32px;
+      margin-bottom: 22px;
+      text-transform: uppercase;
+    }
+
+    .campo { margin-bottom: 18px; }
+
+    .campo label {
+      display: block;
+      color: #38aefb;
+      font-size: 19px;
+      margin-bottom: 7px;
+    }
+
+    .campo input,
+    .campo select {
+      width: 100%;
+      padding: 13px;
+      border: 2px solid #38aefb;
+      background: white;
+      color: #02287d;
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      border-radius: 0;
+    }
+
+    .salva-evento {
+      width: 100%;
+      padding: 15px;
+      background: #38aefb;
+      color: white;
+      border: none;
+      font-family: 'Antonio', sans-serif;
+      font-size: 25px;
+      font-style: italic;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .salva-evento:hover {
+      background: white;
+      color: #02287d;
+    }
+
+    .salva-evento:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .messaggio {
+      margin-top: 15px;
+      font-size: 18px;
+      text-align: center;
+    }
+
+    .evento-card {
+      background: white;
+      color: #02287d;
+      border-left: 6px solid #38aefb;
+      padding: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .evento-info { font-size: 20px; }
+
+    .evento-info strong {
+      display: block;
+      font-size: 23px;
+    }
+
+    .evento-minuto {
+      font-size: 16px;
+      opacity: .75;
+    }
+
+    .evento-squadra {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: bold;
+      margin-top: 5px;
+      padding: 3px 7px;
+      background: #eaf6ff;
+    }
+
+    .elimina-evento {
+      background: #02287d;
+      color: white;
+      border: none;
+      padding: 9px 13px;
+      font-family: 'Antonio', sans-serif;
+      font-size: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .elimina-evento:hover {
+      background: #38aefb;
+    }
+
+    .nessun-evento {
+      font-size: 20px;
+      text-align: center;
+      padding: 20px;
+      border: 1px solid rgba(255,255,255,.3);
+    }
+
+    .torna-admin {
+      display: inline-block;
+      margin-bottom: 30px;
+      color: #38aefb;
+      font-size: 20px;
+    }
+
+    @media (max-width: 550px) {
+      .eventi-container { padding: 30px 5% 50px; }
+      .eventi-pannello { padding: 18px; }
+      .evento-card { align-items: flex-start; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="brand">GRANSI <span>BLU</span></div>
+    <nav><a href="admin.html">ADMIN</a></nav>
+  </header>
+
+  <main class="eventi-container">
+    <a href="admin.html" class="torna-admin">← TORNA ALL'ADMIN</a>
+
+    <h1>GOL <span>E ASSIST</span></h1>
+    <p class="sottotitolo">Gestione degli eventi della partita</p>
+
+    <section class="eventi-pannello">
+      <h2>REGISTRA UN EVENTO</h2>
+
+      <form id="form-evento">
+        <div class="campo">
+          <label for="partita">PARTITA</label>
+          <select id="partita" required>
+            <option value="">Caricamento partite...</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="squadra">SQUADRA</label>
+          <select id="squadra" required>
+            <option value="gransi_blu">Gransi Blu</option>
+            <option value="opponent">Avversari</option>
+          </select>
+        </div>
+
+        <div class="campo" id="campo-giocatore">
+          <label for="giocatore">GIOCATORE GRANSI BLU</label>
+          <select id="giocatore">
+            <option value="">Caricamento giocatori...</option>
+          </select>
+        </div>
+
+        <div class="campo" id="campo-avversario" hidden>
+          <label for="nome-avversario">NOME GIOCATORE AVVERSARIO</label>
+          <input
+            type="text"
+            id="nome-avversario"
+            placeholder="Es. Marco Rossi"
+            maxlength="100"
+          >
+        </div>
+
+        <div class="campo">
+          <label for="tipo-evento">TIPO DI EVENTO</label>
+          <select id="tipo-evento" required>
+            <option value="goal">⚽ Gol</option>
+            <option value="assist">👟 Assist</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="minuto">MINUTO (FACOLTATIVO)</label>
+          <input type="number" id="minuto" min="0" max="150" placeholder="Es. 25">
+        </div>
+
+        <button type="submit" class="salva-evento" id="pulsante-salva">
+          REGISTRA EVENTO
+        </button>
+
+        <p class="messaggio" id="messaggio"></p>
+      </form>
+    </section>
+
+    <section class="eventi-pannello">
+      <h2>EVENTI REGISTRATI</h2>
+      <div id="elenco-eventi">Seleziona una partita.</div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { supabase } from './js/supabase.js';
+
+    const partitaSelect = document.getElementById('partita');
+    const squadraSelect = document.getElementById('squadra');
+    const giocatoreSelect = document.getElementById('giocatore');
+    const nomeAvversario = document.getElementById('nome-avversario');
+    const campoGiocatore = document.getElementById('campo-giocatore');
+    const campoAvversario = document.getElementById('campo-avversario');
+    const tipoSelect = document.getElementById('tipo-evento');
+    const minutoInput = document.getElementById('minuto');
+    const form = document.getElementById('form-evento');
+    const messaggio = document.getElementById('messaggio');
+    const elencoEventi = document.getElementById('elenco-eventi');
+    const pulsanteSalva = document.getElementById('pulsante-salva');
+
+    let giocatori = [];
+
+    function escapeHTML(valore) {
+      return String(valore ?? '').replace(/[&<>"']/g, carattere => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      })[carattere]);
+    }
+
+    function dataItaliana(data) {
+      if (!data) return '';
+      return new Date(data + 'T12:00:00').toLocaleDateString('it-IT');
+    }
+
+    async function controllaAdmin() {
+      const { data, error } = await supabase.auth.getSession();
+
+      if (error || !data.session) {
+        window.location.href = 'accesso-admin.html';
+        return false;
+      }
+
+      const { data: admin, error: erroreAdmin } = await supabase
+        .from('admin_users')
+        .select('user_id')
+        .eq('user_id', data.session.user.id)
+        .maybeSingle();
+
+      if (erroreAdmin || !admin) {
+        await supabase.auth.signOut();
+        window.location.href = 'accesso-admin.html';
+        return false;
+      }
+
+      return true;
+    }
+
+    function aggiornaCampiSquadra() {
+      const avversari = squadraSelect.value === 'opponent';
+
+      campoGiocatore.hidden = avversari;
+      campoAvversario.hidden = !avversari;
+
+      giocatoreSelect.required = !avversari;
+      nomeAvversario.required = avversari;
+    }
+
+    squadraSelect.addEventListener('change', aggiornaCampiSquadra);
+
+    async function caricaPartite() {
+      const { data, error } = await supabase
+        .from('matches')
+        .select('id, match_date, opponent, matchday')
+        .order('match_date', { ascending: false });
+
+      if (error) {
+        partitaSelect.innerHTML =
+          '<option value="">Errore caricamento partite</option>';
+        console.error(error);
+        return;
+      }
+
+      partitaSelect.innerHTML =
+        '<option value="">Seleziona una partita</option>';
+
+      (data || []).forEach(partita => {
+        const option = document.createElement('option');
+        option.value = partita.id;
+
+        const giornata = partita.matchday
+          ? ' - Giornata ' + partita.matchday
+          : '';
+
+        option.textContent =
+          dataItaliana(partita.match_date) +
+          ' - Gransi Blu / ' + partita.opponent + giornata;
+
+        partitaSelect.appendChild(option);
+      });
+    }
+
+    async function caricaGiocatori() {
+      const { data, error } = await supabase
+        .from('players')
+        .select('id, shirt_number, first_name, last_name')
+        .eq('active', true)
+        .order('shirt_number', { ascending: true });
+
+      if (error) {
+        giocatoreSelect.innerHTML =
+          '<option value="">Errore caricamento giocatori</option>';
+        console.error(error);
+        return;
+      }
+
+      giocatori = data || [];
+      giocatoreSelect.innerHTML =
+        '<option value="">Seleziona un giocatore</option>';
+
+      giocatori.forEach(giocatore => {
+        const option = document.createElement('option');
+        option.value = giocatore.id;
+        option.textContent =
+          '#' + giocatore.shirt_number + ' - ' +
+          giocatore.first_name + ' ' + giocatore.last_name;
+        giocatoreSelect.appendChild(option);
+      });
+    }
+
+    async function caricaEventi() {
+      const partitaId = partitaSelect.value;
+
+      if (!partitaId) {
+        elencoEventi.innerHTML = 'Seleziona una partita.';
+        return;
+      }
+
+      const { data, error } = await supabase
+        .from('match_events')
+        .select('id, player_name, event_type, team_side, minute')
+        .eq('match_id', partitaId)
+        .order('minute', { ascending: true, nullsFirst: false });
+
+      if (error) {
+        elencoEventi.innerHTML = 'Errore nel caricamento degli eventi.';
+        console.error(error);
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        elencoEventi.innerHTML =
+          '<div class="nessun-evento">Nessun gol o assist registrato.</div>';
+        return;
+      }
+
+      elencoEventi.innerHTML = data.map(evento => {
+        const icona = evento.event_type === 'goal' ? '⚽' : '👟';
+        const tipo = evento.event_type === 'goal' ? 'GOL' : 'ASSIST';
+        const squadra = evento.team_side === 'gransi_blu'
+          ? 'GRANSI BLU'
+          : 'AVVERSARI';
+
+        const minuto = evento.minute !== null
+          ? `${escapeHTML(evento.minute)}'`
+          : 'Minuto non indicato';
+
+        return `
+          <div class="evento-card">
+            <div class="evento-info">
+              <strong>${icona} ${tipo}</strong>
+              ${escapeHTML(evento.player_name)}
+              <br><span class="evento-minuto">${minuto}</span>
+              <br><span class="evento-squadra">${squadra}</span>
+            </div>
+            <button type="button" class="elimina-evento"
+              data-id="${escapeHTML(evento.id)}">ELIMINA</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const partitaId = partitaSelect.value;
+      const squadra = squadraSelect.value;
+      const tipo = tipoSelect.value;
+      const minuto = minutoInput.value;
+
+      let giocatoreId = null;
+      let nome = '';
+
+      if (squadra === 'gransi_blu') {
+        giocatoreId = giocatoreSelect.value;
+
+        const giocatore = giocatori.find(g => g.id === giocatoreId);
+
+        if (!giocatore) {
+          messaggio.textContent = 'Seleziona un giocatore.';
+          return;
+        }
+
+        nome = giocatore.first_name + ' ' + giocatore.last_name;
+      } else {
+        nome = nomeAvversario.value.trim();
+
+        if (!nome) {
+          messaggio.textContent = 'Inserisci il nome del giocatore avversario.';
+          return;
+        }
+      }
+
+      if (!partitaId) {
+        messaggio.textContent = 'Seleziona una partita.';
+        return;
+      }
+
+      pulsanteSalva.disabled = true;
+      pulsanteSalva.textContent = 'SALVATAGGIO...';
+      messaggio.textContent = '';
+
+      const { error } = await supabase
+        .from('match_events')
+        .insert({
+          match_id: partitaId,
+          player_id: giocatoreId,
+          player_name: nome,
+          team_side: squadra,
+          event_type: tipo,
+          minute: minuto === '' ? null : Number(minuto)
+        });
+
+      pulsanteSalva.disabled = false;
+      pulsanteSalva.textContent = 'REGISTRA EVENTO';
+
+      if (error) {
+        console.error(error);
+        messaggio.textContent = 'Errore: ' + error.message;
+        return;
+      }
+
+      messaggio.textContent = 'Evento registrato correttamente!';
+
+      form.reset();
+      aggiornaCampiSquadra();
+      await caricaEventi();
+    });
+
+    elencoEventi.addEventListener('click', async (e) => {
+      const pulsante = e.target.closest('.elimina-evento');
+      if (!pulsante) return;
+
+      if (!confirm('Vuoi eliminare questo evento?')) return;
+
+      const { error } = await supabase
+        .from('match_events')
+        .delete()
+        .eq('id', pulsante.dataset.id);
+
+      if (error) {
+        alert('Errore durante l’eliminazione: ' + error.message);
+        console.error(error);
+        return;
+      }
+
+      await caricaEventi();
+    });
+
+    partitaSelect.addEventListener('change', caricaEventi);
+
+    aggiornaCampiSquadra();
+
+    if (await controllaAdmin()) {
+      await Promise.all([
+        caricaPartite(),
+        caricaGiocatori()
+      ]);
+    }
+  </script>
+</body>
+</html>

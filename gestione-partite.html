@@ -1,0 +1,514 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#02287d">
+  <title>Gestione Partite | Gransi Blu</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .gestione-container {
+      max-width: 1000px;
+      margin: 35px auto;
+      padding: 20px;
+      color: white;
+    }
+
+    .gestione-container h1 {
+      color: #38aefb;
+      font-family: 'Antonio', sans-serif;
+      font-style: italic;
+      font-size: 40px;
+      text-align: center;
+    }
+
+    .partita-form {
+      background: #02287d;
+      border: 2px solid #38aefb;
+      padding: 22px;
+      margin-bottom: 35px;
+    }
+
+    .partita-form h2 {
+      color: #38aefb;
+      font-family: 'Antonio', sans-serif;
+      font-style: italic;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .campo label {
+      font-weight: bold;
+    }
+
+    .campo input,
+    .campo select {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #38aefb;
+      background: white;
+      color: #02287d;
+      font-size: 16px;
+      min-width: 0;
+    }
+
+    .salva, .annulla {
+      margin-top: 20px;
+      padding: 12px 25px;
+      border: none;
+      background: #38aefb;
+      color: white;
+      font-family: 'Antonio', sans-serif;
+      font-size: 20px;
+      font-style: italic;
+      cursor: pointer;
+    }
+
+    .annulla {
+      background: #555;
+      margin-left: 8px;
+    }
+
+    .partita-card {
+      background: #02287d;
+      border: 1px solid #38aefb;
+      padding: 18px;
+      margin: 15px 0;
+    }
+
+    .partita-card h3 {
+      color: #38aefb;
+      margin-top: 0;
+    }
+
+    .azioni {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+    }
+
+    .azioni button {
+      padding: 9px 16px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .modifica {
+      background: #38aefb;
+      color: white;
+    }
+
+    .elimina {
+      background: #c62828;
+      color: white;
+    }
+
+    #messaggio {
+      margin: 15px 0;
+      font-weight: bold;
+    }
+
+    @media (max-width: 600px) {
+      .annulla {
+        margin-left: 0;
+      }
+
+      .salva, .annulla {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="admin.html">← TORNA ALL'ADMIN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="gestione-container">
+    <h1>GESTIONE PARTITE</h1>
+    <p style="text-align:center;">GRANSI BLU · AREA RISERVATA</p>
+
+    <section class="partita-form">
+      <h2 id="titolo-form">AGGIUNGI PARTITA</h2>
+
+      <form id="form-partita">
+        <input type="hidden" id="partita-id">
+
+        <div class="form-grid">
+
+          <div class="campo">
+            <label for="matchday">Giornata</label>
+            <input type="number" id="matchday" min="1" required>
+          </div>
+
+          <div class="campo">
+            <label for="data">Data</label>
+            <input type="date" id="data" required>
+          </div>
+
+          <div class="campo">
+            <label for="orario">Orario di gioco</label>
+            <input type="time" id="orario">
+          </div>
+
+          <div class="campo">
+            <label for="competizione">Competizione</label>
+            <input type="text" id="competizione" value="Venezia League" required>
+          </div>
+
+          <div class="campo">
+            <label for="avversario">Avversario</label>
+            <select id="avversario" required>
+              <option value="">CARICAMENTO SQUADRE...</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="gol-gransi">Gol Gransi Blu</label>
+            <input type="number" id="gol-gransi" min="0" placeholder="0">
+          </div>
+
+          <div class="campo">
+            <label for="gol-avversario">Gol avversario</label>
+            <input type="number" id="gol-avversario" min="0" placeholder="0">
+          </div>
+
+          <div class="campo">
+            <label for="campo">Campo</label>
+            <input type="text" id="campo" value="Campo della Salute">
+          </div>
+
+          <div class="campo">
+            <label for="stato">Stato partita</label>
+            <select id="stato" required>
+              <option value="programmata">Programmata</option>
+              <option value="terminata">Terminata</option>
+              <option value="rinviata">Rinviata</option>
+            </select>
+          </div>
+
+        </div>
+
+        <button type="submit" class="salva" id="pulsante-salva">
+          SALVA PARTITA
+        </button>
+
+        <button type="button" class="annulla" id="annulla" hidden>
+          ANNULLA
+        </button>
+      </form>
+    </section>
+
+    <p id="messaggio"></p>
+
+    <h2>PARTITE REGISTRATE</h2>
+    <div id="elenco-partite">Caricamento partite...</div>
+  </main>
+
+  <script type="module">
+    import { supabase } from './js/supabase.js';
+
+    const form = document.getElementById('form-partita');
+    const elenco = document.getElementById('elenco-partite');
+    const messaggio = document.getElementById('messaggio');
+
+    const campi = {
+      id: document.getElementById('partita-id'),
+      matchday: document.getElementById('matchday'),
+      data: document.getElementById('data'),
+      orario: document.getElementById('orario'),
+      competizione: document.getElementById('competizione'),
+      avversario: document.getElementById('avversario'),
+      gransi: document.getElementById('gol-gransi'),
+      avversarioGol: document.getElementById('gol-avversario'),
+      campo: document.getElementById('campo'),
+      stato: document.getElementById('stato')
+    };
+
+    function mostraMessaggio(testo, errore = false) {
+      messaggio.textContent = testo;
+      messaggio.style.color = errore ? '#ff7777' : '#38aefb';
+    }
+
+    function formattaData(data) {
+      if (!data) return 'Data non indicata';
+
+      const parti = data.split('-');
+      return `${parti[2]}/${parti[1]}/${parti[0]}`;
+    }
+
+    // CARICA I NOMI UFFICIALI DALLA CLASSIFICA
+    async function caricaSquadre() {
+      campi.avversario.innerHTML =
+        '<option value="">CARICAMENTO SQUADRE...</option>';
+
+      const { data: squadre, error } = await supabase
+        .from('league_teams')
+        .select('name')
+        .order('name', { ascending: true });
+
+      if (error) {
+        console.error('Errore caricamento squadre:', error);
+
+        campi.avversario.innerHTML =
+          '<option value="">ERRORE CARICAMENTO SQUADRE</option>';
+
+        mostraMessaggio(
+          'Impossibile caricare le squadre dalla classifica: ' + error.message,
+          true
+        );
+
+        return false;
+      }
+
+      const avversarie = (squadre || []).filter(squadra =>
+        squadra.name.trim().toLowerCase() !== 'gransi blu'
+      );
+
+      campi.avversario.innerHTML =
+        '<option value="">SELEZIONA AVVERSARIO</option>';
+
+      avversarie.forEach(squadra => {
+        const option = document.createElement('option');
+        option.value = squadra.name;
+        option.textContent = squadra.name;
+        campi.avversario.appendChild(option);
+      });
+
+      if (avversarie.length === 0) {
+        campi.avversario.innerHTML =
+          '<option value="">NESSUNA SQUADRA DISPONIBILE</option>';
+
+        return false;
+      }
+
+      return true;
+    }
+
+    async function caricaPartite() {
+      elenco.textContent = 'Caricamento...';
+
+      const { data, error } = await supabase
+        .from('matches')
+        .select('*')
+        .order('matchday', { ascending: true });
+
+      if (error) {
+        elenco.textContent = 'Errore caricamento: ' + error.message;
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        elenco.textContent = 'Nessuna partita registrata.';
+        return;
+      }
+
+      elenco.replaceChildren();
+
+      data.forEach(partita => {
+        const card = document.createElement('article');
+        card.className = 'partita-card';
+
+        const titolo = document.createElement('h3');
+        titolo.textContent =
+          `GIORNATA ${partita.matchday ?? '-'} · ${partita.opponent}`;
+
+        const dettagli = document.createElement('p');
+
+        const orario = partita.match_time
+          ? partita.match_time.slice(0, 5)
+          : 'Orario da definire';
+
+        dettagli.textContent =
+          `${formattaData(partita.match_date)} · ${orario} · ` +
+          `${partita.home_score ?? '-'} - ${partita.away_score ?? '-'} · ${partita.status}`;
+
+        const campo = document.createElement('p');
+        campo.textContent = partita.venue || 'Campo non indicato';
+
+        const azioni = document.createElement('div');
+        azioni.className = 'azioni';
+
+        const modifica = document.createElement('button');
+        modifica.className = 'modifica';
+        modifica.textContent = 'MODIFICA';
+        modifica.addEventListener('click', () => modificaPartita(partita));
+
+        const elimina = document.createElement('button');
+        elimina.className = 'elimina';
+        elimina.textContent = 'ELIMINA';
+        elimina.addEventListener('click', () => eliminaPartita(partita));
+
+        azioni.append(modifica, elimina);
+        card.append(titolo, dettagli, campo, azioni);
+        elenco.appendChild(card);
+      });
+    }
+
+    function modificaPartita(partita) {
+      campi.id.value = partita.id;
+      campi.matchday.value = partita.matchday ?? '';
+      campi.data.value = partita.match_date ?? '';
+      campi.orario.value = partita.match_time
+        ? partita.match_time.slice(0, 5)
+        : '';
+
+      campi.competizione.value = partita.competition ?? '';
+
+      // Mantiene anche eventuali nomi storici non più presenti in classifica.
+      const esiste = Array.from(campi.avversario.options)
+        .some(option => option.value === partita.opponent);
+
+      if (!esiste && partita.opponent) {
+        const option = document.createElement('option');
+        option.value = partita.opponent;
+        option.textContent = partita.opponent;
+        campi.avversario.appendChild(option);
+      }
+
+      campi.avversario.value = partita.opponent ?? '';
+      campi.gransi.value = partita.home_score ?? '';
+      campi.avversarioGol.value = partita.away_score ?? '';
+      campi.campo.value = partita.venue ?? '';
+      campi.stato.value = partita.status ?? 'programmata';
+
+      document.getElementById('titolo-form').textContent = 'MODIFICA PARTITA';
+      document.getElementById('pulsante-salva').textContent = 'AGGIORNA PARTITA';
+      document.getElementById('annulla').hidden = false;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetForm() {
+      form.reset();
+
+      campi.id.value = '';
+      campi.competizione.value = 'Venezia League';
+      campi.campo.value = 'Campo della Salute';
+      campi.avversario.value = '';
+
+      document.getElementById('titolo-form').textContent = 'AGGIUNGI PARTITA';
+      document.getElementById('pulsante-salva').textContent = 'SALVA PARTITA';
+      document.getElementById('annulla').hidden = true;
+    }
+
+    document.getElementById('annulla')
+      .addEventListener('click', resetForm);
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      if (!campi.avversario.value) {
+        mostraMessaggio('Seleziona un avversario dalla classifica.', true);
+        return;
+      }
+
+      const partita = {
+        matchday: Number(campi.matchday.value),
+        match_date: campi.data.value,
+        match_time: campi.orario.value || null,
+        competition: campi.competizione.value.trim(),
+        opponent: campi.avversario.value,
+        home_score: campi.gransi.value === ''
+          ? null
+          : Number(campi.gransi.value),
+        away_score: campi.avversarioGol.value === ''
+          ? null
+          : Number(campi.avversarioGol.value),
+        venue: campi.campo.value.trim(),
+        status: campi.stato.value
+      };
+
+      const id = campi.id.value;
+
+      const richiesta = id
+        ? supabase.from('matches').update(partita).eq('id', id)
+        : supabase.from('matches').insert(partita);
+
+      const { error } = await richiesta;
+
+      if (error) {
+        mostraMessaggio('Errore: ' + error.message, true);
+        return;
+      }
+
+      mostraMessaggio(
+        id
+          ? 'Partita aggiornata correttamente!'
+          : 'Partita inserita correttamente!'
+      );
+
+      resetForm();
+      await caricaPartite();
+    });
+
+    async function eliminaPartita(partita) {
+      const conferma = confirm(
+        `Vuoi eliminare la partita contro ${partita.opponent}?`
+      );
+
+      if (!conferma) return;
+
+      const { error } = await supabase
+        .from('matches')
+        .delete()
+        .eq('id', partita.id);
+
+      if (error) {
+        mostraMessaggio('Errore eliminazione: ' + error.message, true);
+        return;
+      }
+
+      mostraMessaggio('Partita eliminata.');
+      await caricaPartite();
+    }
+
+    // CONTROLLO ACCESSO AMMINISTRATORE
+    const { data: sessionData } = await supabase.auth.getSession();
+
+    if (!sessionData.session) {
+      window.location.href = 'accesso-admin.html';
+    } else {
+      const { data: admin, error } = await supabase
+        .from('admin_users')
+        .select('user_id')
+        .eq('user_id', sessionData.session.user.id)
+        .maybeSingle();
+
+      if (error || !admin) {
+        await supabase.auth.signOut();
+        window.location.href = 'accesso-admin.html';
+      } else {
+        const squadreCaricate = await caricaSquadre();
+
+        if (squadreCaricate) {
+          await caricaPartite();
+        } else {
+          elenco.textContent =
+            'Impossibile caricare le partite: controlla il caricamento delle squadre.';
+        }
+      }
+    }
+  </script>
+</body>
+</html>

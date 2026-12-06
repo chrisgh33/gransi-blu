@@ -1,0 +1,1202 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#02287d">
+  <title>Gransi Blu | Gestione Campionato</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .campionato-admin {
+      max-width: 900px;
+      margin: 35px auto;
+      padding: 20px;
+      color: white;
+    }
+
+    .campionato-admin h1 {
+      color: #38aefb;
+      font-family: 'Antonio', sans-serif;
+      font-style: italic;
+      font-size: 40px;
+      text-align: center;
+    }
+
+    .campionato-admin h2 {
+      color: #38aefb;
+      font-family: 'Antonio', sans-serif;
+      font-style: italic;
+      font-size: 27px;
+      margin: 30px 0 15px;
+    }
+
+    .form-campionato {
+      background: #02287d;
+      border: 2px solid #38aefb;
+      padding: 22px;
+      margin-bottom: 30px;
+    }
+
+    .form-campionato label {
+      display: block;
+      color: #38aefb;
+      margin: 15px 0 7px;
+    }
+
+    .form-campionato input,
+    .form-campionato select {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      border: 1px solid #38aefb;
+      background: white;
+      color: #111;
+    }
+
+    .form-campionato input[type="file"] {
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 10px 0;
+    }
+
+    .form-campionato button,
+    .elemento-admin button {
+      border: none;
+      padding: 11px 15px;
+      margin-top: 15px;
+      background: #38aefb;
+      color: white;
+      font-family: 'Antonio', sans-serif;
+      font-size: 17px;
+      font-style: italic;
+      cursor: pointer;
+    }
+
+    .form-campionato button:hover,
+    .elemento-admin button:hover {
+      opacity: 0.85;
+    }
+
+    .selezione-logo {
+      border: 2px dashed #38aefb;
+      padding: 18px;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    #anteprima-logo {
+      display: none;
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+      margin: 15px auto 5px;
+      background: white;
+      padding: 5px;
+    }
+
+    .elemento-admin {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #02287d;
+      border-left: 4px solid #38aefb;
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+
+    .elemento-admin p {
+      margin-bottom: 0;
+      color: #38aefb;
+    }
+
+    .elemento-admin button {
+      margin-top: 5px;
+    }
+
+    .elemento-admin .elimina {
+      background: #c62828;
+    }
+
+    .elemento-admin .modifica {
+      background: #38aefb;
+    }
+
+    .logo-squadra-admin {
+      width: 55px;
+      height: 55px;
+      object-fit: contain;
+      background: white;
+      padding: 4px;
+    }
+
+    #messaggio-squadra,
+    #messaggio-giornata,
+    #messaggio-partita {
+      text-align: center;
+      margin: 15px 0;
+      color: #38aefb;
+      overflow-wrap: anywhere;
+    }
+
+    .tabella-partite {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      color: white;
+      background: #02287d;
+    }
+
+    .tabella-partite th,
+    .tabella-partite td {
+      padding: 12px 8px;
+      border: 1px solid #38aefb;
+      text-align: center;
+    }
+
+    .tabella-partite th {
+      color: #38aefb;
+      font-family: 'Antonio', sans-serif;
+      font-size: 18px;
+    }
+
+    .tabella-partite button {
+      border: none;
+      padding: 8px 10px;
+      margin: 3px;
+      background: #38aefb;
+      color: white;
+      font-family: 'Antonio', sans-serif;
+      font-size: 15px;
+      font-style: italic;
+      cursor: pointer;
+    }
+
+    .tabella-partite .elimina {
+      background: #c62828;
+    }
+
+    .tabella-wrapper {
+      overflow-x: auto;
+    }
+
+    .nota-admin {
+      color: white;
+      opacity: 0.8;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    .pulsante-annulla {
+      background: #555 !important;
+      margin-left: 7px;
+    }
+
+    @media (max-width: 600px) {
+      .elemento-admin {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .elemento-admin button {
+        width: 100%;
+        margin-top: 5px;
+      }
+
+      .logo-squadra-admin {
+        margin: 0 auto;
+      }
+
+      .tabella-partite th,
+      .tabella-partite td {
+        padding: 8px 5px;
+        font-size: 13px;
+      }
+
+      .tabella-partite button {
+        width: 100%;
+      }
+
+      .pulsante-annulla {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="admin.html">TORNA ALL'ADMIN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="campionato-admin">
+
+    <h1>GESTIONE CAMPIONATO</h1>
+    <p style="text-align:center;">GRANSI BLU · PANNELLO RISERVATO</p>
+
+    <!-- GESTIONE GIORNATE -->
+    <h2>GESTIONE GIORNATE</h2>
+
+    <form id="form-giornata" class="form-campionato">
+      <input type="hidden" id="giornata-id">
+
+      <label for="numero-giornata">Numero giornata</label>
+      <input
+        type="number"
+        id="numero-giornata"
+        min="1"
+        required
+        placeholder="Es. 1"
+      >
+
+      <label for="data-giornata">Data della giornata</label>
+      <input type="date" id="data-giornata">
+
+      <label for="titolo-giornata">Titolo o descrizione (facoltativo)</label>
+      <input
+        type="text"
+        id="titolo-giornata"
+        placeholder="Es. Prima giornata"
+      >
+
+      <button type="submit" id="salva-giornata">CREA GIORNATA</button>
+      <button type="button" id="annulla-giornata" class="pulsante-annulla" hidden>
+        ANNULLA MODIFICA
+      </button>
+
+      <p class="nota-admin">
+        Crea qui le giornate del campionato. Potrai poi associarle alle singole partite.
+      </p>
+    </form>
+
+    <div id="messaggio-giornata"></div>
+
+    <h2>GIORNATE CREATE</h2>
+    <div id="lista-giornate"></div>
+
+
+    <!-- GESTIONE SQUADRE -->
+    <h2>GESTIONE SQUADRE</h2>
+
+    <form id="form-squadra" class="form-campionato">
+      <input type="hidden" id="squadra-id">
+
+      <label for="nome-squadra">Nome squadra</label>
+      <input
+        type="text"
+        id="nome-squadra"
+        required
+        placeholder="Nome della squadra"
+      >
+
+      <label for="penalita">Penalità in classifica</label>
+      <input
+        type="number"
+        id="penalita"
+        min="0"
+        value="0"
+        required
+      >
+
+      <label>Logo della squadra</label>
+      <div class="selezione-logo">
+        <input type="file" id="file-logo" accept="image/*">
+        <p class="nota-admin">Carica un'immagine (massimo 5 MB)</p>
+        <img id="anteprima-logo" alt="Anteprima logo">
+        <p id="testo-anteprima"></p>
+      </div>
+
+      <button type="submit" id="salva-squadra">SALVA SQUADRA</button>
+      <button type="button" id="annulla-squadra" class="pulsante-annulla" hidden>
+        ANNULLA MODIFICA
+      </button>
+    </form>
+
+    <div id="messaggio-squadra"></div>
+
+    <h2>SQUADRE DEL CAMPIONATO</h2>
+    <div id="lista-squadre"></div>
+
+
+    <!-- GESTIONE PARTITE -->
+    <h2>GESTIONE PARTITE</h2>
+
+    <form id="form-partita" class="form-campionato">
+      <input type="hidden" id="partita-id">
+
+      <label for="giornata">Giornata</label>
+      <select id="giornata" required>
+        <option value="">Prima crea una giornata</option>
+      </select>
+
+      <label for="data-partita">Data partita</label>
+      <input type="date" id="data-partita">
+
+      <label for="squadra-casa">Squadra di casa</label>
+      <select id="squadra-casa" required>
+        <option value="">Seleziona squadra</option>
+      </select>
+
+      <label for="squadra-trasferta">Squadra ospite</label>
+      <select id="squadra-trasferta" required>
+        <option value="">Seleziona squadra</option>
+      </select>
+
+      <label for="gol-casa">Gol squadra di casa</label>
+      <input type="number" id="gol-casa" min="0" placeholder="Lascia vuoto se non ancora giocata">
+
+      <label for="gol-trasferta">Gol squadra ospite</label>
+      <input type="number" id="gol-trasferta" min="0" placeholder="Lascia vuoto se non ancora giocata">
+
+      <label for="stato-partita">Stato partita</label>
+      <select id="stato-partita" required>
+        <option value="programmata">Programmata</option>
+        <option value="terminata">Terminata</option>
+        <option value="rinviata">Rinviata</option>
+      </select>
+
+      <button type="submit" id="salva-partita">SALVA PARTITA</button>
+      <button type="button" id="annulla-partita" class="pulsante-annulla" hidden>
+        ANNULLA MODIFICA
+      </button>
+    </form>
+
+    <div id="messaggio-partita"></div>
+
+    <h2>PARTITE DEL CAMPIONATO</h2>
+
+    <div class="tabella-wrapper">
+      <table class="tabella-partite">
+        <thead>
+          <tr>
+            <th>Giornata</th>
+            <th>Data</th>
+            <th>Partita</th>
+            <th>Risultato</th>
+            <th>Stato</th>
+            <th>Azioni</th>
+          </tr>
+        </thead>
+        <tbody id="elenco-partite">
+          <tr>
+            <td colspan="6">Caricamento partite...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <script type="module">
+    import { supabase } from './js/supabase.js';
+
+    const BUCKET = 'loghi-squadre';
+    const MAX_LOGO_SIZE = 5 * 1024 * 1024;
+
+    let squadre = [];
+    let giornate = [];
+    let partite = [];
+
+    const $ = (id) => document.getElementById(id);
+
+    // ELEMENTI GIORNATE
+    const formGiornata = $('form-giornata');
+    const giornataId = $('giornata-id');
+    const numeroGiornata = $('numero-giornata');
+    const dataGiornata = $('data-giornata');
+    const titoloGiornata = $('titolo-giornata');
+    const listaGiornate = $('lista-giornate');
+    const messaggioGiornata = $('messaggio-giornata');
+
+    // ELEMENTI SQUADRE
+    const formSquadra = $('form-squadra');
+    const squadraId = $('squadra-id');
+    const nomeSquadra = $('nome-squadra');
+    const penalita = $('penalita');
+    const fileLogo = $('file-logo');
+    const anteprimaLogo = $('anteprima-logo');
+    const testoAnteprima = $('testo-anteprima');
+    const listaSquadre = $('lista-squadre');
+    const messaggioSquadra = $('messaggio-squadra');
+
+    // ELEMENTI PARTITE
+    const formPartita = $('form-partita');
+    const partitaId = $('partita-id');
+    const selezioneGiornata = $('giornata');
+    const dataPartita = $('data-partita');
+    const squadraCasa = $('squadra-casa');
+    const squadraTrasferta = $('squadra-trasferta');
+    const golCasa = $('gol-casa');
+    const golTrasferta = $('gol-trasferta');
+    const statoPartita = $('stato-partita');
+    const elencoPartite = $('elenco-partite');
+    const messaggioPartita = $('messaggio-partita');
+
+
+    // CONTROLLO AMMINISTRATORE
+    async function verificaAmministratore() {
+      const { data: sessionData, error: sessionError } =
+        await supabase.auth.getSession();
+
+      if (sessionError || !sessionData.session) {
+        window.location.href = 'login.html';
+        return false;
+      }
+
+      const user = sessionData.session.user;
+
+      const { data, error } = await supabase
+        .from('admin_users')
+        .select('user_id')
+        .eq('user_id', user.id)
+        .maybeSingle();
+
+      if (error || !data) {
+        alert('Non hai i permessi per accedere a questa pagina.');
+        window.location.href = 'login.html';
+        return false;
+      }
+
+      return true;
+    }
+
+
+    // MESSAGGI
+    function mostraMessaggio(elemento, testo, errore = false) {
+      elemento.textContent = testo;
+      elemento.style.color = errore ? '#ff7777' : '#38aefb';
+    }
+
+
+    // CARICAMENTO GENERALE
+    async function caricaTutto() {
+      await Promise.all([
+        caricaGiornate(),
+        caricaSquadre(),
+        caricaPartite()
+      ]);
+    }
+
+
+    // =========================
+    // GESTIONE GIORNATE
+    // =========================
+
+    async function caricaGiornate() {
+      const { data, error } = await supabase
+        .from('league_matchdays')
+        .select('*')
+        .order('matchday', { ascending: true });
+
+      if (error) {
+        mostraMessaggio(
+          messaggioGiornata,
+          'Errore caricamento giornate: ' + error.message,
+          true
+        );
+        return;
+      }
+
+      giornate = data || [];
+
+      mostraGiornate();
+      aggiornaSelectGiornate();
+    }
+
+
+    function mostraGiornate() {
+      listaGiornate.innerHTML = '';
+
+      if (giornate.length === 0) {
+        listaGiornate.innerHTML =
+          '<p>Non hai ancora creato nessuna giornata.</p>';
+        return;
+      }
+
+      giornate.forEach(giornata => {
+        const elemento = document.createElement('div');
+        elemento.className = 'elemento-admin';
+
+        const informazioni = document.createElement('div');
+
+        const titolo = giornata.title
+          ? ` - ${giornata.title}`
+          : '';
+
+        const data = giornata.match_date
+          ? new Date(giornata.match_date + 'T00:00:00').toLocaleDateString('it-IT')
+          : 'Data non impostata';
+
+        informazioni.innerHTML = `
+          <strong>GIORNATA ${giornata.matchday}${titolo}</strong>
+          <p>${data}</p>
+        `;
+
+        const azioni = document.createElement('div');
+
+        const modifica = document.createElement('button');
+        modifica.className = 'modifica';
+        modifica.textContent = 'MODIFICA';
+        modifica.addEventListener('click', () => modificaGiornata(giornata));
+
+        const elimina = document.createElement('button');
+        elimina.className = 'elimina';
+        elimina.textContent = 'ELIMINA';
+        elimina.addEventListener('click', () => eliminaGiornata(giornata));
+
+        azioni.append(modifica, elimina);
+        elemento.append(informazioni, azioni);
+        listaGiornate.appendChild(elemento);
+      });
+    }
+
+
+    function aggiornaSelectGiornate() {
+      const valoreAttuale = selezioneGiornata.value;
+
+      selezioneGiornata.innerHTML =
+        '<option value="">Seleziona giornata</option>';
+
+      giornate.forEach(giornata => {
+        const option = document.createElement('option');
+        option.value = giornata.matchday;
+
+        const titolo = giornata.title
+          ? ' - ' + giornata.title
+          : '';
+
+        option.textContent = `Giornata ${giornata.matchday}${titolo}`;
+        selezioneGiornata.appendChild(option);
+      });
+
+      if (giornate.some(g => String(g.matchday) === valoreAttuale)) {
+        selezioneGiornata.value = valoreAttuale;
+      }
+    }
+
+
+    formGiornata.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const id = giornataId.value;
+      const numero = parseInt(numeroGiornata.value, 10);
+
+      if (!Number.isInteger(numero) || numero < 1) {
+        mostraMessaggio(messaggioGiornata, 'Inserisci un numero di giornata valido.', true);
+        return;
+      }
+
+      const dati = {
+        matchday: numero,
+        match_date: dataGiornata.value || null,
+        title: titoloGiornata.value.trim() || null
+      };
+
+      let risultato;
+
+      if (id) {
+        risultato = await supabase
+          .from('league_matchdays')
+          .update(dati)
+          .eq('id', id);
+      } else {
+        risultato = await supabase
+          .from('league_matchdays')
+          .insert([dati]);
+      }
+
+      if (risultato.error) {
+        mostraMessaggio(
+          messaggioGiornata,
+          'Errore: ' + risultato.error.message,
+          true
+        );
+        return;
+      }
+
+      mostraMessaggio(
+        messaggioGiornata,
+        id ? 'Giornata modificata correttamente!' : 'Giornata creata correttamente!'
+      );
+
+      resetFormGiornata();
+      await caricaGiornate();
+      await caricaPartite();
+    });
+
+
+    function modificaGiornata(giornata) {
+      giornataId.value = giornata.id;
+      numeroGiornata.value = giornata.matchday;
+      dataGiornata.value = giornata.match_date || '';
+      titoloGiornata.value = giornata.title || '';
+
+      $('salva-giornata').textContent = 'SALVA MODIFICHE';
+      $('annulla-giornata').hidden = false;
+
+      formGiornata.scrollIntoView({ behavior: 'smooth' });
+    }
+
+
+    async function eliminaGiornata(giornata) {
+      const partiteCollegate = partite.filter(
+        partita => Number(partita.matchday) === Number(giornata.matchday)
+      );
+
+      if (partiteCollegate.length > 0) {
+        alert(
+          'Non puoi eliminare questa giornata perché contiene delle partite. ' +
+          'Prima modifica o elimina le partite associate.'
+        );
+        return;
+      }
+
+      if (!confirm(`Vuoi eliminare la giornata ${giornata.matchday}?`)) {
+        return;
+      }
+
+      const { error } = await supabase
+        .from('league_matchdays')
+        .delete()
+        .eq('id', giornata.id);
+
+      if (error) {
+        mostraMessaggio(
+          messaggioGiornata,
+          'Errore eliminazione: ' + error.message,
+          true
+        );
+        return;
+      }
+
+      mostraMessaggio(messaggioGiornata, 'Giornata eliminata.');
+      await caricaGiornate();
+    }
+
+
+    function resetFormGiornata() {
+      formGiornata.reset();
+      giornataId.value = '';
+      $('salva-giornata').textContent = 'CREA GIORNATA';
+      $('annulla-giornata').hidden = true;
+    }
+
+
+    $('annulla-giornata').addEventListener('click', resetFormGiornata);
+
+
+    // =========================
+    // GESTIONE SQUADRE
+    // =========================
+
+    async function caricaSquadre() {
+      const { data, error } = await supabase
+        .from('league_teams')
+        .select('*')
+        .order('name', { ascending: true });
+
+      if (error) {
+        mostraMessaggio(
+          messaggioSquadra,
+          'Errore caricamento squadre: ' + error.message,
+          true
+        );
+        return;
+      }
+
+      squadre = data || [];
+
+      mostraSquadre();
+      aggiornaSelectSquadre();
+    }
+
+
+    function mostraSquadre() {
+      listaSquadre.innerHTML = '';
+
+      if (squadre.length === 0) {
+        listaSquadre.innerHTML = '<p>Nessuna squadra inserita.</p>';
+        return;
+      }
+
+      squadre.forEach(squadra => {
+        const elemento = document.createElement('div');
+        elemento.className = 'elemento-admin';
+
+        if (squadra.logo_url) {
+          const logo = document.createElement('img');
+          logo.src = squadra.logo_url;
+          logo.alt = 'Logo ' + squadra.name;
+          logo.className = 'logo-squadra-admin';
+          elemento.appendChild(logo);
+        }
+
+        const informazioni = document.createElement('div');
+
+        informazioni.innerHTML = `
+          <strong>${escapeHTML(squadra.name)}</strong>
+          <p>Penalità: ${Math.abs(squadra.points_penalty || 0)} punti</p>
+        `;
+
+        const azioni = document.createElement('div');
+
+        const modifica = document.createElement('button');
+        modifica.className = 'modifica';
+        modifica.textContent = 'MODIFICA';
+        modifica.addEventListener('click', () => modificaSquadra(squadra));
+
+        const elimina = document.createElement('button');
+        elimina.className = 'elimina';
+        elimina.textContent = 'ELIMINA';
+        elimina.addEventListener('click', () => eliminaSquadra(squadra));
+
+        azioni.append(modifica, elimina);
+        elemento.append(informazioni, azioni);
+        listaSquadre.appendChild(elemento);
+      });
+    }
+
+
+    function aggiornaSelectSquadre() {
+      const selectPrecedenti = [
+        squadraCasa.value,
+        squadraTrasferta.value
+      ];
+
+      [squadraCasa, squadraTrasferta].forEach((select, index) => {
+        select.innerHTML = '<option value="">Seleziona squadra</option>';
+
+        squadre.forEach(squadra => {
+          const option = document.createElement('option');
+          option.value = squadra.id;
+          option.textContent = squadra.name;
+          select.appendChild(option);
+        });
+
+        if (selectPrecedenti[index]) {
+          select.value = selectPrecedenti[index];
+        }
+      });
+    }
+
+
+    fileLogo.addEventListener('change', () => {
+      const file = fileLogo.files[0];
+
+      if (!file) {
+        anteprimaLogo.style.display = 'none';
+        testoAnteprima.textContent = '';
+        return;
+      }
+
+      if (!file.type.startsWith('image/')) {
+        mostraMessaggio(messaggioSquadra, 'Seleziona un file immagine valido.', true);
+        fileLogo.value = '';
+        return;
+      }
+
+      if (file.size > MAX_LOGO_SIZE) {
+        mostraMessaggio(messaggioSquadra, 'Il logo supera il limite di 5 MB.', true);
+        fileLogo.value = '';
+        return;
+      }
+
+      anteprimaLogo.src = URL.createObjectURL(file);
+      anteprimaLogo.style.display = 'block';
+      testoAnteprima.textContent = file.name;
+    });
+
+
+    async function caricaLogo(file) {
+      const estensione = file.name.split('.').pop().toLowerCase();
+      const nomeFile = `${crypto.randomUUID()}.${estensione}`;
+
+      const { error } = await supabase.storage
+        .from(BUCKET)
+        .upload(nomeFile, file, {
+          upsert: false,
+          contentType: file.type
+        });
+
+      if (error) throw error;
+
+      const { data } = supabase.storage
+        .from(BUCKET)
+        .getPublicUrl(nomeFile);
+
+      return data.publicUrl;
+    }
+
+
+    formSquadra.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const id = squadraId.value;
+      const file = fileLogo.files[0];
+
+      if (file && file.size > MAX_LOGO_SIZE) {
+        mostraMessaggio(messaggioSquadra, 'Il logo supera il limite di 5 MB.', true);
+        return;
+      }
+
+      const dati = {
+        name: nomeSquadra.value.trim(),
+        points_penalty: -Math.abs(parseInt(penalita.value, 10) || 0)
+      };
+
+      if (!dati.name) {
+        mostraMessaggio(messaggioSquadra, 'Inserisci il nome della squadra.', true);
+        return;
+      }
+
+      try {
+        if (file) {
+          mostraMessaggio(messaggioSquadra, 'Caricamento logo...');
+          dati.logo_url = await caricaLogo(file);
+        }
+
+        let risultato;
+
+        if (id) {
+          risultato = await supabase
+            .from('league_teams')
+            .update(dati)
+            .eq('id', id);
+        } else {
+          risultato = await supabase
+            .from('league_teams')
+            .insert([dati]);
+        }
+
+        if (risultato.error) throw risultato.error;
+
+        mostraMessaggio(
+          messaggioSquadra,
+          id ? 'Squadra modificata correttamente!' : 'Squadra aggiunta correttamente!'
+        );
+
+        resetFormSquadra();
+        await caricaSquadre();
+
+      } catch (error) {
+        mostraMessaggio(messaggioSquadra, 'Errore: ' + error.message, true);
+      }
+    });
+
+
+    function modificaSquadra(squadra) {
+      squadraId.value = squadra.id;
+      nomeSquadra.value = squadra.name;
+      penalita.value = Math.abs(squadra.points_penalty || 0);
+
+      if (squadra.logo_url) {
+        anteprimaLogo.src = squadra.logo_url;
+        anteprimaLogo.style.display = 'block';
+        testoAnteprima.textContent = 'Logo attuale';
+      } else {
+        anteprimaLogo.style.display = 'none';
+        testoAnteprima.textContent = '';
+      }
+
+      $('salva-squadra').textContent = 'SALVA MODIFICHE';
+      $('annulla-squadra').hidden = false;
+
+      formSquadra.scrollIntoView({ behavior: 'smooth' });
+    }
+
+
+    async function eliminaSquadra(squadra) {
+      if (!confirm(`Vuoi eliminare la squadra ${squadra.name}?`)) {
+        return;
+      }
+
+      const { error } = await supabase
+        .from('league_teams')
+        .delete()
+        .eq('id', squadra.id);
+
+      if (error) {
+        mostraMessaggio(
+          messaggioSquadra,
+          'Impossibile eliminare la squadra. Potrebbe essere presente in una o più partite. ' + error.message,
+          true
+        );
+        return;
+      }
+
+      mostraMessaggio(messaggioSquadra, 'Squadra eliminata.');
+      await caricaSquadre();
+    }
+
+
+    function resetFormSquadra() {
+      formSquadra.reset();
+      squadraId.value = '';
+      anteprimaLogo.style.display = 'none';
+      anteprimaLogo.src = '';
+      testoAnteprima.textContent = '';
+      $('salva-squadra').textContent = 'SALVA SQUADRA';
+      $('annulla-squadra').hidden = true;
+    }
+
+
+    $('annulla-squadra').addEventListener('click', resetFormSquadra);
+
+
+    // =========================
+    // GESTIONE PARTITE
+    // =========================
+
+    async function caricaPartite() {
+      const { data, error } = await supabase
+        .from('league_matches')
+        .select(`
+          *,
+          home_team:league_teams!league_matches_home_team_id_fkey(name),
+          away_team:league_teams!league_matches_away_team_id_fkey(name)
+        `)
+        .order('matchday', { ascending: true })
+        .order('match_date', { ascending: true });
+
+      if (error) {
+        mostraMessaggio(
+          messaggioPartita,
+          'Errore caricamento partite: ' + error.message,
+          true
+        );
+        return;
+      }
+
+      partite = data || [];
+      mostraPartite();
+    }
+
+
+    function mostraPartite() {
+      elencoPartite.innerHTML = '';
+
+      if (partite.length === 0) {
+        elencoPartite.innerHTML =
+          '<tr><td colspan="6">Nessuna partita inserita.</td></tr>';
+        return;
+      }
+
+      partite.forEach(partita => {
+        const tr = document.createElement('tr');
+
+        const giornata = giornate.find(
+          g => Number(g.matchday) === Number(partita.matchday)
+        );
+
+        const nomeGiornata = giornata
+          ? `G${giornata.matchday}`
+          : `G${partita.matchday}`;
+
+        const data = partita.match_date
+          ? new Date(partita.match_date + 'T00:00:00').toLocaleDateString('it-IT')
+          : '-';
+
+        const casa = partita.home_team?.name || 'Squadra';
+        const ospite = partita.away_team?.name || 'Squadra';
+
+        const risultato =
+          partita.home_score !== null && partita.away_score !== null
+            ? `${partita.home_score} - ${partita.away_score}`
+            : ' - ';
+
+        const stato = {
+          programmata: 'Programmata',
+          terminata: 'Terminata',
+          rinviata: 'Rinviata'
+        }[partita.status] || partita.status;
+
+        tr.innerHTML = `
+          <td>${nomeGiornata}</td>
+          <td>${data}</td>
+          <td>${escapeHTML(casa)} - ${escapeHTML(ospite)}</td>
+          <td>${risultato}</td>
+          <td>${stato}</td>
+          <td></td>
+        `;
+
+        const azioni = tr.lastElementChild;
+
+        const modifica = document.createElement('button');
+        modifica.textContent = 'MODIFICA';
+        modifica.addEventListener('click', () => modificaPartita(partita));
+
+        const elimina = document.createElement('button');
+        elimina.className = 'elimina';
+        elimina.textContent = 'ELIMINA';
+        elimina.addEventListener('click', () => eliminaPartita(partita));
+
+        azioni.append(modifica, elimina);
+        elencoPartite.appendChild(tr);
+      });
+    }
+
+
+    // Quando si sceglie una giornata, propone la sua data
+    selezioneGiornata.addEventListener('change', () => {
+      const giornata = giornate.find(
+        g => String(g.matchday) === selezioneGiornata.value
+      );
+
+      if (giornata?.match_date) {
+        dataPartita.value = giornata.match_date;
+      }
+    });
+
+
+    formPartita.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const id = partitaId.value;
+
+      if (!selezioneGiornata.value) {
+        mostraMessaggio(messaggioPartita, 'Devi prima creare e selezionare una giornata.', true);
+        return;
+      }
+
+      if (squadraCasa.value === squadraTrasferta.value) {
+        mostraMessaggio(messaggioPartita, 'La squadra di casa e quella ospite devono essere diverse.', true);
+        return;
+      }
+
+      const casa = golCasa.value === '' ? null : parseInt(golCasa.value, 10);
+      const ospite = golTrasferta.value === '' ? null : parseInt(golTrasferta.value, 10);
+
+      if (
+        (casa !== null && casa < 0) ||
+        (ospite !== null && ospite < 0)
+      ) {
+        mostraMessaggio(messaggioPartita, 'I gol non possono essere negativi.', true);
+        return;
+      }
+
+      const dati = {
+        matchday: parseInt(selezioneGiornata.value, 10),
+        match_date: dataPartita.value || null,
+        home_team_id: squadraCasa.value,
+        away_team_id: squadraTrasferta.value,
+        home_score: casa,
+        away_score: ospite,
+        status: statoPartita.value
+      };
+
+      let risultato;
+
+      if (id) {
+        risultato = await supabase
+          .from('league_matches')
+          .update(dati)
+          .eq('id', id);
+      } else {
+        risultato = await supabase
+          .from('league_matches')
+          .insert([dati]);
+      }
+
+      if (risultato.error) {
+        mostraMessaggio(
+          messaggioPartita,
+          'Errore: ' + risultato.error.message,
+          true
+        );
+        return;
+      }
+
+      mostraMessaggio(
+        messaggioPartita,
+        id ? 'Partita modificata correttamente!' : 'Partita aggiunta correttamente!'
+      );
+
+      resetFormPartita();
+      await caricaPartite();
+    });
+
+
+    function modificaPartita(partita) {
+      partitaId.value = partita.id;
+      selezioneGiornata.value = String(partita.matchday);
+      dataPartita.value = partita.match_date || '';
+      squadraCasa.value = partita.home_team_id;
+      squadraTrasferta.value = partita.away_team_id;
+      golCasa.value = partita.home_score ?? '';
+      golTrasferta.value = partita.away_score ?? '';
+      statoPartita.value = partita.status;
+
+      $('salva-partita').textContent = 'SALVA MODIFICHE';
+      $('annulla-partita').hidden = false;
+
+      formPartita.scrollIntoView({ behavior: 'smooth' });
+    }
+
+
+    async function eliminaPartita(partita) {
+      if (!confirm('Vuoi eliminare questa partita?')) {
+        return;
+      }
+
+      const { error } = await supabase
+        .from('league_matches')
+        .delete()
+        .eq('id', partita.id);
+
+      if (error) {
+        mostraMessaggio(
+          messaggioPartita,
+          'Errore eliminazione: ' + error.message,
+          true
+        );
+        return;
+      }
+
+      mostraMessaggio(messaggioPartita, 'Partita eliminata.');
+      await caricaPartite();
+    }
+
+
+    function resetFormPartita() {
+      formPartita.reset();
+      partitaId.value = '';
+      $('salva-partita').textContent = 'SALVA PARTITA';
+      $('annulla-partita').hidden = true;
+    }
+
+
+    $('annulla-partita').addEventListener('click', resetFormPartita);
+
+
+    // SICUREZZA: testo inserito dall'utente
+    function escapeHTML(testo) {
+      return String(testo ?? '').replace(/[&<>"']/g, carattere => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      })[carattere]);
+    }
+
+
+    // AVVIO
+    const autorizzato = await verificaAmministratore();
+
+    if (autorizzato) {
+      await caricaTutto();
+    }
+  </script>
+
+</body>
+</html>

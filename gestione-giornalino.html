@@ -1,0 +1,1086 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#02287d">
+  <title>Gestione Giornalino | Gransi Blu</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .admin-container{max-width:1150px;margin:45px auto;padding:25px}
+    .admin-heading{text-align:center;margin-bottom:35px}
+    .admin-heading h1{font-family:'Antonio',sans-serif;font-size:clamp(35px,6vw,55px);color:#38aefb;font-style:italic;text-transform:uppercase}
+    .admin-heading p{color:white;font-size:17px}
+    .admin-panel{background:#fff;color:#02287d;padding:30px;margin-bottom:30px;border-bottom:7px solid #38aefb}
+    .admin-panel h2{font-family:'Antonio',sans-serif;font-size:30px;text-transform:uppercase;margin-bottom:25px}
+    .form-group{margin-bottom:20px}
+    .form-group label{display:block;font-weight:bold;margin-bottom:8px}
+    .form-group input,.form-group textarea{width:100%;padding:13px;border:2px solid #d5dce8;font-family:inherit;font-size:16px;color:#02287d;border-radius:4px}
+    .form-group textarea{min-height:220px;resize:vertical}
+    .form-group input:focus,.form-group textarea:focus{outline:none;border-color:#38aefb}
+    .form-help{display:block;margin-top:6px;color:#59677d;font-size:13px}
+    .cover-preview{display:none;width:100%;max-width:350px;max-height:220px;object-fit:cover;margin-top:15px;border-bottom:5px solid #38aefb}
+    .photos-preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:12px;margin-top:15px}
+    .photo-preview-item{position:relative;min-width:0}
+    .photo-preview-item img{display:block;width:100%;height:115px;object-fit:cover;border:2px solid #d5dce8}
+    .photo-preview-item button{width:100%;margin-top:5px;padding:7px;border:0;background:#b82020;color:white;font-weight:bold;cursor:pointer}
+    .admin-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+    .admin-button{border:none;padding:13px 22px;font-family:'Antonio',sans-serif;font-size:18px;font-weight:bold;text-transform:uppercase;cursor:pointer;background:#02287d;color:white;transition:.2s}
+    .admin-button:hover{background:#38aefb;color:#02287d}
+    .admin-button.secondary{background:#e5eaf2;color:#02287d}
+    .admin-button.danger{background:#b82020;color:white}
+    .admin-button:disabled{opacity:.5;cursor:not-allowed}
+    .articles-list{display:grid;gap:18px}
+    .article-item{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:18px;border:1px solid #d5dce8;align-items:center}
+    .article-item img{width:150px;height:115px;object-fit:cover;background:#e5eaf2}
+    .article-info h3{font-family:'Antonio',sans-serif;font-size:25px;text-transform:uppercase;margin-bottom:7px}
+    .article-info p{margin-bottom:8px;line-height:1.4}
+    .article-status{display:inline-block;padding:5px 10px;font-size:12px;font-weight:bold;text-transform:uppercase;margin-bottom:10px;background:#e5eaf2}
+    .article-status.published{background:#d7f3df;color:#17632c}
+    .article-status.draft{background:#fff0c7;color:#805900}
+    .article-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .article-actions button{border:none;padding:8px 12px;font-weight:bold;cursor:pointer;background:#02287d;color:white}
+    .article-actions button:hover{background:#38aefb;color:#02287d}
+    .article-actions .delete-button{background:#b82020;color:white}
+    .message{padding:14px;margin-bottom:20px;font-weight:bold;display:none;overflow-wrap:anywhere}
+    .message.success{display:block;background:#d7f3df;color:#17632c}
+    .message.error{display:block;background:#ffe0e0;color:#a00000}
+    .empty-message{text-align:center;padding:30px;color:#59677d}
+    .back-link{display:inline-block;color:white;text-decoration:none;font-weight:bold;margin-bottom:25px}
+    .back-link:hover{color:#38aefb}
+
+    /* RITAGLIO COPERTINA */
+    .crop-section{display:none;margin-top:18px;padding:18px;background:#f0f5fc;border:2px solid #d5dce8}
+    .crop-section h3{font-family:'Antonio',sans-serif;font-size:23px;margin-bottom:8px}
+    .crop-frame{position:relative;width:100%;max-width:700px;aspect-ratio:16/9;margin:15px auto;background:#101827;overflow:hidden;touch-action:none;cursor:grab;user-select:none}
+    .crop-frame:active{cursor:grabbing}
+    .crop-frame img{position:absolute;max-width:none;max-height:none;pointer-events:none;user-select:none}
+    .crop-frame::after{content:"";position:absolute;inset:0;border:2px solid rgba(255,255,255,.9);pointer-events:none}
+    .crop-controls{max-width:700px;margin:0 auto}
+    .crop-controls label{display:block;font-weight:bold;margin:12px 0 6px}
+    .crop-controls input[type="range"]{width:100%;accent-color:#02287d}
+    .crop-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .crop-buttons button{border:0;padding:10px 15px;font-weight:bold;cursor:pointer}
+    .crop-apply{background:#02287d;color:white}
+    .crop-reset{background:#dce4ef;color:#02287d}
+    .crop-status{font-size:13px;color:#59677d;margin-top:8px}
+
+    @media(max-width:650px){
+      .admin-container{padding:15px}
+      .admin-panel{padding:20px}
+      .article-item{grid-template-columns:1fr}
+      .article-item img{width:100%;height:190px}
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a class="brand" href="admin.html">GRANSI <span>BLU</span></a>
+  </header>
+
+  <main class="admin-container">
+    <a href="admin.html" class="back-link">← TORNA AL CENTRO DI CONTROLLO</a>
+
+    <div class="admin-heading">
+      <h1>GESTIONE GIORNALINO</h1>
+      <p>Crea, modifica e pubblica gli articoli ufficiali dei Gransi Blu.</p>
+    </div>
+
+    <div id="message" class="message"></div>
+
+    <section class="admin-panel">
+      <h2 id="form-title">NUOVO ARTICOLO</h2>
+
+      <form id="article-form">
+        <div class="form-group">
+          <label for="article-title">Titolo articolo *</label>
+          <input type="text" id="article-title" maxlength="180" placeholder="Inserisci il titolo..." required>
+        </div>
+
+        <div class="form-group">
+          <label for="article-subtitle">Sottotitolo</label>
+          <input type="text" id="article-subtitle" maxlength="250" placeholder="Una breve presentazione dell'articolo...">
+        </div>
+
+        <div class="form-group">
+          <label for="article-date">Data articolo</label>
+          <input type="date" id="article-date">
+        </div>
+
+        <div class="form-group">
+          <label for="article-content">Testo dell'articolo *</label>
+          <textarea id="article-content" placeholder="Scrivi qui il tuo articolo..." required></textarea>
+          <span class="form-help">Puoi separare i paragrafi andando a capo.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="article-cover">Immagine di copertina</label>
+          <input type="file" id="article-cover" accept="image/*">
+          <span class="form-help">
+            Se non selezioni una nuova immagine durante una modifica, verrà mantenuta quella già presente.
+            Dopo aver scelto la foto potrai ritagliarla per l'anteprima.
+          </span>
+          <img id="cover-preview" class="cover-preview" alt="Anteprima copertina">
+
+          <div id="crop-section" class="crop-section">
+            <h3>RITAGLIA LA COPERTINA</h3>
+            <p class="form-help">Trascina la foto per scegliere la parte da mostrare. Usa lo zoom per ingrandirla o rimpicciolirla.</p>
+
+            <div id="crop-frame" class="crop-frame">
+              <img id="crop-image" alt="Immagine da ritagliare">
+            </div>
+
+            <div class="crop-controls">
+              <label for="crop-zoom">ZOOM</label>
+              <input type="range" id="crop-zoom" min="1" max="3" step="0.01" value="1">
+
+              <div class="crop-buttons">
+                <button type="button" class="crop-reset" id="crop-reset">RICENTRA FOTO</button>
+                <button type="button" class="crop-apply" id="crop-apply">CONFERMA RITAGLIO</button>
+              </div>
+
+              <p id="crop-status" class="crop-status">Sposta e ingrandisci la foto, poi conferma il ritaglio.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="article-photos">Altre foto dell'articolo</label>
+          <input type="file" id="article-photos" accept="image/*" multiple>
+          <span class="form-help">
+            Puoi selezionare più foto. Verranno mostrate nell'articolo come una galleria scorrevole, stile Instagram.
+            Massimo 8 MB per foto.
+          </span>
+          <div id="photos-preview" class="photos-preview"></div>
+        </div>
+
+        <div class="admin-actions">
+          <button type="submit" class="admin-button" id="save-button">SALVA BOZZA</button>
+          <button type="button" class="admin-button secondary" id="publish-button">SALVA E PUBBLICA</button>
+          <button type="button" class="admin-button secondary" id="cancel-button">ANNULLA</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="admin-panel">
+      <h2>ARTICOLI DEL GIORNALINO</h2>
+      <div id="articles-list" class="articles-list">
+        <p class="empty-message">CARICAMENTO ARTICOLI...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 GRANSI BLU · CENTRO DI CONTROLLO</footer>
+
+  <script type="module">
+    import { supabase } from './js/supabase.js';
+
+    const TABLE = 'gb_news_articles';
+    const BUCKET = 'editorial-images';
+
+    const form = document.getElementById('article-form');
+    const titleInput = document.getElementById('article-title');
+    const subtitleInput = document.getElementById('article-subtitle');
+    const dateInput = document.getElementById('article-date');
+    const contentInput = document.getElementById('article-content');
+    const coverInput = document.getElementById('article-cover');
+    const coverPreview = document.getElementById('cover-preview');
+    const photosInput = document.getElementById('article-photos');
+    const photosPreview = document.getElementById('photos-preview');
+    const articlesList = document.getElementById('articles-list');
+    const message = document.getElementById('message');
+    const formTitle = document.getElementById('form-title');
+    const saveButton = document.getElementById('save-button');
+    const publishButton = document.getElementById('publish-button');
+    const cancelButton = document.getElementById('cancel-button');
+
+    const cropSection = document.getElementById('crop-section');
+    const cropFrame = document.getElementById('crop-frame');
+    const cropImage = document.getElementById('crop-image');
+    const cropZoom = document.getElementById('crop-zoom');
+    const cropReset = document.getElementById('crop-reset');
+    const cropApply = document.getElementById('crop-apply');
+    const cropStatus = document.getElementById('crop-status');
+
+    let currentArticleId = null;
+    let currentCoverPath = null;
+    let currentThumbPath = null;
+    let saving = false;
+
+    let selectedPhotos = [];
+    let existingPhotos = [];
+
+    // Stato del ritaglio
+    let cropFile = null;
+    let cropObjectUrl = null;
+    let cropScale = 1;
+    let cropBaseScale = 1;
+    let cropX = 0;
+    let cropY = 0;
+    let cropWidth = 0;
+    let cropHeight = 0;
+    let cropReady = false;
+    let cropConfirmed = false;
+    let dragging = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let dragImageX = 0;
+    let dragImageY = 0;
+    let croppedBlob = null;
+
+    function showMessage(text, type = 'success') {
+      message.textContent = text;
+      message.className = 'message ' + type;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function hideMessage() {
+      message.textContent = '';
+      message.className = 'message';
+    }
+
+    async function controllaAdmin() {
+      const { data: sessionData, error: sessionError } =
+        await supabase.auth.getSession();
+
+      if (sessionError || !sessionData.session) {
+        window.location.href = 'accesso-admin.html';
+        return false;
+      }
+
+      const { data: admin, error } = await supabase
+        .from('admin_users')
+        .select('user_id')
+        .eq('user_id', sessionData.session.user.id)
+        .maybeSingle();
+
+      if (error || !admin) {
+        await supabase.auth.signOut();
+        window.location.href = 'accesso-admin.html';
+        return false;
+      }
+
+      return true;
+    }
+
+    // -------------------------------------
+    // RITAGLIO COPERTINA 16:9
+    // -------------------------------------
+
+    function aggiornaDimensioniCrop() {
+      if (!cropReady) return;
+
+      const rect = cropFrame.getBoundingClientRect();
+      const nuovoW = rect.width;
+      const nuovoH = rect.height;
+
+      if (!nuovoW || !nuovoH) return;
+
+      const vecchioW = cropWidth;
+      const vecchioH = cropHeight;
+
+      if (vecchioW && vecchioH) {
+        const rapportoX = nuovoW / vecchioW;
+        const rapportoY = nuovoH / vecchioH;
+        cropX *= rapportoX;
+        cropY *= rapportoY;
+        cropScale *= rapportoX;
+        cropBaseScale *= rapportoX;
+      } else {
+        cropBaseScale = Math.max(
+          nuovoW / cropImage.naturalWidth,
+          nuovoH / cropImage.naturalHeight
+        );
+        cropScale = cropBaseScale;
+        cropX = (nuovoW - cropImage.naturalWidth * cropScale) / 2;
+        cropY = (nuovoH - cropImage.naturalHeight * cropScale) / 2;
+      }
+
+      cropWidth = nuovoW;
+      cropHeight = nuovoH;
+
+      applicaPosizioneCrop();
+    }
+
+    function applicaPosizioneCrop() {
+      cropImage.style.width = (cropImage.naturalWidth * cropScale) + 'px';
+      cropImage.style.height = (cropImage.naturalHeight * cropScale) + 'px';
+      cropImage.style.left = cropX + 'px';
+      cropImage.style.top = cropY + 'px';
+
+      const zoom = cropScale / cropBaseScale;
+      cropZoom.value = Math.max(1, Math.min(3, zoom));
+    }
+
+    function limitaPosizioneCrop() {
+      const imageW = cropImage.naturalWidth * cropScale;
+      const imageH = cropImage.naturalHeight * cropScale;
+
+      cropX = Math.min(0, Math.max(cropWidth - imageW, cropX));
+      cropY = Math.min(0, Math.max(cropHeight - imageH, cropY));
+    }
+
+    function impostaZoom(value) {
+      if (!cropReady) return;
+
+      const nuovoScale = cropBaseScale * Number(value);
+      const centroX = cropWidth / 2;
+      const centroY = cropHeight / 2;
+
+      const rapporto = nuovoScale / cropScale;
+
+      cropX = centroX - (centroX - cropX) * rapporto;
+      cropY = centroY - (centroY - cropY) * rapporto;
+      cropScale = nuovoScale;
+
+      limitaPosizioneCrop();
+      applicaPosizioneCrop();
+      cropConfirmed = false;
+      croppedBlob = null;
+      cropStatus.textContent = 'Ritaglio modificato: conferma nuovamente.';
+    }
+
+    function resetCrop() {
+      if (!cropReady) return;
+
+      cropScale = cropBaseScale;
+      cropX = (cropWidth - cropImage.naturalWidth * cropScale) / 2;
+      cropY = (cropHeight - cropImage.naturalHeight * cropScale) / 2;
+
+      applicaPosizioneCrop();
+      cropConfirmed = false;
+      croppedBlob = null;
+      cropStatus.textContent = 'Foto ricentrata. Conferma il ritaglio.';
+    }
+
+    function apriCrop(file) {
+      cropFile = file;
+      cropConfirmed = false;
+      croppedBlob = null;
+      cropReady = false;
+
+      if (cropObjectUrl) URL.revokeObjectURL(cropObjectUrl);
+      cropObjectUrl = URL.createObjectURL(file);
+
+      cropSection.style.display = 'block';
+      cropStatus.textContent = 'Caricamento immagine...';
+
+      cropImage.onload = () => {
+        cropReady = true;
+        cropWidth = 0;
+        cropHeight = 0;
+        aggiornaDimensioniCrop();
+        cropStatus.textContent = 'Trascina la foto e regola lo zoom. Poi conferma.';
+      };
+
+      cropImage.onerror = () => {
+        cropStatus.textContent = 'Impossibile caricare questa immagine.';
+      };
+
+      cropImage.src = cropObjectUrl;
+    }
+
+    cropFrame.addEventListener('pointerdown', (event) => {
+      if (!cropReady) return;
+
+      dragging = true;
+      cropFrame.setPointerCapture(event.pointerId);
+
+      dragStartX = event.clientX;
+      dragStartY = event.clientY;
+      dragImageX = cropX;
+      dragImageY = cropY;
+    });
+
+    cropFrame.addEventListener('pointermove', (event) => {
+      if (!dragging) return;
+
+      cropX = dragImageX + (event.clientX - dragStartX);
+      cropY = dragImageY + (event.clientY - dragStartY);
+
+      limitaPosizioneCrop();
+      applicaPosizioneCrop();
+
+      cropConfirmed = false;
+      croppedBlob = null;
+      cropStatus.textContent = 'Ritaglio modificato: conferma nuovamente.';
+    });
+
+    cropFrame.addEventListener('pointerup', () => dragging = false);
+    cropFrame.addEventListener('pointercancel', () => dragging = false);
+
+    cropZoom.addEventListener('input', () => {
+      impostaZoom(cropZoom.value);
+    });
+
+    cropReset.addEventListener('click', resetCrop);
+
+    async function generaRitaglio() {
+      if (!cropReady || !cropFile) {
+        throw new Error('Immagine non pronta per il ritaglio.');
+      }
+
+      const sx = Math.max(0, -cropX / cropScale);
+      const sy = Math.max(0, -cropY / cropScale);
+      const sw = cropWidth / cropScale;
+      const sh = cropHeight / cropScale;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 1200;
+      canvas.height = 675;
+
+      const context = canvas.getContext('2d');
+
+      context.drawImage(
+        cropImage,
+        sx, sy, sw, sh,
+        0, 0, canvas.width, canvas.height
+      );
+
+      return new Promise((resolve, reject) => {
+        canvas.toBlob((blob) => {
+          if (!blob) {
+            reject(new Error('Impossibile creare la copertina ritagliata.'));
+            return;
+          }
+          resolve(blob);
+        }, 'image/jpeg', 0.9);
+      });
+    }
+
+    cropApply.addEventListener('click', async () => {
+      try {
+        cropApply.disabled = true;
+        cropStatus.textContent = 'Preparazione del ritaglio...';
+
+        croppedBlob = await generaRitaglio();
+        cropConfirmed = true;
+
+        coverPreview.src = URL.createObjectURL(croppedBlob);
+        coverPreview.style.display = 'block';
+
+        cropStatus.textContent = 'RITAGLIO CONFERMATO! Puoi salvare l’articolo.';
+      } catch (error) {
+        showMessage(error.message, 'error');
+      } finally {
+        cropApply.disabled = false;
+      }
+    });
+
+    coverInput.addEventListener('change', () => {
+      const file = coverInput.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith('image/')) {
+        showMessage('SELEZIONA UN FILE IMMAGINE VALIDO.', 'error');
+        coverInput.value = '';
+        return;
+      }
+
+      if (file.size > 8 * 1024 * 1024) {
+        showMessage('L’IMMAGINE NON PUÒ SUPERARE 8 MB.', 'error');
+        coverInput.value = '';
+        return;
+      }
+
+      apriCrop(file);
+      hideMessage();
+    });
+
+    async function caricaImmagine(file) {
+      if (!file) return currentCoverPath;
+
+      const estensione = file.name.split('.').pop().toLowerCase();
+      const nomeFile = `${crypto.randomUUID()}.${estensione}`;
+      const percorso = `giornalino/${nomeFile}`;
+
+      const { error } = await supabase.storage
+        .from(BUCKET)
+        .upload(percorso, file, {
+          upsert: false,
+          contentType: file.type
+        });
+
+      if (error) throw error;
+      return percorso;
+    }
+
+    async function caricaMiniatura(blob) {
+      if (!blob) return currentThumbPath;
+
+      const percorso = `giornalino/copertine/${crypto.randomUUID()}.jpg`;
+
+      const { error } = await supabase.storage
+        .from(BUCKET)
+        .upload(percorso, blob, {
+          upsert: false,
+          contentType: 'image/jpeg'
+        });
+
+      if (error) throw error;
+      return percorso;
+    }
+
+    // -------------------------------------
+    // FOTO AGGIUNTIVE
+    // -------------------------------------
+
+    photosInput.addEventListener('change', () => {
+      const files = Array.from(photosInput.files || []);
+
+      for (const file of files) {
+        if (!file.type.startsWith('image/')) {
+          showMessage('SELEZIONA SOLO FILE IMMAGINE.', 'error');
+          continue;
+        }
+
+        if (file.size > 8 * 1024 * 1024) {
+          showMessage('OGNI FOTO NON PUÒ SUPERARE 8 MB.', 'error');
+          continue;
+        }
+
+        selectedPhotos.push(file);
+      }
+
+      photosInput.value = '';
+      renderPhotosPreview();
+    });
+
+    function renderPhotosPreview() {
+      photosPreview.innerHTML = '';
+
+      existingPhotos.forEach((photo, index) => {
+        const box = document.createElement('div');
+        box.className = 'photo-preview-item';
+
+        const img = document.createElement('img');
+        img.src = photo.url;
+        img.alt = 'Foto articolo';
+
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = 'RIMUOVI';
+
+        button.addEventListener('click', () => {
+          existingPhotos.splice(index, 1);
+          renderPhotosPreview();
+        });
+
+        box.append(img, button);
+        photosPreview.appendChild(box);
+      });
+
+      selectedPhotos.forEach((file, index) => {
+        const box = document.createElement('div');
+        box.className = 'photo-preview-item';
+
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(file);
+        img.alt = file.name;
+
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = 'RIMUOVI';
+
+        button.addEventListener('click', () => {
+          selectedPhotos.splice(index, 1);
+          renderPhotosPreview();
+        });
+
+        box.append(img, button);
+        photosPreview.appendChild(box);
+      });
+    }
+
+    async function caricaFotoArticolo(articleId) {
+      const nuoveRighe = [];
+
+      for (let index = 0; index < selectedPhotos.length; index++) {
+        const file = selectedPhotos[index];
+        const estensione = file.name.split('.').pop().toLowerCase();
+
+        const percorso =
+          `giornalino/foto-articoli/${articleId}/${crypto.randomUUID()}.${estensione}`;
+
+        const { error: uploadError } = await supabase.storage
+          .from(BUCKET)
+          .upload(percorso, file, {
+            upsert: false,
+            contentType: file.type
+          });
+
+        if (uploadError) throw uploadError;
+
+        nuoveRighe.push({
+          article_id: articleId,
+          storage_path: percorso,
+          file_name: file.name,
+          sort_order: existingPhotos.length + index
+        });
+      }
+
+      if (nuoveRighe.length) {
+        const { error } = await supabase
+          .from('gb_news_article_photos')
+          .insert(nuoveRighe);
+
+        if (error) throw error;
+      }
+
+      for (let i = 0; i < existingPhotos.length; i++) {
+        const { error } = await supabase
+          .from('gb_news_article_photos')
+          .update({ sort_order: i })
+          .eq('id', existingPhotos[i].id);
+
+        if (error) throw error;
+      }
+
+      const { data: tutteLeFoto, error: fetchError } = await supabase
+        .from('gb_news_article_photos')
+        .select('id, storage_path')
+        .eq('article_id', articleId);
+
+      if (fetchError) throw fetchError;
+
+      const keepIds = existingPhotos.map(photo => photo.id);
+      const percorsiNuovi = nuoveRighe.map(row => row.storage_path);
+
+      const daEliminare = (tutteLeFoto || []).filter(photo =>
+        !keepIds.includes(photo.id) &&
+        !percorsiNuovi.includes(photo.storage_path)
+      );
+
+      if (daEliminare.length) {
+        const paths = daEliminare.map(photo => photo.storage_path);
+
+        const { error: storageError } = await supabase.storage
+          .from(BUCKET)
+          .remove(paths);
+
+        if (storageError) {
+          console.error('Errore rimozione foto:', storageError);
+        }
+
+        const { error } = await supabase
+          .from('gb_news_article_photos')
+          .delete()
+          .in('id', daEliminare.map(photo => photo.id));
+
+        if (error) throw error;
+      }
+    }
+
+    async function caricaFotoEsistenti(articleId) {
+      existingPhotos = [];
+
+      const { data, error } = await supabase
+        .from('gb_news_article_photos')
+        .select('id, storage_path, file_name, sort_order')
+        .eq('article_id', articleId)
+        .order('sort_order', { ascending: true });
+
+      if (error) throw error;
+
+      existingPhotos = (data || []).map(photo => ({
+        ...photo,
+        url: supabase.storage
+          .from(BUCKET)
+          .getPublicUrl(photo.storage_path).data.publicUrl
+      }));
+
+      renderPhotosPreview();
+    }
+
+    // -------------------------------------
+    // RESET FORM
+    // -------------------------------------
+
+    function resetCropState() {
+      cropFile = null;
+      cropReady = false;
+      cropConfirmed = false;
+      croppedBlob = null;
+
+      if (cropObjectUrl) {
+        URL.revokeObjectURL(cropObjectUrl);
+        cropObjectUrl = null;
+      }
+
+      cropImage.removeAttribute('src');
+      cropSection.style.display = 'none';
+      cropStatus.textContent = '';
+    }
+
+    function resetForm() {
+      form.reset();
+
+      currentArticleId = null;
+      currentCoverPath = null;
+      currentThumbPath = null;
+
+      selectedPhotos = [];
+      existingPhotos = [];
+
+      photosPreview.innerHTML = '';
+
+      coverPreview.src = '';
+      coverPreview.style.display = 'none';
+
+      resetCropState();
+
+      formTitle.textContent = 'NUOVO ARTICOLO';
+      saveButton.textContent = 'SALVA BOZZA';
+
+      hideMessage();
+    }
+
+    cancelButton.addEventListener('click', resetForm);
+
+    // -------------------------------------
+    // SALVATAGGIO ARTICOLO
+    // -------------------------------------
+
+    async function salvaArticolo(published) {
+      if (saving) return;
+      if (!form.reportValidity()) return;
+
+      if (coverInput.files[0] && !cropConfirmed) {
+        showMessage('DEVI CONFERMARE IL RITAGLIO DELLA NUOVA COPERTINA PRIMA DI SALVARE.', 'error');
+        cropSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      saving = true;
+      saveButton.disabled = true;
+      publishButton.disabled = true;
+
+      try {
+        const file = coverInput.files[0];
+
+        // Carica la foto originale e la miniatura ritagliata
+        const nuovoPercorso = await caricaImmagine(file);
+        const nuovaMiniatura = await caricaMiniatura(file ? croppedBlob : null);
+
+        const articolo = {
+          title: titleInput.value.trim(),
+          subtitle: subtitleInput.value.trim() || null,
+          content: contentInput.value.trim(),
+          article_date: dateInput.value || null,
+          cover_path: nuovoPercorso,
+          cover_thumb_path: nuovaMiniatura,
+          published,
+          updated_at: new Date().toISOString()
+        };
+
+        let result;
+
+        if (currentArticleId) {
+          result = await supabase
+            .from(TABLE)
+            .update(articolo)
+            .eq('id', currentArticleId);
+        } else {
+          articolo.sort_order = 0;
+
+          result = await supabase
+            .from(TABLE)
+            .insert(articolo)
+            .select('id')
+            .single();
+        }
+
+        if (result.error) throw result.error;
+
+        const articleId = currentArticleId || result.data?.id;
+
+        if (!articleId) {
+          throw new Error('ID articolo non disponibile.');
+        }
+
+        await caricaFotoArticolo(articleId);
+
+        showMessage(
+          published
+            ? 'ARTICOLO PUBBLICATO CORRETTAMENTE!'
+            : 'BOZZA SALVATA CORRETTAMENTE!'
+        );
+
+        resetForm();
+        await caricaArticoli();
+
+      } catch (error) {
+        console.error('Errore salvataggio articolo:', error);
+
+        showMessage('ERRORE NEL SALVATAGGIO: ' + error.message, 'error');
+
+      } finally {
+        saving = false;
+        saveButton.disabled = false;
+        publishButton.disabled = false;
+      }
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      salvaArticolo(false);
+    });
+
+    publishButton.addEventListener('click', () => {
+      salvaArticolo(true);
+    });
+
+    // -------------------------------------
+    // CARICAMENTO ARTICOLI
+    // -------------------------------------
+
+    async function caricaArticoli() {
+      articlesList.innerHTML =
+        '<p class="empty-message">CARICAMENTO ARTICOLI...</p>';
+
+      const { data, error } = await supabase
+        .from(TABLE)
+        .select('*')
+        .order('article_date', {
+          ascending: false,
+          nullsFirst: false
+        })
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        console.error(error);
+        articlesList.innerHTML =
+          '<p class="empty-message">ERRORE NEL CARICAMENTO DEGLI ARTICOLI.</p>';
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        articlesList.innerHTML =
+          '<p class="empty-message">ANCORA NESSUN ARTICOLO. CREANE UNO!</p>';
+        return;
+      }
+
+      const { data: fotoRows, error: fotoError } = await supabase
+        .from('gb_news_article_photos')
+        .select('article_id');
+
+      if (fotoError) console.error('Errore conteggio foto:', fotoError);
+
+      const conteggiFoto = {};
+
+      (fotoRows || []).forEach(row => {
+        conteggiFoto[row.article_id] =
+          (conteggiFoto[row.article_id] || 0) + 1;
+      });
+
+      articlesList.innerHTML = '';
+
+      data.forEach((article) => {
+        const item = document.createElement('article');
+        item.className = 'article-item';
+
+        const image = document.createElement('img');
+        image.alt = article.title;
+
+        // Nell'elenco admin mostra la copertina ritagliata
+        const percorsoAnteprima =
+          article.cover_thumb_path || article.cover_path;
+
+        if (percorsoAnteprima) {
+          const { data: imageData } = supabase.storage
+            .from(BUCKET)
+            .getPublicUrl(percorsoAnteprima);
+
+          image.src = imageData.publicUrl;
+        }
+
+        const info = document.createElement('div');
+        info.className = 'article-info';
+
+        const status = document.createElement('span');
+        status.className = 'article-status ' +
+          (article.published ? 'published' : 'draft');
+        status.textContent = article.published ? 'PUBBLICATO' : 'BOZZA';
+
+        const title = document.createElement('h3');
+        title.textContent = article.title;
+
+        const subtitle = document.createElement('p');
+        subtitle.textContent = article.subtitle || '';
+
+        const date = document.createElement('p');
+        date.textContent =
+          (article.article_date ? 'Data: ' + article.article_date : '') +
+          (conteggiFoto[article.id]
+            ? ` · ${conteggiFoto[article.id]} foto aggiuntive`
+            : '');
+
+        const actions = document.createElement('div');
+        actions.className = 'article-actions';
+
+        const editButton = document.createElement('button');
+        editButton.textContent = 'MODIFICA';
+        editButton.addEventListener('click', () => modificaArticolo(article));
+
+        const toggleButton = document.createElement('button');
+        toggleButton.textContent = article.published ? 'NASCONDI' : 'PUBBLICA';
+        toggleButton.addEventListener('click', () => cambiaPubblicazione(article));
+
+        const deleteButton = document.createElement('button');
+        deleteButton.textContent = 'ELIMINA';
+        deleteButton.className = 'delete-button';
+        deleteButton.addEventListener('click', () => eliminaArticolo(article));
+
+        actions.append(editButton, toggleButton, deleteButton);
+        info.append(status, title, subtitle, date, actions);
+        item.append(image, info);
+        articlesList.appendChild(item);
+      });
+    }
+
+    // -------------------------------------
+    // MODIFICA ARTICOLO
+    // -------------------------------------
+
+    async function modificaArticolo(article) {
+      currentArticleId = article.id;
+      currentCoverPath = article.cover_path;
+      currentThumbPath = article.cover_thumb_path || null;
+
+      selectedPhotos = [];
+
+      titleInput.value = article.title || '';
+      subtitleInput.value = article.subtitle || '';
+      dateInput.value = article.article_date || '';
+      contentInput.value = article.content || '';
+
+      coverInput.value = '';
+      resetCropState();
+
+      // Mostra la miniatura già ritagliata nell'anteprima admin
+      const percorsoAnteprima =
+        article.cover_thumb_path || article.cover_path;
+
+      if (percorsoAnteprima) {
+        const { data } = supabase.storage
+          .from(BUCKET)
+          .getPublicUrl(percorsoAnteprima);
+
+        coverPreview.src = data.publicUrl;
+        coverPreview.style.display = 'block';
+      } else {
+        coverPreview.style.display = 'none';
+      }
+
+      try {
+        await caricaFotoEsistenti(article.id);
+      } catch (error) {
+        showMessage('ERRORE CARICAMENTO FOTO: ' + error.message, 'error');
+      }
+
+      formTitle.textContent = 'MODIFICA ARTICOLO';
+
+      saveButton.textContent = article.published
+        ? 'SALVA MODIFICHE'
+        : 'SALVA BOZZA';
+
+      hideMessage();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // -------------------------------------
+    // PUBBLICA / NASCONDI
+    // -------------------------------------
+
+    async function cambiaPubblicazione(article) {
+      const nuovoStato = !article.published;
+
+      const { error } = await supabase
+        .from(TABLE)
+        .update({
+          published: nuovoStato,
+          updated_at: new Date().toISOString()
+        })
+        .eq('id', article.id);
+
+      if (error) {
+        showMessage('ERRORE: ' + error.message, 'error');
+        return;
+      }
+
+      showMessage(nuovoStato ? 'ARTICOLO PUBBLICATO!' : 'ARTICOLO NASCOSTO!');
+      await caricaArticoli();
+    }
+
+    // -------------------------------------
+    // ELIMINAZIONE ARTICOLO
+    // -------------------------------------
+
+    async function eliminaArticolo(article) {
+      if (!confirm(
+        `Vuoi eliminare definitivamente l'articolo "${article.title}"?`
+      )) return;
+
+      const { data: fotoArticolo } = await supabase
+        .from('gb_news_article_photos')
+        .select('storage_path')
+        .eq('article_id', article.id);
+
+      const { error } = await supabase
+        .from(TABLE)
+        .delete()
+        .eq('id', article.id);
+
+      if (error) {
+        showMessage('ERRORE ELIMINAZIONE: ' + error.message, 'error');
+        return;
+      }
+
+      const percorsiFoto = (fotoArticolo || [])
+        .map(foto => foto.storage_path);
+
+      const percorsiCopertina = [
+        article.cover_path,
+        article.cover_thumb_path
+      ].filter(Boolean);
+
+      const tuttiIPercorsi = [...percorsiFoto, ...percorsiCopertina];
+
+      if (tuttiIPercorsi.length) {
+        const { error: storageError } = await supabase.storage
+          .from(BUCKET)
+          .remove(tuttiIPercorsi);
+
+        if (storageError) {
+          console.error('Errore eliminazione immagini:', storageError);
+        }
+      }
+
+      if (currentArticleId === article.id) resetForm();
+
+      showMessage('ARTICOLO ELIMINATO CORRETTAMENTE!');
+      await caricaArticoli();
+    }
+
+    // -------------------------------------
+    // AVVIO
+    // -------------------------------------
+
+    window.addEventListener('resize', () => {
+      if (cropReady && cropSection.style.display !== 'none') {
+        aggiornaDimensioniCrop();
+      }
+    });
+
+    const autorizzato = await controllaAdmin();
+
+    if (autorizzato) {
+      await caricaArticoli();
+    }
+  </script>
+</body>
+</html>

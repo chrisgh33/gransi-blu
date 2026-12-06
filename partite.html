@@ -1,0 +1,521 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#02287d">
+
+  <title>Gransi Blu | Partite</title>
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .partite-navigazione {
+      padding: 18px 7% 0;
+      background: transparent;
+    }
+
+    .partite-navigazione .torna {
+      display: inline-block;
+      color: #38aefb;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 700;
+      transition: color .25s ease;
+    }
+
+    .partite-navigazione .torna:hover {
+      color: white;
+    }
+
+    .pagina-partite {
+      width: 100%;
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 45px 7% 60px;
+    }
+
+    /* TITOLO PRINCIPALE */
+    .pagina-intro {
+      text-align: left;
+      margin: 25px 0 65px;
+    }
+
+    .pagina-intro h1 {
+      margin: 0;
+      font-family: 'Antonio', sans-serif;
+      font-style: italic;
+      font-size: clamp(75px, 10vw, 150px);
+      font-weight: 700;
+      line-height: .86;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .pagina-intro h1 span {
+      display: block;
+      color: #38aefb;
+    }
+
+    .pagina-intro p {
+      margin: 18px 0 0;
+      color: #38aefb;
+      font-family: 'Antonio', sans-serif;
+      font-size: clamp(19px, 2vw, 30px);
+      font-style: italic;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .titolo-sezione {
+      color: #ffffff;
+      font-family: 'Antonio', sans-serif;
+      font-style: italic;
+      font-size: 38px;
+      text-transform: uppercase;
+      margin: 35px 0 18px;
+    }
+
+    .partita {
+      display: block;
+      color: #ffffff;
+      background: #38aefb;
+      text-decoration: none;
+      padding: 12px 20px;
+      margin-bottom: 18px;
+      border-left: 7px solid #ffffff;
+      transition: transform 0.2s ease;
+      cursor: pointer;
+    }
+
+    .partita:hover {
+      transform: translateY(-3px);
+    }
+
+    .partita-top {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: #ffffff;
+      font-family: 'Antonio', sans-serif;
+      font-size: 15px;
+      font-style: italic;
+      text-transform: uppercase;
+    }
+
+    .squadre {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      align-items: center;
+      width: 100%;
+      margin: 10px 0;
+      text-align: center;
+    }
+
+    .squadra-partita {
+      width: 100%;
+      height: 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    .logo-squadra {
+      display: block;
+      width: 65px;
+      height: 65px;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .nome-squadra {
+      color: #02287d;
+      font-family: 'Antonio', sans-serif;
+      font-size: 14px;
+      font-style: italic;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .logo-generico {
+      width: 58px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #ffffff;
+      border-radius: 50%;
+      color: #ffffff;
+      font-family: 'Antonio', sans-serif;
+      font-size: 23px;
+      font-weight: bold;
+    }
+
+    .risultato {
+      width: 100%;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: 'Antonio', sans-serif;
+      font-size: 55px;
+      font-style: italic;
+      font-weight: bold;
+      line-height: 1;
+      color: #02287d;
+      white-space: nowrap;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nessuna-partita {
+      color: #ffffff;
+      border: 1px solid #38aefb;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .caricamento {
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    @media (max-width: 650px) {
+      .partite-navigazione {
+        padding: 16px 5% 0;
+      }
+
+      .pagina-partite {
+        padding: 35px 5% 55px;
+      }
+
+      .pagina-intro {
+        margin: 25px 0 45px;
+      }
+
+      .pagina-intro h1 {
+        font-size: clamp(65px, 17vw, 105px);
+      }
+
+      .pagina-intro p {
+        font-size: 17px;
+        letter-spacing: 2px;
+      }
+
+      .titolo-sezione {
+        font-size: 32px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .squadre {
+        margin: 8px 0;
+      }
+
+      .squadra-partita,
+      .risultato {
+        height: 75px;
+      }
+
+      .logo-squadra {
+        width: 55px;
+        height: 55px;
+      }
+
+      .risultato {
+        font-size: 45px;
+      }
+
+      .nome-squadra {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <img src="images/logo.png" alt="Gransi Blu">
+    </a>
+  </header>
+
+  <div class="partite-navigazione">
+    <a href="index.html" class="torna">← INDIETRO</a>
+  </div>
+
+  <main class="pagina-partite">
+
+    <section class="pagina-intro">
+      <h1>
+        LE
+        <span>PARTITE</span>
+      </h1>
+      <p>VENEZIA LEAGUE · 2026/2027</p>
+    </section>
+
+    <h2 class="titolo-sezione">ULTIMI RISULTATI</h2>
+
+    <div id="ultimi-risultati">
+      <div class="caricamento">CARICAMENTO RISULTATI...</div>
+    </div>
+
+    <h2 class="titolo-sezione">PROSSIME PARTITE</h2>
+
+    <div id="prossime-partite">
+      <div class="caricamento">CARICAMENTO PARTITE...</div>
+    </div>
+
+  </main>
+
+  <script src="js/app.js"></script>
+
+  <script type="module">
+    import { supabase } from './js/supabase.js';
+
+    const risultatiContainer =
+      document.getElementById('ultimi-risultati');
+
+    const prossimeContainer =
+      document.getElementById('prossime-partite');
+
+    function escapeHTML(valore) {
+      return String(valore ?? '').replace(/[&<>"']/g, carattere => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      })[carattere]);
+    }
+
+    function formattaData(data) {
+      if (!data) return 'DATA DA DEFINIRE';
+
+      const [anno, mese, giorno] = data.split('-');
+      return `${giorno}/${mese}/${anno}`;
+    }
+
+    function iniziali(nome) {
+      return (nome || 'AV')
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(parola => parola[0])
+        .join('')
+        .toUpperCase();
+    }
+
+    function normalizzaNomeSquadra(nome) {
+      return (nome || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]/g, '');
+    }
+
+    const loghiSquadre = {
+      socidecasteo: 'images/logo.socidecasteo.png',
+      squai: 'images/logo.squai.png',
+      frari: 'images/logo.frari.png',
+      nicoloti: 'images/logo.nicoloti.png',
+      realmestre: 'images/logo.realmestre.png',
+      codeghi: 'images/logo.codeghi.png',
+      peoci: 'images/logo peoci.png',
+      magoghe: 'images/logo.magoghe.png',
+      castellani: 'images/logo.castellani.png'
+    };
+
+    function logoAvversario(avversario) {
+      const nome = normalizzaNomeSquadra(avversario);
+
+      const squadra = Object.keys(loghiSquadre).find(
+        chiave => nome.includes(chiave)
+      );
+
+      return squadra ? loghiSquadre[squadra] : null;
+    }
+
+    function creaLogoAvversario(avversario) {
+      const logo = logoAvversario(avversario);
+
+      if (logo) {
+        return `
+          <img
+            src="${escapeHTML(logo)}"
+            alt="${escapeHTML(avversario)}"
+            class="logo-squadra"
+            onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          >
+          <div class="logo-generico" style="display:none">
+            ${escapeHTML(iniziali(avversario))}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="logo-generico">
+          ${escapeHTML(iniziali(avversario))}
+        </div>
+      `;
+    }
+
+    function linkDettaglio(partita) {
+      if (!partita.id) {
+        console.error('Partita senza ID:', partita);
+        return '#';
+      }
+
+      return `dettaglio-partita.html?id=${encodeURIComponent(partita.id)}`;
+    }
+
+    function creaScheda(partita, terminata) {
+      const avversario = escapeHTML(
+        partita.opponent || 'Avversario'
+      );
+
+      const data = formattaData(partita.match_date);
+
+      const orario = partita.match_time
+        ? partita.match_time.slice(0, 5)
+        : '';
+
+      const competizione = escapeHTML(
+        partita.competition || 'Venezia League'
+      );
+
+      const giornata = partita.matchday
+        ? `${partita.matchday}ª GIORNATA`
+        : '';
+
+      const punteggio = terminata
+        ? `${partita.home_score ?? 0} - ${partita.away_score ?? 0}`
+        : 'VS';
+
+      const href = linkDettaglio(partita);
+
+      const contenuto = `
+        <div class="partita-top">
+          <span>
+            ${escapeHTML(data)}
+            ${orario ? ' · ' + escapeHTML(orario) : ''}
+          </span>
+
+          <span>
+            ${giornata ? escapeHTML(giornata) + ' · ' : ''}
+            ${competizione}
+          </span>
+        </div>
+
+        <div class="squadre">
+
+          <div class="squadra-partita">
+            <img
+              src="images/logo.png"
+              alt="Gransi Blu"
+              class="logo-squadra"
+            >
+            <span class="nome-squadra">GRANSI BLU</span>
+          </div>
+
+          <div class="risultato">${escapeHTML(punteggio)}</div>
+
+          <div class="squadra-partita">
+            ${creaLogoAvversario(partita.opponent)}
+            <span class="nome-squadra">${avversario}</span>
+          </div>
+
+        </div>
+      `;
+
+      return `
+        <a href="${href}" class="partita">
+          ${contenuto}
+        </a>
+      `;
+    }
+
+    function dataOra(partita) {
+      return `${partita.match_date || '9999-12-31'} ${
+        partita.match_time || '00:00'
+      }`;
+    }
+
+    async function caricaPartite() {
+      const { data: partite, error } = await supabase
+        .from('matches')
+        .select('*')
+        .order('match_date', { ascending: false });
+
+      if (error) {
+        console.error('Errore caricamento partite:', error);
+
+        risultatiContainer.innerHTML = `
+          <div class="nessuna-partita">
+            ERRORE NEL CARICAMENTO DEI RISULTATI
+          </div>
+        `;
+
+        prossimeContainer.innerHTML = `
+          <div class="nessuna-partita">
+            IMPOSSIBILE CARICARE LE PARTITE
+          </div>
+        `;
+
+        return;
+      }
+
+      const concluse = (partite || [])
+        .filter(partita => partita.status === 'terminata')
+        .sort((a, b) =>
+          dataOra(b).localeCompare(dataOra(a))
+        );
+
+      const future = (partite || [])
+        .filter(partita =>
+          partita.status === 'programmata' ||
+          partita.status === 'rinviata'
+        )
+        .sort((a, b) =>
+          dataOra(a).localeCompare(dataOra(b))
+        );
+
+      if (concluse.length === 0) {
+        risultatiContainer.innerHTML = `
+          <div class="nessuna-partita">
+            NESSUN RISULTATO DISPONIBILE
+          </div>
+        `;
+      } else {
+        risultatiContainer.innerHTML = concluse
+          .map(partita => creaScheda(partita, true))
+          .join('');
+      }
+
+      if (future.length === 0) {
+        prossimeContainer.innerHTML = `
+          <div class="nessuna-partita">
+            PROSSIME PARTITE IN ARRIVO
+          </div>
+        `;
+      } else {
+        prossimeContainer.innerHTML = future
+          .map(partita => creaScheda(partita, false))
+          .join('');
+      }
+    }
+
+    caricaPartite();
+  </script>
+
+</body>
+</html>

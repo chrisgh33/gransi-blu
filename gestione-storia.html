@@ -1,0 +1,1627 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#02287d">
+  <title>Gestione Storia | Gransi Blu</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body { background: #f3f6fb; }
+
+    .gestione-container {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 45px 22px 80px;
+    }
+
+    .gestione-header {
+      background: #02287d;
+      color: white;
+      padding: 35px;
+      border-bottom: 5px solid #38aefb;
+      margin-bottom: 30px;
+    }
+
+    .gestione-header h1 {
+      font-family: 'Antonio', sans-serif;
+      font-size: clamp(35px, 6vw, 55px);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .gestione-header p {
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .gestione-box {
+      background: white;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 5px 18px rgba(0,0,0,.08);
+      border-bottom: 5px solid #38aefb;
+    }
+
+    .gestione-box h2 {
+      font-family: 'Antonio', sans-serif;
+      color: #02287d;
+      font-size: 30px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .campo { margin-bottom: 20px; }
+
+    .campo label {
+      display: block;
+      color: #02287d;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .campo input,
+    .campo textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ccd5e2;
+      border-radius: 3px;
+      font: inherit;
+      font-size: 16px;
+      background: #fff;
+    }
+
+    .campo textarea {
+      min-height: 160px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .campo input:focus,
+    .campo textarea:focus {
+      outline: none;
+      border-color: #38aefb;
+      box-shadow: 0 0 0 2px rgba(56,174,251,.15);
+    }
+
+    .anteprima-immagine {
+      display: none;
+      max-width: 300px;
+      max-height: 200px;
+      object-fit: cover;
+      margin-top: 15px;
+      border-bottom: 4px solid #38aefb;
+    }
+
+    /* RITAGLIO COPERTINA */
+
+    .crop-container {
+      display: none;
+      margin-top: 20px;
+      padding: 18px;
+      background: #f0f6fc;
+      border: 1px solid #d5e3f2;
+      border-bottom: 4px solid #38aefb;
+    }
+
+    .crop-container h3 {
+      font-family: 'Antonio', sans-serif;
+      font-size: 25px;
+      color: #02287d;
+      margin-bottom: 7px;
+    }
+
+    .crop-istruzioni {
+      color: #555;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .crop-viewport {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #17243b;
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+      margin-bottom: 17px;
+      border: 2px solid #02287d;
+    }
+
+    .crop-viewport:active { cursor: grabbing; }
+
+    .crop-viewport img {
+      position: absolute;
+      max-width: none;
+      max-height: none;
+      width: auto;
+      height: auto;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .crop-controlli {
+      max-width: 560px;
+      display: grid;
+      gap: 13px;
+    }
+
+    .crop-controlli label {
+      color: #02287d;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .crop-controlli input[type="range"] {
+      width: 100%;
+      padding: 0;
+      accent-color: #02287d;
+    }
+
+    .crop-pulsanti {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .crop-status {
+      font-size: 13px;
+      font-weight: bold;
+      color: #865500;
+      margin-top: 12px;
+    }
+
+    .crop-status.confermato { color: #176b36; }
+
+    .galleria-anteprime {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .foto-anteprima {
+      position: relative;
+      background: #f0f4fa;
+      border: 1px solid #dce4ef;
+      padding: 7px;
+      min-width: 0;
+    }
+
+    .foto-anteprima img {
+      width: 100%;
+      height: 125px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .foto-anteprima p {
+      font-size: 12px;
+      color: #555;
+      margin: 7px 0 0;
+      overflow-wrap: anywhere;
+    }
+
+    .foto-anteprima .btn-rimuovi-foto {
+      width: 100%;
+      border: none;
+      background: #c62828;
+      color: white;
+      padding: 8px;
+      margin-top: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .foto-esistente.rimossa {
+      opacity: .4;
+      border: 2px dashed #c62828;
+    }
+
+    .foto-esistente.rimossa img {
+      filter: grayscale(1);
+    }
+
+    .etichetta-foto {
+      display: block;
+      color: #02287d;
+      font-size: 11px;
+      font-weight: bold;
+      margin-top: 7px;
+    }
+
+    .pulsanti {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 25px;
+    }
+
+    .btn {
+      border: none;
+      padding: 13px 22px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: .9;
+    }
+
+    .btn:disabled {
+      opacity: .55;
+      cursor: wait;
+      transform: none;
+    }
+
+    .btn-blu { background: #02287d; color: white; }
+    .btn-azzurro { background: #38aefb; color: #02287d; }
+    .btn-grigio { background: #e5eaf1; color: #222; }
+    .btn-rosso { background: #c62828; color: white; }
+
+    .messaggio {
+      display: none;
+      padding: 15px;
+      margin-bottom: 20px;
+      font-weight: bold;
+      line-height: 1.5;
+    }
+
+    .messaggio.successo {
+      display: block;
+      background: #e5f7eb;
+      color: #176b36;
+      border-left: 5px solid #26964b;
+    }
+
+    .messaggio.errore {
+      display: block;
+      background: #fdeaea;
+      color: #a51f1f;
+      border-left: 5px solid #c62828;
+    }
+
+    .lista-eventi {
+      display: grid;
+      gap: 18px;
+    }
+
+    .evento-admin {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 20px;
+      background: #f7f9fc;
+      padding: 18px;
+      border-bottom: 4px solid #38aefb;
+    }
+
+    .evento-admin img {
+      width: 100%;
+      height: 125px;
+      object-fit: cover;
+      background: #e5eaf1;
+    }
+
+    .evento-admin h3 {
+      font-family: 'Antonio', sans-serif;
+      font-size: 25px;
+      color: #02287d;
+      text-transform: uppercase;
+      margin: 8px 0;
+    }
+
+    .evento-admin .anno {
+      color: #168bd5;
+      font-weight: bold;
+      letter-spacing: 1px;
+      font-size: 14px;
+    }
+
+    .evento-admin .descrizione {
+      color: #333;
+      line-height: 1.5;
+      margin-bottom: 12px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .conteggio-foto {
+      color: #555;
+      font-size: 13px;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+
+    .stato {
+      display: inline-block;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .stato.pubblicato {
+      background: #dff4e5;
+      color: #176b36;
+    }
+
+    .stato.bozza {
+      background: #fff0d5;
+      color: #865500;
+    }
+
+    .evento-admin .pulsanti { margin-top: 12px; }
+
+    .evento-admin .btn {
+      padding: 9px 13px;
+      font-size: 13px;
+    }
+
+    .vuoto {
+      text-align: center;
+      padding: 30px;
+      background: #f0f6fc;
+      border-left: 5px solid #38aefb;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .login-messaggio {
+      text-align: center;
+      padding: 35px;
+      background: white;
+      border-bottom: 5px solid #38aefb;
+      margin: 40px auto;
+      max-width: 600px;
+    }
+
+    .login-messaggio h2 {
+      color: #02287d;
+      font-family: 'Antonio', sans-serif;
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .torna-admin {
+      display: inline-block;
+      margin-top: 25px;
+      color: #02287d;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .torna-admin:hover { color: #168bd5; }
+
+    @media (max-width: 650px) {
+      .gestione-container { padding: 25px 14px 60px; }
+      .gestione-box { padding: 20px; }
+      .evento-admin { grid-template-columns: 1fr; }
+      .evento-admin img { height: 190px; }
+      .pulsanti { flex-direction: column; }
+      .pulsanti .btn { width: 100%; }
+      .crop-container { padding: 12px; }
+      .crop-pulsanti { flex-direction: column; }
+      .crop-pulsanti .btn { width: 100%; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a class="brand" href="index.html">GRANSI <span>BLU</span></a>
+</header>
+
+<main class="gestione-container" id="gestione-container" style="display:none;">
+
+  <section class="gestione-header">
+    <h1>GESTIONE STORIA</h1>
+    <p>
+      Gestisci le tappe più importanti della storia dei Gransi Blu.
+      Aggiungi ricordi, fotografie e momenti indimenticabili.
+    </p>
+  </section>
+
+  <div id="messaggio" class="messaggio"></div>
+
+  <section class="gestione-box">
+    <h2 id="titolo-form">AGGIUNGI UNA TAPPA</h2>
+
+    <form id="form-storia">
+
+      <div class="campo">
+        <label for="anno">Data della tappa</label>
+        <input type="date" id="anno">
+      </div>
+
+      <div class="campo">
+        <label for="titolo">Titolo della tappa *</label>
+        <input type="text" id="titolo"
+          placeholder="Es. La prima vittoria in campionato"
+          required maxlength="150">
+      </div>
+
+      <div class="campo">
+        <label for="descrizione">Racconta questo momento</label>
+        <textarea id="descrizione"
+          placeholder="Scrivi la storia di questo momento..."></textarea>
+      </div>
+
+      <div class="campo">
+        <label for="immagine">Fotografia principale (facoltativa)</label>
+        <input type="file" id="immagine" accept="image/*">
+
+        <div class="crop-container" id="crop-container">
+          <h3>RITAGLIA LA COPERTINA</h3>
+          <p class="crop-istruzioni">
+            Trascina la fotografia per scegliere la parte da mostrare.
+            Usa lo zoom per ingrandire o ridurre. Il ritaglio sarà in formato 16:9.
+          </p>
+
+          <div class="crop-viewport" id="crop-viewport">
+            <img id="crop-image" alt="Immagine da ritagliare" draggable="false">
+          </div>
+
+          <div class="crop-controlli">
+            <label for="crop-zoom">INGRANDIMENTO</label>
+            <input type="range" id="crop-zoom"
+              min="1" max="3" step="0.01" value="1">
+
+            <div class="crop-pulsanti">
+              <button type="button" class="btn btn-grigio" id="crop-center">
+                CENTRA IMMAGINE
+              </button>
+
+              <button type="button" class="btn btn-azzurro" id="crop-confirm">
+                CONFERMA RITAGLIO
+              </button>
+            </div>
+          </div>
+
+          <p class="crop-status" id="crop-status">
+            Devi confermare il ritaglio prima di salvare.
+          </p>
+        </div>
+
+        <img id="anteprima-immagine"
+          class="anteprima-immagine"
+          alt="Anteprima fotografia principale">
+
+        <p id="nota-immagine"
+          style="font-size:13px;color:#666;margin-top:8px;">
+          Puoi caricare una fotografia principale per questa tappa. Massimo 8 MB.
+        </p>
+      </div>
+
+      <div class="campo">
+        <label for="foto-aggiuntive">Altre fotografie</label>
+
+        <input type="file" id="foto-aggiuntive"
+          accept="image/*" multiple>
+
+        <p style="font-size:13px;color:#666;margin-top:8px;line-height:1.5;">
+          Puoi selezionare più fotografie contemporaneamente.
+          Ogni immagine può pesare al massimo 8 MB.
+        </p>
+
+        <div id="anteprime-aggiuntive" class="galleria-anteprime"></div>
+      </div>
+
+      <div class="campo">
+        <label for="ordine">Ordine di visualizzazione</label>
+        <input type="number" id="ordine" value="0" min="0">
+        <p style="font-size:13px;color:#666;margin-top:6px;">
+          Le tappe con numero più basso appariranno prima.
+        </p>
+      </div>
+
+      <div class="pulsanti">
+        <button type="submit" class="btn btn-blu" id="salva-bozza">
+          SALVA BOZZA
+        </button>
+
+        <button type="button" class="btn btn-azzurro" id="pubblica">
+          SALVA E PUBBLICA
+        </button>
+
+        <button type="button" class="btn btn-grigio"
+          id="annulla" style="display:none;">
+          ANNULLA MODIFICA
+        </button>
+      </div>
+
+    </form>
+  </section>
+
+  <section class="gestione-box">
+    <h2>LE TAPPE DELLA STORIA</h2>
+    <div id="lista-eventi" class="lista-eventi">
+      <div class="vuoto">Caricamento delle tappe...</div>
+    </div>
+  </section>
+
+  <a href="admin.html" class="torna-admin">
+    ← TORNA AL CENTRO DI CONTROLLO
+  </a>
+
+</main>
+
+<div id="accesso-negato" class="login-messaggio" style="display:none;">
+  <h2>ACCESSO RISERVATO</h2>
+  <p>Devi accedere con un account amministratore per gestire la storia dei Gransi Blu.</p>
+  <a href="admin.html" class="torna-admin">TORNA AL CENTRO DI CONTROLLO</a>
+</div>
+
+<footer>
+  © 2026 GRANSI BLU · SITO UFFICIALE
+</footer>
+
+<script src="js/app.js"></script>
+<script src="js/menu.js"></script>
+
+<script type="module">
+
+import { supabase } from './js/supabase.js';
+
+const TABLE = 'gb_history_events';
+const PHOTO_TABLE = 'gb_history_event_photos';
+const BUCKET = 'editorial-images';
+const MAX_FILE_SIZE = 8 * 1024 * 1024;
+
+const container = document.getElementById('gestione-container');
+const accessoNegato = document.getElementById('accesso-negato');
+const lista = document.getElementById('lista-eventi');
+const messaggio = document.getElementById('messaggio');
+
+const form = document.getElementById('form-storia');
+const campoData = document.getElementById('anno');
+const campoTitolo = document.getElementById('titolo');
+const campoDescrizione = document.getElementById('descrizione');
+const campoImmagine = document.getElementById('immagine');
+const campoFotoAggiuntive = document.getElementById('foto-aggiuntive');
+const campoOrdine = document.getElementById('ordine');
+
+const anteprima = document.getElementById('anteprima-immagine');
+const notaImmagine = document.getElementById('nota-immagine');
+const anteprimeAggiuntive = document.getElementById('anteprime-aggiuntive');
+
+const salvaBozza = document.getElementById('salva-bozza');
+const pubblica = document.getElementById('pubblica');
+const annulla = document.getElementById('annulla');
+
+/* ELEMENTI RITAGLIO */
+
+const cropContainer = document.getElementById('crop-container');
+const cropViewport = document.getElementById('crop-viewport');
+const cropImage = document.getElementById('crop-image');
+const cropZoom = document.getElementById('crop-zoom');
+const cropCenter = document.getElementById('crop-center');
+const cropConfirm = document.getElementById('crop-confirm');
+const cropStatus = document.getElementById('crop-status');
+
+let utente = null;
+let eventoInModifica = null;
+let immagineAttuale = null;
+let miniaturaAttuale = null;
+let urlAnteprimaLocale = null;
+
+let fotoEsistenti = [];
+let fotoDaEliminare = new Set();
+let nuoveFoto = [];
+let urlNuoveFoto = [];
+
+/* STATO DEL RITAGLIO */
+
+let cropReady = false;
+let cropObjectUrl = null;
+let cropScale = 1;
+let cropMinScale = 1;
+let cropX = 0;
+let cropY = 0;
+let cropDragging = false;
+let cropPointerId = null;
+let cropLastX = 0;
+let cropLastY = 0;
+let cropConfirmedBlob = null;
+
+function mostraMessaggio(testo, tipo = 'successo') {
+  messaggio.textContent = testo;
+  messaggio.className = 'messaggio ' + tipo;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function nascondiMessaggio() {
+  messaggio.textContent = '';
+  messaggio.className = 'messaggio';
+}
+
+function urlImmagine(percorso) {
+  if (!percorso) return null;
+
+  const { data } = supabase.storage
+    .from(BUCKET)
+    .getPublicUrl(percorso);
+
+  return data.publicUrl;
+}
+
+function formattaData(data) {
+  if (!data) return 'DATA NON INDICATA';
+
+  const parti = data.split('-');
+  if (parti.length !== 3) return data;
+
+  return `${parti[2]}/${parti[1]}/${parti[0]}`;
+}
+
+async function verificaAccesso() {
+  const { data: sessionData, error: sessionError } =
+    await supabase.auth.getSession();
+
+  if (sessionError || !sessionData.session) {
+    accessoNegato.style.display = 'block';
+    return false;
+  }
+
+  utente = sessionData.session.user;
+
+  const { data: admin, error } = await supabase
+    .from('admin_users')
+    .select('user_id')
+    .eq('user_id', utente.id)
+    .maybeSingle();
+
+  if (error || !admin) {
+    accessoNegato.style.display = 'block';
+    return false;
+  }
+
+  container.style.display = 'block';
+  return true;
+}
+
+/* FUNZIONI RITAGLIO */
+
+function aggiornaPosizioneCrop() {
+  const larghezza = cropImage.naturalWidth * cropScale;
+  const altezza = cropImage.naturalHeight * cropScale;
+
+  cropImage.style.width = `${larghezza}px`;
+  cropImage.style.height = `${altezza}px`;
+  cropImage.style.left = `${cropX}px`;
+  cropImage.style.top = `${cropY}px`;
+}
+
+function limitaCrop() {
+  const larghezza = cropImage.naturalWidth * cropScale;
+  const altezza = cropImage.naturalHeight * cropScale;
+
+  const viewportWidth = cropViewport.clientWidth;
+  const viewportHeight = cropViewport.clientHeight;
+
+  cropX = Math.min(0, Math.max(viewportWidth - larghezza, cropX));
+  cropY = Math.min(0, Math.max(viewportHeight - altezza, cropY));
+
+  aggiornaPosizioneCrop();
+}
+
+function centraCrop() {
+  if (!cropImage.naturalWidth) return;
+
+  const viewportWidth = cropViewport.clientWidth;
+  const viewportHeight = cropViewport.clientHeight;
+
+  cropX = (viewportWidth - cropImage.naturalWidth * cropScale) / 2;
+  cropY = (viewportHeight - cropImage.naturalHeight * cropScale) / 2;
+
+  limitaCrop();
+}
+
+function inizializzaCrop(file) {
+  if (cropObjectUrl) {
+    URL.revokeObjectURL(cropObjectUrl);
+    cropObjectUrl = null;
+  }
+
+  cropReady = false;
+  cropConfirmedBlob = null;
+
+  cropContainer.style.display = 'block';
+  anteprima.style.display = 'none';
+
+  cropStatus.textContent = 'Devi confermare il ritaglio prima di salvare.';
+  cropStatus.classList.remove('confermato');
+
+  cropZoom.value = '1';
+
+  cropObjectUrl = URL.createObjectURL(file);
+
+  cropImage.onload = () => {
+    const viewportWidth = cropViewport.clientWidth;
+    const viewportHeight = cropViewport.clientHeight;
+
+    cropMinScale = Math.max(
+      viewportWidth / cropImage.naturalWidth,
+      viewportHeight / cropImage.naturalHeight
+    );
+
+    cropScale = cropMinScale;
+
+    cropX = 0;
+    cropY = 0;
+
+    centraCrop();
+  };
+
+  cropImage.src = cropObjectUrl;
+}
+
+function creaImmagineRitagliata() {
+  return new Promise((resolve, reject) => {
+    if (!cropImage.naturalWidth || !cropImage.naturalHeight) {
+      reject(new Error('Immagine non pronta per il ritaglio.'));
+      return;
+    }
+
+    const canvas = document.createElement('canvas');
+    canvas.width = 1200;
+    canvas.height = 675;
+
+    const context = canvas.getContext('2d');
+
+    if (!context) {
+      reject(new Error('Impossibile creare l’anteprima ritagliata.'));
+      return;
+    }
+
+    const sx = -cropX / cropScale;
+    const sy = -cropY / cropScale;
+    const sw = cropViewport.clientWidth / cropScale;
+    const sh = cropViewport.clientHeight / cropScale;
+
+    context.drawImage(
+      cropImage,
+      sx,
+      sy,
+      sw,
+      sh,
+      0,
+      0,
+      canvas.width,
+      canvas.height
+    );
+
+    canvas.toBlob(blob => {
+      if (!blob) {
+        reject(new Error('Errore nella creazione della copertina.'));
+        return;
+      }
+
+      resolve(blob);
+    }, 'image/jpeg', 0.88);
+  });
+}
+
+cropViewport.addEventListener('pointerdown', event => {
+  if (!cropImage.naturalWidth) return;
+
+  cropDragging = true;
+  cropPointerId = event.pointerId;
+  cropLastX = event.clientX;
+  cropLastY = event.clientY;
+
+  cropViewport.setPointerCapture(event.pointerId);
+  cropViewport.style.cursor = 'grabbing';
+});
+
+cropViewport.addEventListener('pointermove', event => {
+  if (!cropDragging || event.pointerId !== cropPointerId) return;
+
+  const deltaX = event.clientX - cropLastX;
+  const deltaY = event.clientY - cropLastY;
+
+  cropX += deltaX;
+  cropY += deltaY;
+
+  cropLastX = event.clientX;
+  cropLastY = event.clientY;
+
+  limitaCrop();
+});
+
+function terminaTrascinamento(event) {
+  if (event.pointerId !== cropPointerId) return;
+
+  cropDragging = false;
+  cropPointerId = null;
+  cropViewport.style.cursor = 'grab';
+}
+
+cropViewport.addEventListener('pointerup', terminaTrascinamento);
+cropViewport.addEventListener('pointercancel', terminaTrascinamento);
+cropViewport.addEventListener('lostpointercapture', () => {
+  cropDragging = false;
+  cropPointerId = null;
+  cropViewport.style.cursor = 'grab';
+});
+
+cropZoom.addEventListener('input', () => {
+  if (!cropImage.naturalWidth) return;
+
+  const viewportWidth = cropViewport.clientWidth;
+  const viewportHeight = cropViewport.clientHeight;
+
+  const centroX = viewportWidth / 2 - cropX;
+  const centroY = viewportHeight / 2 - cropY;
+
+  cropScale = cropMinScale * Number(cropZoom.value);
+
+  cropX = viewportWidth / 2 - centroX / (
+    cropMinScale * Number(cropZoom.value) /
+    (cropMinScale * Number(cropZoom.value))
+  );
+
+  const novoCentroX = cropImage.naturalWidth * cropScale / 2;
+  const novoCentroY = cropImage.naturalHeight * cropScale / 2;
+
+  cropX = viewportWidth / 2 - novoCentroX;
+  cropY = viewportHeight / 2 - novoCentroY;
+
+  // Mantiene il punto centrale dell'immagine durante lo zoom.
+  const fattore = cropScale / (cropImage.naturalWidth * 0 + cropScale);
+  void fattore;
+
+  limitaCrop();
+});
+
+cropCenter.addEventListener('click', () => {
+  if (!cropImage.naturalWidth) return;
+
+  cropZoom.value = '1';
+  cropScale = cropMinScale;
+  centraCrop();
+
+  cropReady = false;
+  cropConfirmedBlob = null;
+  anteprima.style.display = 'none';
+
+  cropStatus.textContent = 'Conferma nuovamente il ritaglio.';
+  cropStatus.classList.remove('confermato');
+});
+
+cropConfirm.addEventListener('click', async () => {
+  try {
+    cropConfirm.disabled = true;
+    cropConfirm.textContent = 'CREAZIONE COPERTINA...';
+
+    cropConfirmedBlob = await creaImmagineRitagliata();
+    cropReady = true;
+
+    if (urlAnteprimaLocale) {
+      URL.revokeObjectURL(urlAnteprimaLocale);
+    }
+
+    urlAnteprimaLocale = URL.createObjectURL(cropConfirmedBlob);
+    anteprima.src = urlAnteprimaLocale;
+    anteprima.style.display = 'block';
+
+    cropStatus.textContent = 'RITAGLIO CONFERMATO: copertina pronta per il salvataggio.';
+    cropStatus.classList.add('confermato');
+
+  } catch (error) {
+    console.error(error);
+    mostraMessaggio(error.message, 'errore');
+
+  } finally {
+    cropConfirm.disabled = false;
+    cropConfirm.textContent = 'CONFERMA RITAGLIO';
+  }
+});
+
+function liberaAnteprime() {
+  if (urlAnteprimaLocale) {
+    URL.revokeObjectURL(urlAnteprimaLocale);
+    urlAnteprimaLocale = null;
+  }
+
+  if (cropObjectUrl) {
+    URL.revokeObjectURL(cropObjectUrl);
+    cropObjectUrl = null;
+  }
+
+  urlNuoveFoto.forEach(url => URL.revokeObjectURL(url));
+  urlNuoveFoto = [];
+}
+
+function resetForm() {
+  liberaAnteprime();
+  form.reset();
+
+  eventoInModifica = null;
+  immagineAttuale = null;
+  miniaturaAttuale = null;
+
+  fotoEsistenti = [];
+  fotoDaEliminare = new Set();
+  nuoveFoto = [];
+
+  cropReady = false;
+  cropConfirmedBlob = null;
+  cropContainer.style.display = 'none';
+  cropImage.removeAttribute('src');
+
+  document.getElementById('titolo-form').textContent =
+    'AGGIUNGI UNA TAPPA';
+
+  salvaBozza.textContent = 'SALVA BOZZA';
+  pubblica.textContent = 'SALVA E PUBBLICA';
+
+  annulla.style.display = 'none';
+
+  anteprima.src = '';
+  anteprima.style.display = 'none';
+
+  notaImmagine.textContent =
+    'Puoi caricare una fotografia principale per questa tappa. Massimo 8 MB.';
+
+  anteprimeAggiuntive.innerHTML = '';
+  nascondiMessaggio();
+}
+
+function anteprimaFile(file) {
+  if (!file) return;
+
+  if (!file.type.startsWith('image/')) {
+    mostraMessaggio('Seleziona un file immagine valido.', 'errore');
+    campoImmagine.value = '';
+    return;
+  }
+
+  if (file.size > MAX_FILE_SIZE) {
+    mostraMessaggio('L’immagine supera il limite di 8 MB.', 'errore');
+    campoImmagine.value = '';
+    return;
+  }
+
+  if (urlAnteprimaLocale) {
+    URL.revokeObjectURL(urlAnteprimaLocale);
+    urlAnteprimaLocale = null;
+  }
+
+  inizializzaCrop(file);
+
+  notaImmagine.textContent =
+    'Scegli il ritaglio della copertina e confermalo prima di salvare. L’originale sarà conservato interamente.';
+}
+
+campoImmagine.addEventListener('change', () => {
+  anteprimaFile(campoImmagine.files[0]);
+});
+
+function renderizzaFotoAggiuntive() {
+  anteprimeAggiuntive.innerHTML = '';
+
+  fotoEsistenti.forEach(foto => {
+    const elemento = document.createElement('div');
+    elemento.className = 'foto-anteprima foto-esistente';
+
+    const rimossa = fotoDaEliminare.has(foto.id);
+    if (rimossa) elemento.classList.add('rimossa');
+
+    const image = document.createElement('img');
+    image.src = urlImmagine(foto.storage_path);
+    image.alt = foto.file_name || 'Fotografia aggiuntiva';
+
+    const nome = document.createElement('p');
+    nome.textContent = foto.file_name || 'Fotografia caricata';
+
+    const etichetta = document.createElement('span');
+    etichetta.className = 'etichetta-foto';
+    etichetta.textContent = rimossa ? 'DA ELIMINARE' : 'GIÀ CARICATA';
+
+    const bottone = document.createElement('button');
+    bottone.type = 'button';
+    bottone.className = 'btn-rimuovi-foto';
+    bottone.textContent = rimossa ? 'ANNULLA RIMOZIONE' : 'RIMUOVI FOTO';
+
+    bottone.addEventListener('click', () => {
+      if (fotoDaEliminare.has(foto.id)) {
+        fotoDaEliminare.delete(foto.id);
+      } else {
+        fotoDaEliminare.add(foto.id);
+      }
+
+      renderizzaFotoAggiuntive();
+    });
+
+    elemento.append(image, nome, etichetta, bottone);
+    anteprimeAggiuntive.appendChild(elemento);
+  });
+
+  nuoveFoto.forEach((file, indice) => {
+    const elemento = document.createElement('div');
+    elemento.className = 'foto-anteprima';
+
+    const image = document.createElement('img');
+    image.src = urlNuoveFoto[indice];
+    image.alt = file.name;
+
+    const nome = document.createElement('p');
+    nome.textContent = file.name;
+
+    const etichetta = document.createElement('span');
+    etichetta.className = 'etichetta-foto';
+    etichetta.textContent = 'NUOVA FOTO';
+
+    const bottone = document.createElement('button');
+    bottone.type = 'button';
+    bottone.className = 'btn-rimuovi-foto';
+    bottone.textContent = 'RIMUOVI FOTO';
+
+    bottone.addEventListener('click', () => {
+      URL.revokeObjectURL(urlNuoveFoto[indice]);
+      nuoveFoto.splice(indice, 1);
+      urlNuoveFoto.splice(indice, 1);
+      renderizzaFotoAggiuntive();
+    });
+
+    elemento.append(image, nome, etichetta, bottone);
+    anteprimeAggiuntive.appendChild(elemento);
+  });
+}
+
+campoFotoAggiuntive.addEventListener('change', () => {
+  const selezionate = Array.from(campoFotoAggiuntive.files || []);
+
+  for (const file of selezionate) {
+    if (!file.type.startsWith('image/')) {
+      mostraMessaggio(`Il file "${file.name}" non è un'immagine valida.`, 'errore');
+      continue;
+    }
+
+    if (file.size > MAX_FILE_SIZE) {
+      mostraMessaggio(`Il file "${file.name}" supera il limite di 8 MB.`, 'errore');
+      continue;
+    }
+
+    nuoveFoto.push(file);
+    urlNuoveFoto.push(URL.createObjectURL(file));
+  }
+
+  campoFotoAggiuntive.value = '';
+  renderizzaFotoAggiuntive();
+});
+
+async function caricaImmagine(file, cartella = 'storia') {
+  if (!file) return null;
+
+  if (!file.type.startsWith('image/')) {
+    throw new Error('Il file selezionato non è un’immagine valida.');
+  }
+
+  if (file.size > MAX_FILE_SIZE) {
+    throw new Error('Una delle immagini supera il limite di 8 MB.');
+  }
+
+  const estensione = file.name.split('.').pop().toLowerCase();
+  const nomeFile = `${Date.now()}-${crypto.randomUUID()}.${estensione}`;
+  const percorso = `${cartella}/${nomeFile}`;
+
+  const { error } = await supabase.storage
+    .from(BUCKET)
+    .upload(percorso, file, {
+      cacheControl: '3600',
+      upsert: false
+    });
+
+  if (error) {
+    throw new Error('Errore caricamento immagine: ' + error.message);
+  }
+
+  return percorso;
+}
+
+async function caricaMiniatura(blob) {
+  const nomeFile = `${Date.now()}-${crypto.randomUUID()}.jpg`;
+  const percorso = `storia/copertine/${nomeFile}`;
+
+  const { error } = await supabase.storage
+    .from(BUCKET)
+    .upload(percorso, blob, {
+      cacheControl: '3600',
+      upsert: false,
+      contentType: 'image/jpeg'
+    });
+
+  if (error) {
+    throw new Error('Errore caricamento copertina: ' + error.message);
+  }
+
+  return percorso;
+}
+
+async function eliminaImmagine(percorso) {
+  if (!percorso) return;
+
+  const { error } = await supabase.storage
+    .from(BUCKET)
+    .remove([percorso]);
+
+  if (error) {
+    console.warn('Impossibile eliminare la vecchia immagine:', error);
+  }
+}
+
+async function salvaFotoAggiuntive(eventId) {
+  const daEliminare = fotoEsistenti.filter(foto =>
+    fotoDaEliminare.has(foto.id)
+  );
+
+  for (const foto of daEliminare) {
+    const { error } = await supabase
+      .from(PHOTO_TABLE)
+      .delete()
+      .eq('id', foto.id);
+
+    if (error) {
+      throw new Error('Errore eliminazione fotografia: ' + error.message);
+    }
+
+    await eliminaImmagine(foto.storage_path);
+  }
+
+  for (let i = 0; i < nuoveFoto.length; i++) {
+    const file = nuoveFoto[i];
+
+    const percorso = await caricaImmagine(
+      file,
+      `storia/foto-tappe/${eventId}`
+    );
+
+    const { error } = await supabase
+      .from(PHOTO_TABLE)
+      .insert({
+        event_id: eventId,
+        storage_path: percorso,
+        file_name: file.name,
+        sort_order: fotoEsistenti.length + i
+      });
+
+    if (error) {
+      await eliminaImmagine(percorso);
+      throw new Error('Errore salvataggio fotografia: ' + error.message);
+    }
+  }
+}
+
+async function salvaEvento(daPubblicare) {
+  nascondiMessaggio();
+
+  const titolo = campoTitolo.value.trim();
+  const descrizione = campoDescrizione.value.trim();
+  const data = campoData.value || null;
+  const ordine = Number(campoOrdine.value) || 0;
+  const file = campoImmagine.files[0];
+
+  if (!titolo) {
+    mostraMessaggio('Inserisci il titolo della tappa.', 'errore');
+    return;
+  }
+
+  if (file && (!file.type.startsWith('image/') || file.size > MAX_FILE_SIZE)) {
+    mostraMessaggio('Seleziona un’immagine valida di massimo 8 MB.', 'errore');
+    return;
+  }
+
+  if (file && (!cropReady || !cropConfirmedBlob)) {
+    mostraMessaggio('Devi prima confermare il ritaglio della copertina.', 'errore');
+    cropContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  salvaBozza.disabled = true;
+  pubblica.disabled = true;
+
+  let nuovoPercorso = immagineAttuale;
+  let nuovaMiniatura = miniaturaAttuale;
+  let salvataggioDatabaseCompletato = false;
+
+  try {
+    if (file) {
+      nuovoPercorso = await caricaImmagine(file);
+      nuovaMiniatura = await caricaMiniatura(cropConfirmedBlob);
+    }
+
+    const record = {
+      event_date: data,
+      title: titolo,
+      description: descrizione,
+      image_path: nuovoPercorso,
+      image_thumb_path: nuovaMiniatura,
+      published: daPubblicare,
+      sort_order: ordine
+    };
+
+    let risultato;
+
+    if (eventoInModifica) {
+      risultato = await supabase
+        .from(TABLE)
+        .update(record)
+        .eq('id', eventoInModifica)
+        .select()
+        .single();
+    } else {
+      risultato = await supabase
+        .from(TABLE)
+        .insert(record)
+        .select()
+        .single();
+    }
+
+    if (risultato.error) {
+      throw risultato.error;
+    }
+
+    salvataggioDatabaseCompletato = true;
+
+    const idEventoSalvato = risultato.data.id;
+
+    await salvaFotoAggiuntive(idEventoSalvato);
+
+    if (file) {
+      if (immagineAttuale && immagineAttuale !== nuovoPercorso) {
+        await eliminaImmagine(immagineAttuale);
+      }
+
+      if (miniaturaAttuale && miniaturaAttuale !== nuovaMiniatura) {
+        await eliminaImmagine(miniaturaAttuale);
+      }
+    }
+
+    resetForm();
+
+    mostraMessaggio(
+      daPubblicare
+        ? 'Tappa salvata e pubblicata correttamente!'
+        : 'Bozza salvata correttamente!'
+    );
+
+    await caricaEventi();
+
+  } catch (error) {
+    console.error('Errore salvataggio storia:', error);
+
+    if (!salvataggioDatabaseCompletato) {
+      if (nuovoPercorso && nuovoPercorso !== immagineAttuale) {
+        await eliminaImmagine(nuovoPercorso);
+      }
+
+      if (nuovaMiniatura && nuovaMiniatura !== miniaturaAttuale) {
+        await eliminaImmagine(nuovaMiniatura);
+      }
+    }
+
+    mostraMessaggio(
+      'ERRORE NEL SALVATAGGIO: ' + (error.message || 'Errore sconosciuto'),
+      'errore'
+    );
+
+  } finally {
+    salvaBozza.disabled = false;
+    pubblica.disabled = false;
+  }
+}
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  salvaEvento(false);
+});
+
+pubblica.addEventListener('click', () => {
+  if (!form.reportValidity()) return;
+  salvaEvento(true);
+});
+
+annulla.addEventListener('click', resetForm);
+
+async function modificaEvento(evento) {
+  eventoInModifica = evento.id;
+  immagineAttuale = evento.image_path || null;
+  miniaturaAttuale = evento.image_thumb_path || null;
+
+  campoData.value = evento.event_date || '';
+  campoTitolo.value = evento.title || '';
+  campoDescrizione.value = evento.description || '';
+  campoOrdine.value = evento.sort_order ?? 0;
+
+  campoImmagine.value = '';
+  campoFotoAggiuntive.value = '';
+
+  fotoDaEliminare = new Set();
+  nuoveFoto = [];
+  fotoEsistenti = [];
+
+  cropReady = false;
+  cropConfirmedBlob = null;
+  cropContainer.style.display = 'none';
+
+  liberaAnteprime();
+
+  if (immagineAttuale) {
+    anteprima.src = urlImmagine(miniaturaAttuale || immagineAttuale);
+    anteprima.style.display = 'block';
+    notaImmagine.textContent =
+      'È presente una fotografia principale. Selezionane un’altra soltanto se vuoi sostituirla.';
+  } else {
+    anteprima.style.display = 'none';
+    notaImmagine.textContent =
+      'Questa tappa non ha ancora una fotografia principale.';
+  }
+
+  const { data: foto, error } = await supabase
+    .from(PHOTO_TABLE)
+    .select('*')
+    .eq('event_id', evento.id)
+    .order('sort_order', { ascending: true });
+
+  if (error) {
+    mostraMessaggio('Errore caricamento fotografie: ' + error.message, 'errore');
+    return;
+  }
+
+  fotoEsistenti = foto || [];
+  renderizzaFotoAggiuntive();
+
+  document.getElementById('titolo-form').textContent = 'MODIFICA TAPPA';
+  salvaBozza.textContent = 'SALVA MODIFICHE';
+
+  pubblica.textContent = evento.published
+    ? 'SALVA MODIFICHE PUBBLICATE'
+    : 'SALVA E PUBBLICA';
+
+  annulla.style.display = 'inline-block';
+  nascondiMessaggio();
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+async function cambiaPubblicazione(evento) {
+  const nuovoStato = !evento.published;
+
+  const { error } = await supabase
+    .from(TABLE)
+    .update({ published: nuovoStato })
+    .eq('id', evento.id);
+
+  if (error) {
+    mostraMessaggio('Errore modifica pubblicazione: ' + error.message, 'errore');
+    return;
+  }
+
+  mostraMessaggio(
+    nuovoStato
+      ? 'Tappa pubblicata correttamente!'
+      : 'Tappa nascosta correttamente!'
+  );
+
+  await caricaEventi();
+}
+
+async function eliminaEvento(evento) {
+  const conferma = confirm(
+    `Vuoi eliminare definitivamente la tappa "${evento.title}"?`
+  );
+
+  if (!conferma) return;
+
+  const { data: foto, error: erroreFoto } = await supabase
+    .from(PHOTO_TABLE)
+    .select('id, storage_path')
+    .eq('event_id', evento.id);
+
+  if (erroreFoto) {
+    mostraMessaggio('Errore recupero fotografie: ' + erroreFoto.message, 'errore');
+    return;
+  }
+
+  const { error } = await supabase
+    .from(TABLE)
+    .delete()
+    .eq('id', evento.id);
+
+  if (error) {
+    mostraMessaggio('Errore eliminazione: ' + error.message, 'errore');
+    return;
+  }
+
+  if (evento.image_path) {
+    await eliminaImmagine(evento.image_path);
+  }
+
+  if (evento.image_thumb_path) {
+    await eliminaImmagine(evento.image_thumb_path);
+  }
+
+  for (const fotoEvento of (foto || [])) {
+    await eliminaImmagine(fotoEvento.storage_path);
+  }
+
+  if (eventoInModifica === evento.id) {
+    resetForm();
+  }
+
+  mostraMessaggio('Tappa eliminata correttamente!');
+  await caricaEventi();
+}
+
+async function caricaEventi() {
+  lista.innerHTML = '<div class="vuoto">Caricamento delle tappe...</div>';
+
+  const { data: eventi, error } = await supabase
+    .from(TABLE)
+    .select('*')
+    .order('sort_order', { ascending: true })
+    .order('event_date', { ascending: true, nullsFirst: false })
+    .order('created_at', { ascending: true });
+
+  if (error) {
+    console.error('Errore caricamento tappe:', error);
+
+    lista.innerHTML = `
+      <div class="vuoto">
+        <strong>ERRORE DI CARICAMENTO</strong><br>
+        ${error.message}
+      </div>
+    `;
+
+    return;
+  }
+
+  lista.innerHTML = '';
+
+  if (!eventi || eventi.length === 0) {
+    lista.innerHTML = `
+      <div class="vuoto">
+        <strong>NESSUNA TAPPA INSERITA</strong><br>
+        Aggiungi qui i momenti più importanti della storia dei Gransi Blu.
+      </div>
+    `;
+    return;
+  }
+
+  const idsEventi = eventi.map(evento => evento.id);
+
+  const { data: tutteLeFoto, error: erroreFoto } = await supabase
+    .from(PHOTO_TABLE)
+    .select('*')
+    .in('event_id', idsEventi)
+    .order('sort_order', { ascending: true });
+
+  if (erroreFoto) {
+    console.error('Errore caricamento fotografie:', erroreFoto);
+  }
+
+  const fotoPerEvento = {};
+
+  (tutteLeFoto || []).forEach(foto => {
+    if (!fotoPerEvento[foto.event_id]) {
+      fotoPerEvento[foto.event_id] = [];
+    }
+
+    fotoPerEvento[foto.event_id].push(foto);
+  });
+
+  eventi.forEach(evento => {
+    const card = document.createElement('article');
+    card.className = 'evento-admin';
+
+    const fotoEvento = fotoPerEvento[evento.id] || [];
+
+    const immagineCard = evento.image_thumb_path ||
+      evento.image_path ||
+      (fotoEvento.length ? fotoEvento[0].storage_path : null);
+
+    if (immagineCard) {
+      const image = document.createElement('img');
+      image.src = urlImmagine(immagineCard);
+      image.alt = evento.title || 'Fotografia della storia';
+      card.appendChild(image);
+    } else {
+      const placeholder = document.createElement('div');
+      placeholder.style.cssText =
+        'height:125px;background:#e5eaf1;display:flex;align-items:center;justify-content:center;color:#02287d;font-weight:bold;';
+      placeholder.textContent = 'NESSUNA FOTO';
+      card.appendChild(placeholder);
+    }
+
+    const contenuto = document.createElement('div');
+
+    const stato = document.createElement('span');
+    stato.className = 'stato ' + (evento.published ? 'pubblicato' : 'bozza');
+    stato.textContent = evento.published ? 'PUBBLICATO' : 'BOZZA';
+
+    const anno = document.createElement('div');
+    anno.className = 'anno';
+    anno.textContent = evento.event_date
+      ? formattaData(evento.event_date)
+      : 'DATA NON INDICATA';
+
+    const titolo = document.createElement('h3');
+    titolo.textContent = evento.title;
+
+    const descrizione = document.createElement('p');
+    descrizione.className = 'descrizione';
+    descrizione.textContent =
+      evento.description || 'Nessuna descrizione inserita.';
+
+    const conteggio = document.createElement('div');
+    conteggio.className = 'conteggio-foto';
+
+    const totaleFoto = (evento.image_path ? 1 : 0) + fotoEvento.length;
+
+    conteggio.textContent = totaleFoto === 1
+      ? '1 FOTOGRAFIA'
+      : `${totaleFoto} FOTOGRAFIE`;
+
+    const pulsanti = document.createElement('div');
+    pulsanti.className = 'pulsanti';
+
+    const modifica = document.createElement('button');
+    modifica.className = 'btn btn-blu';
+    modifica.textContent = 'MODIFICA';
+    modifica.addEventListener('click', () => modificaEvento(evento));
+
+    const statoButton = document.createElement('button');
+    statoButton.className = 'btn btn-azzurro';
+    statoButton.textContent = evento.published ? 'NASCONDI' : 'PUBBLICA';
+    statoButton.addEventListener('click', () => cambiaPubblicazione(evento));
+
+    const elimina = document.createElement('button');
+    elimina.className = 'btn btn-rosso';
+    elimina.textContent = 'ELIMINA';
+    elimina.addEventListener('click', () => eliminaEvento(evento));
+
+    pulsanti.append(modifica, statoButton, elimina);
+
+    contenuto.append(
+      stato,
+      anno,
+      titolo,
+      descrizione,
+      conteggio,
+      pulsanti
+    );
+
+    card.appendChild(contenuto);
+    lista.appendChild(card);
+  });
+}
+
+async function avvia() {
+  const accessoConsentito = await verificaAccesso();
+
+  if (!accessoConsentito) return;
+
+  await caricaEventi();
+}
+
+avvia();
+
+</script>
+
+</body>
+</html>

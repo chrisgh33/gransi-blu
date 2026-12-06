@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#02287d">
+  <title>Gransi Blu | Gransi Blu-Castellani</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .dettaglio-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 30px 18px 60px;
+      color: #ffffff;
+    }
+
+    .competizione {
+      color: #38aefb;
+      font-size: 22px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .risultato-partita {
+      background: #38aefb;
+      padding: 30px 15px;
+      margin: 20px 0;
+      text-align: center;
+      border-bottom: 7px solid #ffffff;
+    }
+
+    .nomi-squadre {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      font-size: 25px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .squadra-partita {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .logo-squadra {
+      width: 75px;
+      height: 75px;
+      object-fit: contain;
+    }
+
+    .punteggio {
+      font-size: 55px;
+      color: #02287d;
+      white-space: nowrap;
+    }
+
+    .data-partita {
+      margin-top: 15px;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .blocco-dettaglio {
+      margin-top: 30px;
+    }
+
+    .blocco-dettaglio h2 {
+      background: #38aefb;
+      color: #ffffff;
+      padding: 10px 15px;
+      text-transform: uppercase;
+      margin-bottom: 0;
+    }
+
+    .evento {
+      padding: 14px 15px;
+      border-bottom: 1px solid rgba(255,255,255,.3);
+      font-size: 16px;
+    }
+
+    .minuto {
+      display: inline-block;
+      min-width: 45px;
+      color: #38aefb;
+      font-size: 19px;
+      font-weight: bold;
+    }
+
+    .squadra-evento {
+      color: #38aefb;
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .ruolo-convocati {
+      margin-top: 22px;
+    }
+
+    .titolo-ruolo-convocati {
+      color: #38aefb;
+      font-size: 25px;
+      text-transform: uppercase;
+      padding: 10px 12px;
+      border-bottom: 2px solid #38aefb;
+    }
+
+    .convocati {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 15px;
+    }
+
+    .giocatore-convocato {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 10px;
+      border-bottom: 1px solid rgba(255,255,255,.2);
+      font-size: 15px;
+    }
+
+    .nome-giocatore {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .numero-maglia {
+      color: #38aefb;
+      font-size: 20px;
+      min-width: 25px;
+    }
+
+    .icone-eventi {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      font-size: 15px;
+    }
+
+    .dati-giocatore {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .voto-giocatore {
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: bold;
+      min-width: 38px;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .minuti-giocatore {
+      display: block;
+      color: rgba(255,255,255,.65);
+      font-size: 12px;
+      text-align: right;
+      margin-top: 3px;
+    }
+
+    .mvp {
+      color: #ffd84d;
+      font-size: 17px;
+      margin-left: 3px;
+    }
+
+    .messaggio-convocati {
+      padding: 20px 12px;
+      color: rgba(255,255,255,.8);
+      text-align: center;
+      font-size: 17px;
+    }
+
+    .torna-indietro {
+      display: inline-block;
+      margin-top: 35px;
+      padding: 12px 22px;
+      background: #38aefb;
+      color: #ffffff;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 500px) {
+      .nomi-squadre {
+        font-size: 17px;
+        gap: 5px;
+      }
+
+      .logo-squadra {
+        width: 55px;
+        height: 55px;
+      }
+
+      .punteggio {
+        font-size: 38px;
+      }
+
+      .convocati {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <a href="partite.html" class="torna-indietro" style="margin-top: 0;">
+        ← INDIETRO
+      </a>
+    </div>
+  </header>
+
+  <main class="dettaglio-container">
+
+    <div class="competizione">VENEZIA LEAGUE</div>
+
+    <section class="risultato-partita">
+      <div class="nomi-squadre">
+
+        <div class="squadra-partita">
+          <img src="images/logo.png" alt="Gransi Blu" class="logo-squadra">
+          <span>GRANSI BLU</span>
+        </div>
+
+        <div class="punteggio">1 - 1</div>
+
+        <div class="squadra-partita">
+          <img src="images/logo peoci.png" alt="Castellani" class="logo-squadra">
+          <span>CASTELLANI</span>
+        </div>
+
+      </div>
+
+      <div class="data-partita">
+        14 NOVEMBRE 2026 · FULL TIME
+      </div>
+    </section>
+
+    <section class="blocco-dettaglio">
+      <h2>⚽ Marcatori</h2>
+
+      <div class="evento">
+        <span class="minuto">3'</span>
+        Aleksandar Stojic
+        <div class="squadra-evento">GRANSI BLU</div>
+      </div>
+
+      <div class="evento">
+        <span class="minuto">38'</span>
+        Souheil Bouziane
+        <div class="squadra-evento">CASTELLANI</div>
+      </div>
+    </section>
+
+    <section class="blocco-dettaglio">
+      <h2>👟 Assist</h2>
+
+      <div class="evento">
+        Michele Minerva
+        <div class="squadra-evento">GRANSI BLU</div>
+      </div>
+
+      <div class="evento">
+        Nicola Secchieri
+        <div class="squadra-evento">CASTELLANI</div>
+      </div>
+    </section>
+
+    <section class="blocco-dettaglio">
+      <h2>CONVOCATI E PAGELLE GRANSI BLU</h2>
+
+      <div id="elenco-convocati"
+           data-avversario="Castellani"
+           data-data="2026-11-14">
+
+        <div class="messaggio-convocati">
+          Caricamento convocati...
+        </div>
+
+      </div>
+    </section>
+
+    <a href="partite.html" class="torna-indietro">
+      ← INDIETRO
+    </a>
+
+  </main>
+
+  <script type="module" src="js/dettaglio-partita.js"></script>
+
+</body>
+</html>

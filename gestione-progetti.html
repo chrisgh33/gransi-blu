@@ -1,0 +1,1405 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#02287d">
+  <title>Gestione Progetti | Gransi Blu</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    body { background:#f3f6fb; }
+
+    .progetti-hero {
+      background:#02287d;color:white;text-align:center;
+      padding:65px 20px;border-bottom:4px solid #38aefb;
+    }
+    .progetti-hero h1 {
+      font-family:'Antonio',sans-serif;
+      font-size:clamp(42px,7vw,65px);
+      text-transform:uppercase;margin:0;letter-spacing:1px;
+    }
+    .progetti-intro {
+      background:#02287d;color:white;text-align:center;
+      padding:30px 7% 35px;border-bottom:4px solid #38aefb;
+    }
+    .progetti-intro p {
+      max-width:850px;margin:0 auto;font-size:17px;line-height:1.7;
+    }
+    .gestione-container {
+      max-width:1150px;margin:0 auto;padding:35px 22px 80px;
+    }
+    .torna-admin {
+      display:inline-block;margin-bottom:28px;color:#02287d;
+      font-weight:bold;text-decoration:none;
+    }
+    .torna-admin:hover { color:#168bd5; }
+    .gestione-box {
+      background:white;padding:28px;margin-bottom:30px;
+      box-shadow:0 5px 18px rgba(0,0,0,.07);
+      border-top:5px solid #38aefb;
+    }
+    .gestione-box h2 {
+      color:#02287d;font-family:'Antonio',sans-serif;
+      font-size:32px;text-transform:uppercase;margin-bottom:22px;
+    }
+    .campo { margin-bottom:20px; }
+    .campo label {
+      display:block;color:#02287d;font-weight:bold;margin-bottom:8px;
+    }
+    .campo input,.campo textarea,.campo select {
+      width:100%;padding:13px;border:1px solid #ccd5e2;
+      border-radius:4px;font-family:inherit;font-size:16px;
+      background:white;box-sizing:border-box;
+    }
+    .campo textarea { min-height:140px;resize:vertical; }
+    .anteprima-immagine {
+      display:none;margin-top:12px;max-width:300px;max-height:190px;
+      object-fit:cover;border:2px solid #38aefb;
+    }
+
+    /* RITAGLIO COPERTINA */
+    .crop-section {
+      display:none;margin-top:18px;padding:18px;
+      background:#f0f5fc;border:2px solid #d5dce8;
+    }
+    .crop-section h3 {
+      color:#02287d;font-family:'Antonio',sans-serif;
+      font-size:25px;margin-bottom:8px;
+    }
+    .crop-frame {
+      position:relative;width:100%;max-width:700px;
+      aspect-ratio:16/9;margin:15px auto;
+      background:#101827;overflow:hidden;
+      touch-action:none;cursor:grab;user-select:none;
+    }
+    .crop-frame:active { cursor:grabbing; }
+    .crop-frame img {
+      position:absolute;max-width:none;max-height:none;
+      pointer-events:none;user-select:none;
+    }
+    .crop-frame::after {
+      content:"";position:absolute;inset:0;
+      border:2px solid rgba(255,255,255,.9);
+      pointer-events:none;
+    }
+    .crop-controls { max-width:700px;margin:0 auto; }
+    .crop-controls label {
+      display:block;color:#02287d;font-weight:bold;margin:12px 0 6px;
+    }
+    .crop-controls input[type="range"] {
+      width:100%;accent-color:#02287d;
+    }
+    .crop-buttons {
+      display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;
+    }
+    .crop-buttons button {
+      border:0;padding:11px 16px;font-weight:bold;cursor:pointer;
+    }
+    .crop-reset { background:#dce4ef;color:#02287d; }
+    .crop-apply { background:#02287d;color:white; }
+    .crop-status {
+      color:#59677d;font-size:13px;margin-top:9px;
+    }
+
+    .foto-progetto-griglia {
+      display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));
+      gap:12px;margin-top:14px;
+    }
+    .foto-progetto-elemento {
+      position:relative;min-width:0;background:#f0f4f9;
+      border:1px solid #d5deea;padding:6px;
+    }
+    .foto-progetto-elemento img {
+      display:block;width:100%;height:105px;object-fit:cover;
+    }
+    .foto-progetto-elemento button {
+      width:100%;margin-top:6px;padding:7px;border:0;
+      background:#ffe5e5;color:#a32121;font-weight:bold;cursor:pointer;
+    }
+    .foto-progetto-elemento.da-eliminare {
+      opacity:.45;outline:2px solid #d22;
+    }
+    .foto-progetto-nota {
+      color:#555;font-size:13px;margin-top:8px;line-height:1.5;
+    }
+    .gestione-pulsanti {
+      display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;
+    }
+    .pulsante {
+      border:none;padding:13px 22px;cursor:pointer;
+      font-weight:bold;font-size:15px;transition:.2s;
+    }
+    .pulsante:hover { opacity:.85;transform:translateY(-2px); }
+    .pulsante:disabled { opacity:.5;cursor:wait;transform:none; }
+    .pulsante-principale { background:#02287d;color:white; }
+    .pulsante-pubblica { background:#168bd5;color:white; }
+    .pulsante-annulla { background:#e5eaf1;color:#02287d; }
+    .messaggio {
+      display:none;padding:14px;margin-bottom:20px;
+      font-weight:bold;border-radius:4px;
+    }
+    .messaggio.successo { display:block;background:#e2f7e9;color:#176b32; }
+    .messaggio.errore { display:block;background:#ffe8e8;color:#a32121; }
+    .progetto-admin {
+      display:flex;gap:20px;align-items:flex-start;
+      background:white;padding:20px;margin-bottom:15px;
+      box-shadow:0 3px 12px rgba(0,0,0,.07);
+      border-left:5px solid #38aefb;
+    }
+    .progetto-admin img {
+      width:150px;height:115px;object-fit:cover;flex-shrink:0;
+    }
+    .progetto-admin-info { flex:1;min-width:0; }
+    .progetto-admin h3 {
+      font-family:'Antonio',sans-serif;font-size:25px;
+      color:#02287d;text-transform:uppercase;margin-bottom:7px;
+    }
+    .progetto-admin-info p {
+      color:#444;line-height:1.5;overflow-wrap:anywhere;
+    }
+    .progetto-admin-stato {
+      display:inline-block;margin:8px 0;color:#168bd5;
+      font-size:13px;font-weight:bold;text-transform:uppercase;
+      letter-spacing:1px;
+    }
+    .progetto-admin-azioni {
+      display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;
+    }
+    .azione {
+      padding:9px 13px;border:none;cursor:pointer;
+      font-weight:bold;font-size:13px;
+    }
+    .azione-modifica { background:#02287d;color:white; }
+    .azione-pubblica { background:#168bd5;color:white; }
+    .azione-bozza { background:#e5eaf1;color:#02287d; }
+    .azione-elimina { background:#ffe5e5;color:#a32121; }
+    .lista-vuota {
+      padding:30px;background:#f0f6fc;text-align:center;color:#02287d;
+    }
+    .stato-caricamento { color:#555;padding:15px 0; }
+
+    @media(max-width:650px) {
+      .progetti-hero { padding:48px 15px; }
+      .progetti-intro { padding:25px 6% 30px; }
+      .progetti-intro p { font-size:15px; }
+      .gestione-container { padding:25px 15px 60px; }
+      .progetto-admin { flex-direction:column; }
+      .progetto-admin img { width:100%;height:190px; }
+      .gestione-box { padding:20px; }
+      .gestione-box h2 { font-size:28px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a class="brand" href="index.html">GRANSI <span>BLU</span></a>
+  </header>
+
+  <section class="progetti-hero">
+    <h1>GESTIONE PROGETTI</h1>
+  </section>
+
+  <section class="progetti-intro">
+    <p>
+      Da qui puoi aggiungere, modificare e gestire i progetti futuri dei Gransi Blu.
+      I progetti pubblicati saranno visibili sul sito ufficiale.
+    </p>
+  </section>
+
+  <main class="gestione-container">
+
+    <a href="admin.html" class="torna-admin">
+      ← TORNA AL CENTRO DI CONTROLLO
+    </a>
+
+    <div id="messaggio" class="messaggio"></div>
+
+    <section class="gestione-box">
+      <h2 id="titolo-form">NUOVO PROGETTO</h2>
+
+      <form id="form-progetto">
+        <input type="hidden" id="progetto-id">
+
+        <div class="campo">
+          <label for="titolo">Titolo del progetto *</label>
+          <input type="text" id="titolo" maxlength="150"
+            placeholder="Es. Nuova divisa ufficiale" required>
+        </div>
+
+        <div class="campo">
+          <label for="descrizione">Descrizione *</label>
+          <textarea id="descrizione"
+            placeholder="Descrivi il progetto, gli obiettivi e le idee..."
+            required></textarea>
+        </div>
+
+        <div class="campo">
+          <label for="stato">Stato del progetto</label>
+          <select id="stato">
+            <option value="Idea">Idea</option>
+            <option value="In programma">In programma</option>
+            <option value="In corso">In corso</option>
+            <option value="Completato">Completato</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="data-progetto">Data prevista (facoltativa)</label>
+          <input type="date" id="data-progetto">
+        </div>
+
+        <div class="campo">
+          <label for="immagine">Immagine del progetto (facoltativa)</label>
+          <input type="file" id="immagine" accept="image/*">
+
+          <img id="anteprima-immagine" class="anteprima-immagine"
+            alt="Anteprima immagine progetto">
+
+          <p id="nome-immagine" style="margin-top:8px;color:#666;font-size:14px;"></p>
+
+          <div id="crop-section" class="crop-section">
+            <h3>RITAGLIA LA COPERTINA</h3>
+            <p class="foto-progetto-nota">
+              Trascina la foto per scegliere quale parte mostrare.
+              Puoi anche ingrandirla o rimpicciolirla con lo zoom.
+            </p>
+
+            <div id="crop-frame" class="crop-frame">
+              <img id="crop-image" alt="Immagine da ritagliare">
+            </div>
+
+            <div class="crop-controls">
+              <label for="crop-zoom">ZOOM</label>
+              <input type="range" id="crop-zoom" min="1" max="3"
+                step="0.01" value="1">
+
+              <div class="crop-buttons">
+                <button type="button" class="crop-reset" id="crop-reset">
+                  RICENTRA FOTO
+                </button>
+                <button type="button" class="crop-apply" id="crop-apply">
+                  CONFERMA RITAGLIO
+                </button>
+              </div>
+
+              <p id="crop-status" class="crop-status">
+                Sposta la foto e conferma il ritaglio prima di salvare.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="foto-progetto">Altre foto del progetto (facoltative)</label>
+          <input type="file" id="foto-progetto" accept="image/*" multiple>
+          <p class="foto-progetto-nota">
+            Puoi selezionare più immagini insieme. La prima immagine del progetto
+            resta la copertina; queste foto aggiuntive appariranno nella galleria.
+          </p>
+          <div id="anteprima-foto-progetto" class="foto-progetto-griglia"></div>
+        </div>
+
+        <div class="gestione-pulsanti">
+          <button type="submit" class="pulsante pulsante-principale" id="salva-bozza">
+            SALVA COME BOZZA
+          </button>
+          <button type="button" class="pulsante pulsante-pubblica" id="salva-pubblica">
+            SALVA E PUBBLICA
+          </button>
+          <button type="button" class="pulsante pulsante-annulla"
+            id="annulla-modifica" style="display:none;">
+            ANNULLA MODIFICA
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="gestione-box">
+      <h2>PROGETTI INSERITI</h2>
+      <div id="lista-progetti">
+        <p class="stato-caricamento">Caricamento progetti...</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 GRANSI BLU · SITO UFFICIALE
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/menu.js"></script>
+
+  <script type="module">
+    import { supabase } from './js/supabase.js';
+
+    const TABLE = 'gb_future_projects';
+    const BUCKET = 'editorial-images';
+
+    const form = document.getElementById('form-progetto');
+    const lista = document.getElementById('lista-progetti');
+    const messaggio = document.getElementById('messaggio');
+
+    const idInput = document.getElementById('progetto-id');
+    const titoloInput = document.getElementById('titolo');
+    const descrizioneInput = document.getElementById('descrizione');
+    const statoInput = document.getElementById('stato');
+    const dataInput = document.getElementById('data-progetto');
+    const immagineInput = document.getElementById('immagine');
+    const fotoProgettoInput = document.getElementById('foto-progetto');
+    const anteprimaFotoProgetto = document.getElementById('anteprima-foto-progetto');
+
+    const anteprima = document.getElementById('anteprima-immagine');
+    const nomeImmagine = document.getElementById('nome-immagine');
+
+    const titoloForm = document.getElementById('titolo-form');
+    const pulsanteBozza = document.getElementById('salva-bozza');
+    const pulsantePubblica = document.getElementById('salva-pubblica');
+    const pulsanteAnnulla = document.getElementById('annulla-modifica');
+
+    const cropSection = document.getElementById('crop-section');
+    const cropFrame = document.getElementById('crop-frame');
+    const cropImage = document.getElementById('crop-image');
+    const cropZoom = document.getElementById('crop-zoom');
+    const cropReset = document.getElementById('crop-reset');
+    const cropApply = document.getElementById('crop-apply');
+    const cropStatus = document.getElementById('crop-status');
+
+    let immagineTemporanea = null;
+    let progettiCaricati = [];
+    let fotoEsistenti = [];
+    let fotoDaEliminare = new Set();
+    let nuoveFoto = [];
+
+    // Stato del ritaglio
+    let cropObjectUrl = null;
+    let cropReady = false;
+    let cropConfirmed = false;
+    let croppedBlob = null;
+    let cropScale = 1;
+    let cropBaseScale = 1;
+    let cropX = 0;
+    let cropY = 0;
+    let cropWidth = 0;
+    let cropHeight = 0;
+    let dragging = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let dragImageX = 0;
+    let dragImageY = 0;
+
+    function mostraMessaggio(testo, tipo = 'successo') {
+      messaggio.textContent = testo;
+      messaggio.className = 'messaggio ' + tipo;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nascondiMessaggio() {
+      messaggio.textContent = '';
+      messaggio.className = 'messaggio';
+    }
+
+    function urlImmagine(percorso) {
+      if (!percorso) return null;
+      const { data } = supabase.storage.from(BUCKET).getPublicUrl(percorso);
+      return data.publicUrl;
+    }
+
+    function formattaData(data) {
+      if (!data) return '';
+      const parti = data.split('-');
+      if (parti.length !== 3) return data;
+      return `${parti[2]}/${parti[1]}/${parti[0]}`;
+    }
+
+    function nomeFileSicuro(nome) {
+      return nome.normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-zA-Z0-9._-]/g, '-');
+    }
+
+    async function controllaAdmin() {
+      const { data: sessionData, error: sessionError } =
+        await supabase.auth.getSession();
+
+      if (sessionError || !sessionData.session) {
+        document.querySelector('main').innerHTML = `
+          <div class="gestione-box">
+            <h2>ACCESSO NON DISPONIBILE</h2>
+            <p>Devi effettuare l'accesso per gestire i progetti.</p>
+            <a href="accesso-admin.html">Vai all'accesso</a>
+          </div>`;
+        return false;
+      }
+
+      const user = sessionData.session.user;
+
+      const { data: admin, error } = await supabase
+        .from('admin_users')
+        .select('user_id')
+        .eq('user_id', user.id)
+        .maybeSingle();
+
+      if (error || !admin) {
+        document.querySelector('main').innerHTML = `
+          <div class="gestione-box">
+            <h2>ACCESSO NEGATO</h2>
+            <p>Il tuo account non è autorizzato a gestire i progetti.</p>
+            <a href="admin.html">Torna al Centro di Controllo</a>
+          </div>`;
+        return false;
+      }
+
+      return true;
+    }
+
+    // -------------------------------------
+    // RITAGLIO COPERTINA 16:9
+    // -------------------------------------
+
+    function aggiornaDimensioniCrop() {
+      if (!cropReady) return;
+
+      const rect = cropFrame.getBoundingClientRect();
+      const nuovoW = rect.width;
+      const nuovoH = rect.height;
+
+      if (!nuovoW || !nuovoH) return;
+
+      const vecchioW = cropWidth;
+      const vecchioH = cropHeight;
+
+      if (vecchioW && vecchioH) {
+        const rapportoX = nuovoW / vecchioW;
+        const rapportoY = nuovoH / vecchioH;
+
+        cropX *= rapportoX;
+        cropY *= rapportoY;
+        cropScale *= rapportoX;
+        cropBaseScale *= rapportoX;
+      } else {
+        cropBaseScale = Math.max(
+          nuovoW / cropImage.naturalWidth,
+          nuovoH / cropImage.naturalHeight
+        );
+
+        cropScale = cropBaseScale;
+        cropX = (nuovoW - cropImage.naturalWidth * cropScale) / 2;
+        cropY = (nuovoH - cropImage.naturalHeight * cropScale) / 2;
+      }
+
+      cropWidth = nuovoW;
+      cropHeight = nuovoH;
+
+      limitaPosizioneCrop();
+      applicaPosizioneCrop();
+    }
+
+    function applicaPosizioneCrop() {
+      cropImage.style.width = (cropImage.naturalWidth * cropScale) + 'px';
+      cropImage.style.height = (cropImage.naturalHeight * cropScale) + 'px';
+      cropImage.style.left = cropX + 'px';
+      cropImage.style.top = cropY + 'px';
+
+      cropZoom.value = Math.max(
+        1,
+        Math.min(3, cropScale / cropBaseScale)
+      );
+    }
+
+    function limitaPosizioneCrop() {
+      const imageW = cropImage.naturalWidth * cropScale;
+      const imageH = cropImage.naturalHeight * cropScale;
+
+      cropX = Math.min(0, Math.max(cropWidth - imageW, cropX));
+      cropY = Math.min(0, Math.max(cropHeight - imageH, cropY));
+    }
+
+    function impostaZoom(value) {
+      if (!cropReady) return;
+
+      const nuovoScale = cropBaseScale * Number(value);
+      const centroX = cropWidth / 2;
+      const centroY = cropHeight / 2;
+      const rapporto = nuovoScale / cropScale;
+
+      cropX = centroX - (centroX - cropX) * rapporto;
+      cropY = centroY - (centroY - cropY) * rapporto;
+      cropScale = nuovoScale;
+
+      limitaPosizioneCrop();
+      applicaPosizioneCrop();
+
+      cropConfirmed = false;
+      croppedBlob = null;
+      cropStatus.textContent = 'Ritaglio modificato: conferma nuovamente.';
+    }
+
+    function resetCrop() {
+      if (!cropReady) return;
+
+      cropScale = cropBaseScale;
+      cropX = (cropWidth - cropImage.naturalWidth * cropScale) / 2;
+      cropY = (cropHeight - cropImage.naturalHeight * cropScale) / 2;
+
+      applicaPosizioneCrop();
+
+      cropConfirmed = false;
+      croppedBlob = null;
+      cropStatus.textContent = 'Foto ricentrata. Conferma il ritaglio.';
+    }
+
+    function apriCrop(file) {
+      cropConfirmed = false;
+      croppedBlob = null;
+      cropReady = false;
+
+      if (cropObjectUrl) URL.revokeObjectURL(cropObjectUrl);
+      cropObjectUrl = URL.createObjectURL(file);
+
+      cropSection.style.display = 'block';
+      cropStatus.textContent = 'Caricamento immagine...';
+
+      cropImage.onload = () => {
+        cropReady = true;
+        cropWidth = 0;
+        cropHeight = 0;
+        aggiornaDimensioniCrop();
+        cropStatus.textContent =
+          'Trascina la foto, regola lo zoom e conferma il ritaglio.';
+      };
+
+      cropImage.onerror = () => {
+        cropStatus.textContent = 'Impossibile caricare questa immagine.';
+      };
+
+      cropImage.src = cropObjectUrl;
+    }
+
+    cropFrame.addEventListener('pointerdown', (event) => {
+      if (!cropReady) return;
+
+      dragging = true;
+      cropFrame.setPointerCapture(event.pointerId);
+
+      dragStartX = event.clientX;
+      dragStartY = event.clientY;
+      dragImageX = cropX;
+      dragImageY = cropY;
+    });
+
+    cropFrame.addEventListener('pointermove', (event) => {
+      if (!dragging) return;
+
+      cropX = dragImageX + (event.clientX - dragStartX);
+      cropY = dragImageY + (event.clientY - dragStartY);
+
+      limitaPosizioneCrop();
+      applicaPosizioneCrop();
+
+      cropConfirmed = false;
+      croppedBlob = null;
+      cropStatus.textContent = 'Ritaglio modificato: conferma nuovamente.';
+    });
+
+    cropFrame.addEventListener('pointerup', () => dragging = false);
+    cropFrame.addEventListener('pointercancel', () => dragging = false);
+
+    cropZoom.addEventListener('input', () => impostaZoom(cropZoom.value));
+    cropReset.addEventListener('click', resetCrop);
+
+    async function generaRitaglio() {
+      if (!cropReady) {
+        throw new Error('Immagine non pronta per il ritaglio.');
+      }
+
+      const sx = Math.max(0, -cropX / cropScale);
+      const sy = Math.max(0, -cropY / cropScale);
+      const sw = cropWidth / cropScale;
+      const sh = cropHeight / cropScale;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 1200;
+      canvas.height = 675;
+
+      const context = canvas.getContext('2d');
+
+      context.drawImage(
+        cropImage,
+        sx, sy, sw, sh,
+        0, 0, canvas.width, canvas.height
+      );
+
+      return new Promise((resolve, reject) => {
+        canvas.toBlob(blob => {
+          if (!blob) {
+            reject(new Error('Impossibile creare la copertina ritagliata.'));
+            return;
+          }
+          resolve(blob);
+        }, 'image/jpeg', 0.9);
+      });
+    }
+
+    cropApply.addEventListener('click', async () => {
+      try {
+        cropApply.disabled = true;
+        cropStatus.textContent = 'Preparazione del ritaglio...';
+
+        croppedBlob = await generaRitaglio();
+        cropConfirmed = true;
+
+        anteprima.src = URL.createObjectURL(croppedBlob);
+        anteprima.style.display = 'block';
+
+        cropStatus.textContent =
+          'RITAGLIO CONFERMATO! Puoi salvare il progetto.';
+      } catch (error) {
+        mostraMessaggio(error.message, 'errore');
+      } finally {
+        cropApply.disabled = false;
+      }
+    });
+
+    immagineInput.addEventListener('change', () => {
+      const file = immagineInput.files[0];
+
+      immagineTemporanea = null;
+      anteprima.style.display = 'none';
+      nomeImmagine.textContent = '';
+
+      if (!file) {
+        resetCropState();
+        return;
+      }
+
+      if (!file.type.startsWith('image/')) {
+        mostraMessaggio('Seleziona un file immagine valido.', 'errore');
+        immagineInput.value = '';
+        resetCropState();
+        return;
+      }
+
+      if (file.size > 8 * 1024 * 1024) {
+        mostraMessaggio('L’immagine non può superare gli 8 MB.', 'errore');
+        immagineInput.value = '';
+        resetCropState();
+        return;
+      }
+
+      immagineTemporanea = file;
+      nomeImmagine.textContent = file.name;
+
+      apriCrop(file);
+      nascondiMessaggio();
+    });
+
+    function resetCropState() {
+      cropReady = false;
+      cropConfirmed = false;
+      croppedBlob = null;
+
+      if (cropObjectUrl) {
+        URL.revokeObjectURL(cropObjectUrl);
+        cropObjectUrl = null;
+      }
+
+      cropImage.removeAttribute('src');
+      cropSection.style.display = 'none';
+      cropStatus.textContent = '';
+    }
+
+    async function caricaImmagine(file) {
+      if (!file) return null;
+
+      const percorso = 'progetti/' + Date.now() + '-' +
+        nomeFileSicuro(file.name);
+
+      const { error } = await supabase.storage
+        .from(BUCKET)
+        .upload(percorso, file, {
+          cacheControl: '3600',
+          upsert: false,
+          contentType: file.type
+        });
+
+      if (error) {
+        throw new Error('Errore caricamento immagine: ' + error.message);
+      }
+
+      return percorso;
+    }
+
+    async function caricaMiniatura(blob) {
+      if (!blob) return null;
+
+      const percorso = 'progetti/copertine/' +
+        crypto.randomUUID() + '.jpg';
+
+      const { error } = await supabase.storage
+        .from(BUCKET)
+        .upload(percorso, blob, {
+          cacheControl: '3600',
+          upsert: false,
+          contentType: 'image/jpeg'
+        });
+
+      if (error) {
+        throw new Error('Errore caricamento ritaglio: ' + error.message);
+      }
+
+      return percorso;
+    }
+
+    // -------------------------------------
+    // GALLERIA FOTO AGGIUNTIVE
+    // -------------------------------------
+
+    function mostraFotoProgetto() {
+      anteprimaFotoProgetto.innerHTML = '';
+
+      fotoEsistenti.forEach(foto => {
+        const elemento = document.createElement('div');
+        elemento.className = 'foto-progetto-elemento';
+
+        if (fotoDaEliminare.has(foto.id)) {
+          elemento.classList.add('da-eliminare');
+        }
+
+        const img = document.createElement('img');
+        img.src = urlImmagine(foto.storage_path);
+        img.alt = foto.file_name || 'Foto progetto';
+
+        const pulsante = document.createElement('button');
+        pulsante.type = 'button';
+        pulsante.textContent = fotoDaEliminare.has(foto.id)
+          ? 'ANNULLA RIMOZIONE'
+          : 'RIMUOVI';
+
+        pulsante.addEventListener('click', () => {
+          if (fotoDaEliminare.has(foto.id)) {
+            fotoDaEliminare.delete(foto.id);
+          } else {
+            fotoDaEliminare.add(foto.id);
+          }
+          mostraFotoProgetto();
+        });
+
+        elemento.append(img, pulsante);
+        anteprimaFotoProgetto.appendChild(elemento);
+      });
+
+      nuoveFoto.forEach((file, indice) => {
+        const elemento = document.createElement('div');
+        elemento.className = 'foto-progetto-elemento';
+
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(file);
+        img.alt = file.name;
+
+        const pulsante = document.createElement('button');
+        pulsante.type = 'button';
+        pulsante.textContent = 'RIMUOVI';
+
+        pulsante.addEventListener('click', () => {
+          nuoveFoto.splice(indice, 1);
+          aggiornaInputNuoveFoto();
+          mostraFotoProgetto();
+        });
+
+        elemento.append(img, pulsante);
+        anteprimaFotoProgetto.appendChild(elemento);
+      });
+    }
+
+    function aggiornaInputNuoveFoto() {
+      const trasferimento = new DataTransfer();
+      nuoveFoto.forEach(file => trasferimento.items.add(file));
+      fotoProgettoInput.files = trasferimento.files;
+    }
+
+    fotoProgettoInput.addEventListener('change', () => {
+      const selezionate = Array.from(fotoProgettoInput.files || []);
+
+      const valide = selezionate.filter(file => {
+        if (!file.type.startsWith('image/')) {
+          mostraMessaggio('Tutti i file selezionati devono essere immagini.', 'errore');
+          return false;
+        }
+
+        if (file.size > 8 * 1024 * 1024) {
+          mostraMessaggio('Ogni foto non può superare gli 8 MB: ' + file.name, 'errore');
+          return false;
+        }
+
+        return true;
+      });
+
+      nuoveFoto = [...nuoveFoto, ...valide];
+      aggiornaInputNuoveFoto();
+      mostraFotoProgetto();
+
+      if (valide.length === selezionate.length) nascondiMessaggio();
+    });
+
+    async function caricaFotoAggiuntive(progettoId) {
+      if (!nuoveFoto.length) return [];
+
+      const righe = [];
+      const percorsiCaricati = [];
+
+      try {
+        for (const file of nuoveFoto) {
+          const percorso = 'progetti/foto-articoli/' + progettoId + '/' +
+            Date.now() + '-' + crypto.randomUUID() + '-' +
+            nomeFileSicuro(file.name);
+
+          const { error: uploadError } = await supabase.storage
+            .from(BUCKET)
+            .upload(percorso, file, {
+              cacheControl: '3600',
+              upsert: false,
+              contentType: file.type
+            });
+
+          if (uploadError) throw uploadError;
+
+          percorsiCaricati.push(percorso);
+
+          righe.push({
+            project_id: progettoId,
+            storage_path: percorso,
+            file_name: file.name,
+            sort_order:
+              fotoEsistenti.filter(f => !fotoDaEliminare.has(f.id)).length +
+              righe.length
+          });
+        }
+
+        const { error: insertError } = await supabase
+          .from('gb_future_project_photos')
+          .insert(righe);
+
+        if (insertError) throw insertError;
+
+        return percorsiCaricati;
+
+      } catch (error) {
+        if (percorsiCaricati.length) {
+          await supabase.storage.from(BUCKET).remove(percorsiCaricati);
+        }
+        throw error;
+      }
+    }
+
+    async function salvaRimozioneFoto() {
+      const daRimuovere = fotoEsistenti.filter(
+        foto => fotoDaEliminare.has(foto.id)
+      );
+
+      if (!daRimuovere.length) return;
+
+      const { error } = await supabase
+        .from('gb_future_project_photos')
+        .delete()
+        .in('id', daRimuovere.map(foto => foto.id));
+
+      if (error) throw error;
+
+      const percorsi = daRimuovere
+        .map(foto => foto.storage_path)
+        .filter(Boolean);
+
+      if (percorsi.length) {
+        const { error: storageError } = await supabase.storage
+          .from(BUCKET)
+          .remove(percorsi);
+
+        if (storageError) {
+          console.error('Errore eliminazione file foto:', storageError);
+        }
+      }
+    }
+
+    async function caricaFotoEsistenti(progettoId) {
+      fotoEsistenti = [];
+      fotoDaEliminare = new Set();
+      nuoveFoto = [];
+      aggiornaInputNuoveFoto();
+
+      if (!progettoId) {
+        mostraFotoProgetto();
+        return;
+      }
+
+      const { data, error } = await supabase
+        .from('gb_future_project_photos')
+        .select('id, project_id, storage_path, file_name, sort_order')
+        .eq('project_id', progettoId)
+        .order('sort_order', { ascending: true });
+
+      if (error) throw error;
+
+      fotoEsistenti = data || [];
+      mostraFotoProgetto();
+    }
+
+    // -------------------------------------
+    // ELIMINAZIONE FILE STORAGE
+    // -------------------------------------
+
+    async function eliminaImmagine(percorso) {
+      if (!percorso) return;
+
+      const { error } = await supabase.storage
+        .from(BUCKET)
+        .remove([percorso]);
+
+      if (error) {
+        console.error('Errore eliminazione immagine:', error);
+      }
+    }
+
+    // -------------------------------------
+    // SALVATAGGIO PROGETTO
+    // -------------------------------------
+
+    async function salvaProgetto(pubblicato) {
+      nascondiMessaggio();
+
+      const id = idInput.value;
+      const titolo = titoloInput.value.trim();
+      const descrizione = descrizioneInput.value.trim();
+
+      if (!titolo || !descrizione) {
+        mostraMessaggio('Inserisci il titolo e la descrizione del progetto.', 'errore');
+        return;
+      }
+
+      if (immagineTemporanea && !cropConfirmed) {
+        mostraMessaggio(
+          'Devi confermare il ritaglio della nuova copertina prima di salvare.',
+          'errore'
+        );
+        cropSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      pulsanteBozza.disabled = true;
+      pulsantePubblica.disabled = true;
+
+      let nuovaImmagine = null;
+      let nuovaMiniatura = null;
+
+      try {
+        const progettoPrecedente = progettiCaricati.find(
+          progetto => progetto.id === id
+        );
+
+        let percorsoImmagine = progettoPrecedente?.image_path || null;
+        let percorsoMiniatura = progettoPrecedente?.image_thumb_path || null;
+
+        if (immagineTemporanea) {
+          nuovaImmagine = await caricaImmagine(immagineTemporanea);
+          nuovaMiniatura = await caricaMiniatura(croppedBlob);
+
+          percorsoImmagine = nuovaImmagine;
+          percorsoMiniatura = nuovaMiniatura;
+        }
+
+        const dati = {
+          title: titolo,
+          description: descrizione,
+          status: statoInput.value,
+          target_date: dataInput.value || null,
+          image_path: percorsoImmagine,
+          image_thumb_path: percorsoMiniatura,
+          published: pubblicato
+        };
+
+        let progettoId = id;
+
+        if (id) {
+          const { error } = await supabase
+            .from(TABLE)
+            .update(dati)
+            .eq('id', id);
+
+          if (error) throw error;
+
+        } else {
+          const { data, error } = await supabase
+            .from(TABLE)
+            .insert({ ...dati, sort_order: 0 })
+            .select('id')
+            .single();
+
+          if (error) throw error;
+          progettoId = data.id;
+        }
+
+        await salvaRimozioneFoto();
+        await caricaFotoAggiuntive(progettoId);
+
+        // Dopo il salvataggio riuscito elimina le vecchie copertine
+        if (nuovaImmagine && progettoPrecedente?.image_path) {
+          await eliminaImmagine(progettoPrecedente.image_path);
+        }
+
+        if (nuovaMiniatura && progettoPrecedente?.image_thumb_path) {
+          await eliminaImmagine(progettoPrecedente.image_thumb_path);
+        }
+
+        mostraMessaggio(
+          pubblicato
+            ? 'Progetto salvato e pubblicato correttamente!'
+            : 'Progetto salvato come bozza!'
+        );
+
+        resetForm();
+        await caricaProgetti();
+
+      } catch (error) {
+        if (nuovaImmagine) await eliminaImmagine(nuovaImmagine);
+        if (nuovaMiniatura) await eliminaImmagine(nuovaMiniatura);
+
+        console.error('Errore salvataggio progetto:', error);
+        mostraMessaggio('ERRORE NEL SALVATAGGIO: ' + error.message, 'errore');
+
+      } finally {
+        pulsanteBozza.disabled = false;
+        pulsantePubblica.disabled = false;
+      }
+    }
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      salvaProgetto(false);
+    });
+
+    pulsantePubblica.addEventListener('click', () => {
+      if (form.reportValidity()) salvaProgetto(true);
+    });
+
+    // -------------------------------------
+    // RESET MODULO
+    // -------------------------------------
+
+    function resetForm() {
+      form.reset();
+
+      idInput.value = '';
+      immagineTemporanea = null;
+
+      fotoEsistenti = [];
+      fotoDaEliminare = new Set();
+      nuoveFoto = [];
+
+      aggiornaInputNuoveFoto();
+      mostraFotoProgetto();
+
+      anteprima.src = '';
+      anteprima.style.display = 'none';
+      nomeImmagine.textContent = '';
+
+      resetCropState();
+
+      titoloForm.textContent = 'NUOVO PROGETTO';
+      pulsanteBozza.textContent = 'SALVA COME BOZZA';
+      pulsantePubblica.textContent = 'SALVA E PUBBLICA';
+      pulsanteAnnulla.style.display = 'none';
+
+      nascondiMessaggio();
+    }
+
+    // -------------------------------------
+    // MODIFICA PROGETTO
+    // -------------------------------------
+
+    async function modificaProgetto(id) {
+      const progetto = progettiCaricati.find(
+        elemento => elemento.id === id
+      );
+
+      if (!progetto) return;
+
+      try {
+        await caricaFotoEsistenti(progetto.id);
+      } catch (error) {
+        mostraMessaggio('ERRORE CARICAMENTO FOTO: ' + error.message, 'errore');
+        return;
+      }
+
+      idInput.value = progetto.id;
+      titoloInput.value = progetto.title || '';
+      descrizioneInput.value = progetto.description || '';
+      statoInput.value = progetto.status || 'Idea';
+      dataInput.value = progetto.target_date || '';
+
+      immagineTemporanea = null;
+      immagineInput.value = '';
+      resetCropState();
+
+      // Nell'anteprima admin mostra il ritaglio, se disponibile
+      const percorsoAnteprima =
+        progetto.image_thumb_path || progetto.image_path;
+
+      if (percorsoAnteprima) {
+        anteprima.src = urlImmagine(percorsoAnteprima);
+        anteprima.style.display = 'block';
+        nomeImmagine.textContent = 'Immagine attuale';
+      } else {
+        anteprima.style.display = 'none';
+        nomeImmagine.textContent = '';
+      }
+
+      titoloForm.textContent = 'MODIFICA PROGETTO';
+      pulsanteBozza.textContent = 'AGGIORNA BOZZA';
+      pulsantePubblica.textContent = 'AGGIORNA E PUBBLICA';
+      pulsanteAnnulla.style.display = 'inline-block';
+
+      nascondiMessaggio();
+
+      document.querySelector('.gestione-box').scrollIntoView({
+        behavior: 'smooth'
+      });
+    }
+
+    pulsanteAnnulla.addEventListener('click', resetForm);
+
+    // -------------------------------------
+    // PUBBLICAZIONE
+    // -------------------------------------
+
+    async function cambiaPubblicazione(id, pubblicato) {
+      const { error } = await supabase
+        .from(TABLE)
+        .update({ published: pubblicato })
+        .eq('id', id);
+
+      if (error) {
+        mostraMessaggio('ERRORE: ' + error.message, 'errore');
+        return;
+      }
+
+      mostraMessaggio(
+        pubblicato
+          ? 'Progetto pubblicato!'
+          : 'Progetto nascosto e salvato come bozza!'
+      );
+
+      await caricaProgetti();
+    }
+
+    // -------------------------------------
+    // ELIMINAZIONE PROGETTO
+    // -------------------------------------
+
+    async function eliminaProgetto(id) {
+      const progetto = progettiCaricati.find(
+        elemento => elemento.id === id
+      );
+
+      if (!progetto) return;
+
+      const conferma = confirm(
+        'Vuoi eliminare definitivamente il progetto "' +
+        progetto.title + '"?'
+      );
+
+      if (!conferma) return;
+
+      const { data: fotoCollegate, error: erroreFoto } = await supabase
+        .from('gb_future_project_photos')
+        .select('id, storage_path')
+        .eq('project_id', id);
+
+      if (erroreFoto) {
+        mostraMessaggio('ERRORE LETTURA FOTO: ' + erroreFoto.message, 'errore');
+        return;
+      }
+
+      const { error } = await supabase
+        .from(TABLE)
+        .delete()
+        .eq('id', id);
+
+      if (error) {
+        mostraMessaggio('ERRORE ELIMINAZIONE: ' + error.message, 'errore');
+        return;
+      }
+
+      // Elimina sia l'originale sia la miniatura
+      const percorsiCopertina = [
+        progetto.image_path,
+        progetto.image_thumb_path
+      ].filter(Boolean);
+
+      if (percorsiCopertina.length) {
+        const { error: erroreCopertine } = await supabase.storage
+          .from(BUCKET)
+          .remove(percorsiCopertina);
+
+        if (erroreCopertine) {
+          console.error('Errore eliminazione copertine:', erroreCopertine);
+        }
+      }
+
+      const percorsiFoto = (fotoCollegate || [])
+        .map(foto => foto.storage_path)
+        .filter(Boolean);
+
+      if (percorsiFoto.length) {
+        const { error: erroreStorage } = await supabase.storage
+          .from(BUCKET)
+          .remove(percorsiFoto);
+
+        if (erroreStorage) {
+          console.error('Errore eliminazione foto progetto:', erroreStorage);
+        }
+      }
+
+      mostraMessaggio('Progetto eliminato correttamente.');
+
+      if (idInput.value === id) resetForm();
+
+      await caricaProgetti();
+    }
+
+    // -------------------------------------
+    // ELEMENTO PROGETTO NELLA LISTA
+    // -------------------------------------
+
+    function creaElementoProgetto(progetto) {
+      const card = document.createElement('article');
+      card.className = 'progetto-admin';
+
+      const percorsoAnteprima =
+        progetto.image_thumb_path || progetto.image_path;
+
+      if (percorsoAnteprima) {
+        const img = document.createElement('img');
+        img.src = urlImmagine(percorsoAnteprima);
+        img.alt = progetto.title || 'Immagine progetto';
+        card.appendChild(img);
+      }
+
+      const info = document.createElement('div');
+      info.className = 'progetto-admin-info';
+
+      const titolo = document.createElement('h3');
+      titolo.textContent = progetto.title || 'Progetto senza titolo';
+
+      const stato = document.createElement('span');
+      stato.className = 'progetto-admin-stato';
+      stato.textContent =
+        (progetto.status || 'Idea') + ' · ' +
+        (progetto.published ? 'PUBBLICATO' : 'BOZZA');
+
+      const descrizione = document.createElement('p');
+      descrizione.textContent = progetto.description || '';
+
+      info.append(titolo, stato, descrizione);
+
+      if (progetto.target_date) {
+        const data = document.createElement('p');
+        data.style.marginTop = '8px';
+        data.style.fontSize = '14px';
+        data.textContent = 'Data prevista: ' + formattaData(progetto.target_date);
+        info.appendChild(data);
+      }
+
+      const azioni = document.createElement('div');
+      azioni.className = 'progetto-admin-azioni';
+
+      const modifica = document.createElement('button');
+      modifica.className = 'azione azione-modifica';
+      modifica.textContent = 'MODIFICA';
+      modifica.addEventListener('click', () => modificaProgetto(progetto.id));
+
+      const pubblicazione = document.createElement('button');
+      pubblicazione.className =
+        'azione ' + (progetto.published ? 'azione-bozza' : 'azione-pubblica');
+      pubblicazione.textContent = progetto.published ? 'NASCONDI' : 'PUBBLICA';
+      pubblicazione.addEventListener('click', () => {
+        cambiaPubblicazione(progetto.id, !progetto.published);
+      });
+
+      const elimina = document.createElement('button');
+      elimina.className = 'azione azione-elimina';
+      elimina.textContent = 'ELIMINA';
+      elimina.addEventListener('click', () => eliminaProgetto(progetto.id));
+
+      azioni.append(modifica, pubblicazione, elimina);
+      info.appendChild(azioni);
+      card.appendChild(info);
+
+      return card;
+    }
+
+    // -------------------------------------
+    // CARICAMENTO PROGETTI
+    // -------------------------------------
+
+    async function caricaProgetti() {
+      lista.innerHTML =
+        '<p class="stato-caricamento">Caricamento progetti...</p>';
+
+      const { data, error } = await supabase
+        .from(TABLE)
+        .select('id, title, description, status, target_date, image_path, image_thumb_path, published, sort_order, created_at')
+        .order('sort_order', { ascending: true })
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        console.error('Errore caricamento progetti:', error);
+
+        lista.innerHTML = `
+          <div class="lista-vuota">
+            <h3>ERRORE DI CARICAMENTO</h3>
+            <p></p>
+          </div>`;
+
+        lista.querySelector('.lista-vuota p').textContent = error.message;
+        return;
+      }
+
+      progettiCaricati = data || [];
+      lista.innerHTML = '';
+
+      if (progettiCaricati.length === 0) {
+        lista.innerHTML = `
+          <div class="lista-vuota">
+            <h3>NESSUN PROGETTO INSERITO</h3>
+            <p>Usa il modulo qui sopra per creare il primo progetto.</p>
+          </div>`;
+        return;
+      }
+
+      progettiCaricati.forEach(progetto => {
+        lista.appendChild(creaElementoProgetto(progetto));
+      });
+    }
+
+    // Ricalcola il riquadro se cambia la dimensione dello schermo
+    window.addEventListener('resize', () => {
+      if (cropReady && cropSection.style.display !== 'none') {
+        aggiornaDimensioniCrop();
+      }
+    });
+
+    async function inizializza() {
+      const autorizzato = await controllaAdmin();
+      if (!autorizzato) return;
+      await caricaProgetti();
+    }
+
+    inizializza();
+  </script>
+
+</body>
+</html>

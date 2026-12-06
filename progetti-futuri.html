@@ -1,0 +1,963 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#011b55">
+  <title>Progetti Futuri | Gransi Blu</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* PULSANTE INDIETRO */
+
+    .progetti-indietro {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 22px 7% 0;
+    }
+
+    .torna {
+      display: inline-block;
+      color: #38aefb;
+      text-decoration: none;
+      font-size: 18px;
+      transition: color .25s, transform .25s;
+    }
+
+    .torna:hover {
+      color: white;
+      transform: translateX(-4px);
+    }
+
+    /* HERO */
+
+    .progetti-hero {
+      background: #02287d;
+      padding: 65px 7%;
+      border-bottom: 4px solid #38aefb;
+    }
+
+    .progetti-hero h1 {
+      font-family: 'Antonio', sans-serif;
+      font-size: clamp(55px, 9vw, 110px);
+      font-style: italic;
+      line-height: .95;
+      color: white;
+      text-transform: uppercase;
+    }
+
+    .progetti-hero h1 span {
+      color: #38aefb;
+    }
+
+    .progetti-hero p {
+      color: white;
+      font-size: 20px;
+      margin-top: 20px;
+    }
+
+    /* DESCRIZIONE */
+
+    .progetti-intro {
+      background: #02287d;
+      padding: 30px 7% 35px;
+      border-bottom: 4px solid #38aefb;
+      margin: 0;
+    }
+
+    .progetti-intro p {
+      max-width: 1500px;
+      margin: 0 auto;
+      color: white;
+      font-family: 'Antonio', sans-serif;
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: center;
+    }
+
+    /* SEZIONE PROGETTI */
+
+    .progetti-contenuto {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 35px 7% 80px;
+    }
+
+    .progetti-sezione-titolo {
+      font-family: 'Antonio', sans-serif;
+      font-size: 38px;
+      color: white;
+      text-transform: uppercase;
+      margin: 0 0 25px;
+      padding: 0;
+      border: none;
+    }
+
+    .progetti-griglia {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .progetto-card {
+      background: white;
+      border: none;
+      border-bottom: 6px solid #38aefb;
+      padding: 0;
+      box-shadow: 0 5px 18px rgba(0,0,0,.10);
+      text-align: left;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform .25s, box-shadow .25s;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .progetto-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 9px 24px rgba(0,0,0,.18);
+    }
+
+    .progetto-card:focus-visible {
+      outline: 3px solid #38aefb;
+      outline-offset: 4px;
+    }
+
+    .progetto-card img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+
+    .progetto-card-senza-immagine {
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #eaf2fc;
+      color: #02287d;
+      font-family: 'Antonio', sans-serif;
+      font-size: 24px;
+      text-transform: uppercase;
+    }
+
+    .progetto-card-contenuto {
+      padding: 23px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .progetto-stato {
+      color: #168bd5;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .progetto-card h3 {
+      font-family: 'Antonio', sans-serif;
+      font-size: 27px;
+      color: #02287d;
+      text-transform: uppercase;
+      margin: 15px 0;
+    }
+
+    .progetto-card p {
+      font-size: 17px;
+      line-height: 1.5;
+      color: #222;
+    }
+
+    .progetto-data {
+      margin-top: auto;
+      padding-top: 18px;
+      color: #168bd5 !important;
+      font-weight: bold;
+    }
+
+    .progetto-apri {
+      margin-top: 18px;
+      color: #02287d;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .progetti-vuoti {
+      grid-column: 1 / -1;
+      padding: 35px;
+      background: #f0f6fc;
+      border-left: 6px solid #38aefb;
+      text-align: center;
+    }
+
+    .progetti-vuoti h3 {
+      color: #02287d;
+      font-family: 'Antonio', sans-serif;
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .progetti-vuoti p {
+      font-size: 18px;
+      color: #222;
+    }
+
+    /* DETTAGLIO PROGETTO */
+
+    .progetto-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 10, 35, .88);
+      padding: 25px;
+      overflow-y: auto;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .progetto-modal.aperto {
+      display: flex;
+    }
+
+    .progetto-modal-contenuto {
+      position: relative;
+      width: 100%;
+      max-width: 950px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: white;
+      border-bottom: 6px solid #38aefb;
+      box-shadow: 0 15px 50px rgba(0,0,0,.35);
+    }
+
+    .progetto-modal-chiudi {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 5;
+      width: 43px;
+      height: 43px;
+      border: none;
+      border-radius: 50%;
+      background: #02287d;
+      color: white;
+      font-size: 27px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .progetto-modal-chiudi:hover {
+      background: #168bd5;
+    }
+
+    /* GALLERIA */
+
+    .progetto-galleria {
+      position: relative;
+      width: 100%;
+      background: #07162f;
+      overflow: hidden;
+    }
+
+    .progetto-galleria-traccia {
+      display: flex;
+      width: 100%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .progetto-galleria-traccia::-webkit-scrollbar {
+      display: none;
+    }
+
+    .progetto-galleria-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: min(60vh, 550px);
+      scroll-snap-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #07162f;
+    }
+
+    .progetto-galleria-slide img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .progetto-galleria-freccia {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      width: 43px;
+      height: 43px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(2, 40, 125, .85);
+      color: white;
+      font-size: 27px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .progetto-galleria-freccia:hover {
+      background: #168bd5;
+    }
+
+    .progetto-galleria-precedente {
+      left: 12px;
+    }
+
+    .progetto-galleria-successiva {
+      right: 12px;
+    }
+
+    .progetto-galleria-indicatori {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px;
+      background: #07162f;
+    }
+
+    .progetto-galleria-pallino {
+      width: 9px;
+      height: 9px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background: #71819a;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .progetto-galleria-pallino.attivo {
+      width: 24px;
+      border-radius: 10px;
+      background: #38aefb;
+    }
+
+    .progetto-galleria-contatore {
+      position: absolute;
+      right: 15px;
+      bottom: 55px;
+      z-index: 2;
+      padding: 6px 11px;
+      background: rgba(0,0,0,.65);
+      color: white;
+      font-size: 13px;
+      border-radius: 20px;
+    }
+
+    /* TESTO DETTAGLIO */
+
+    .progetto-modal-testo {
+      padding: 30px;
+    }
+
+    .progetto-modal-testo .progetto-stato {
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .progetto-modal-testo h2 {
+      font-family: 'Antonio', sans-serif;
+      font-size: clamp(32px, 5vw, 48px);
+      color: #02287d;
+      text-transform: uppercase;
+      margin: 0 0 20px;
+      line-height: 1.05;
+    }
+
+    .progetto-modal-descrizione {
+      color: #222;
+      font-size: 18px;
+      line-height: 1.75;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .progetto-modal-data {
+      margin-top: 22px;
+      color: #168bd5;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    /* TORNA HOME */
+
+    .torna-home {
+      display: inline-block;
+      margin-top: 45px;
+      padding: 14px 25px;
+      background: #02287d;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      border-bottom: 4px solid #38aefb;
+      transition: .2s;
+    }
+
+    .torna-home:hover {
+      background: #38aefb;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 850px) {
+      .progetti-griglia {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 750px) {
+      .progetti-indietro {
+        padding: 18px 6% 0;
+      }
+
+      .progetti-griglia {
+        grid-template-columns: 1fr;
+      }
+
+      .progetti-hero {
+        padding: 45px 6%;
+      }
+
+      .progetti-intro {
+        padding: 25px 6% 30px;
+      }
+
+      .progetti-intro p {
+        font-size: 25px;
+      }
+
+      .progetti-contenuto {
+        padding: 30px 18px 60px;
+      }
+
+      .progetto-modal {
+        padding: 10px;
+      }
+
+      .progetto-modal-contenuto {
+        max-height: 95vh;
+      }
+
+      .progetto-galleria-slide {
+        height: 42vh;
+      }
+
+      .progetto-modal-testo {
+        padding: 23px 20px;
+      }
+
+      .progetto-modal-descrizione {
+        font-size: 16px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .progetto-galleria-freccia {
+        width: 36px;
+        height: 36px;
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER GRANSI BLU: SOLO LOGO -->
+
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <img src="images/logo.png" alt="Gransi Blu">
+    </a>
+  </header>
+
+  <!-- PULSANTE INDIETRO -->
+
+  <div class="progetti-indietro">
+    <a href="index.html" class="torna">
+      ← INDIETRO
+    </a>
+  </div>
+
+  <main>
+
+    <section class="progetti-hero">
+      <h1>PROGETTI <span>FUTURI</span></h1>
+      <p>IL FUTURO DEI GRANSI BLU SI COSTRUISCE INSIEME</p>
+    </section>
+
+    <section class="progetti-intro">
+      <p>
+        I Gransi Blu non sono soltanto una squadra di calcio.
+        Vogliamo crescere, migliorare e realizzare nuove iniziative
+        dentro e fuori dal campo, continuando a costruire la nostra storia.
+        Il futuro dei Gransi Blu si costruisce insieme.
+      </p>
+    </section>
+
+    <section class="progetti-contenuto">
+
+      <h2 class="progetti-sezione-titolo">I NOSTRI PROGETTI</h2>
+
+      <div class="progetti-griglia" id="progetti-griglia">
+        <div class="progetti-vuoti">
+          <h3>CARICAMENTO...</h3>
+          <p>Stiamo recuperando i progetti dei Gransi Blu.</p>
+        </div>
+      </div>
+
+      <a href="index.html" class="torna-home">← TORNA ALLA HOME</a>
+
+    </section>
+
+  </main>
+
+  <!-- FINESTRA DETTAGLIO PROGETTO -->
+
+  <div class="progetto-modal" id="progetto-modal" aria-hidden="true">
+
+    <div class="progetto-modal-contenuto" role="dialog" aria-modal="true" aria-labelledby="modal-titolo">
+
+      <button
+        type="button"
+        class="progetto-modal-chiudi"
+        id="chiudi-progetto"
+        aria-label="Chiudi"
+      >×</button>
+
+      <div id="modal-galleria"></div>
+
+      <div class="progetto-modal-testo">
+
+        <span class="progetto-stato" id="modal-stato"></span>
+
+        <h2 id="modal-titolo"></h2>
+
+        <p class="progetto-modal-descrizione" id="modal-descrizione"></p>
+
+        <p class="progetto-modal-data" id="modal-data"></p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <footer>
+    © 2026 GRANSI BLU · SITO UFFICIALE
+  </footer>
+
+  <script src="js/app.js"></script>
+
+  <script type="module">
+
+    import { supabase } from './js/supabase.js';
+
+    const TABLE = 'gb_future_projects';
+    const PHOTO_TABLE = 'gb_future_project_photos';
+    const BUCKET = 'editorial-images';
+
+    const container = document.getElementById('progetti-griglia');
+
+    const modal = document.getElementById('progetto-modal');
+    const modalGalleria = document.getElementById('modal-galleria');
+    const modalStato = document.getElementById('modal-stato');
+    const modalTitolo = document.getElementById('modal-titolo');
+    const modalDescrizione = document.getElementById('modal-descrizione');
+    const modalData = document.getElementById('modal-data');
+    const chiudiModal = document.getElementById('chiudi-progetto');
+
+    let ultimoFocus = null;
+
+    function formattaData(data) {
+      if (!data) return '';
+
+      const parti = data.split('-');
+
+      if (parti.length !== 3) return data;
+
+      return `${parti[2]}/${parti[1]}/${parti[0]}`;
+    }
+
+    function urlImmagine(percorso) {
+      if (!percorso) return null;
+
+      const { data } = supabase.storage
+        .from(BUCKET)
+        .getPublicUrl(percorso);
+
+      return data.publicUrl;
+    }
+
+    function mostraMessaggio(titolo, testo) {
+      container.innerHTML = '';
+
+      const box = document.createElement('div');
+      box.className = 'progetti-vuoti';
+
+      const h3 = document.createElement('h3');
+      h3.textContent = titolo;
+
+      const p = document.createElement('p');
+      p.textContent = testo;
+
+      box.append(h3, p);
+      container.appendChild(box);
+    }
+
+    function creaGalleria(foto) {
+
+      modalGalleria.innerHTML = '';
+
+      if (!foto || foto.length === 0) return;
+
+      const galleria = document.createElement('div');
+      galleria.className = 'progetto-galleria';
+
+      const traccia = document.createElement('div');
+      traccia.className = 'progetto-galleria-traccia';
+
+      const indicatori = document.createElement('div');
+      indicatori.className = 'progetto-galleria-indicatori';
+
+      const contatore = document.createElement('div');
+      contatore.className = 'progetto-galleria-contatore';
+
+      const pallini = [];
+
+      foto.forEach((elemento, indice) => {
+
+        const slide = document.createElement('div');
+        slide.className = 'progetto-galleria-slide';
+
+        const img = document.createElement('img');
+        img.src = urlImmagine(elemento.path);
+        img.alt = elemento.name || 'Foto progetto Gransi Blu';
+        img.loading = indice === 0 ? 'eager' : 'lazy';
+
+        slide.appendChild(img);
+        traccia.appendChild(slide);
+
+        const pallino = document.createElement('button');
+        pallino.type = 'button';
+        pallino.className = 'progetto-galleria-pallino';
+        pallino.setAttribute('aria-label', 'Vai alla foto ' + (indice + 1));
+
+        pallino.addEventListener('click', () => {
+          traccia.scrollTo({
+            left: slide.offsetLeft,
+            behavior: 'smooth'
+          });
+        });
+
+        indicatori.appendChild(pallino);
+        pallini.push(pallino);
+
+      });
+
+      function aggiornaIndicatori() {
+
+        const larghezza = traccia.clientWidth;
+        if (!larghezza) return;
+
+        const indice = Math.max(
+          0,
+          Math.min(foto.length - 1, Math.round(traccia.scrollLeft / larghezza))
+        );
+
+        pallini.forEach((pallino, i) => {
+          pallino.classList.toggle('attivo', i === indice);
+        });
+
+        contatore.textContent = (indice + 1) + ' / ' + foto.length;
+      }
+
+      traccia.addEventListener('scroll', aggiornaIndicatori, { passive: true });
+
+      galleria.appendChild(traccia);
+
+      if (foto.length > 1) {
+
+        const precedente = document.createElement('button');
+        precedente.type = 'button';
+        precedente.className = 'progetto-galleria-freccia progetto-galleria-precedente';
+        precedente.textContent = '‹';
+        precedente.setAttribute('aria-label', 'Foto precedente');
+
+        precedente.addEventListener('click', () => {
+          traccia.scrollBy({
+            left: -traccia.clientWidth,
+            behavior: 'smooth'
+          });
+        });
+
+        const successiva = document.createElement('button');
+        successiva.type = 'button';
+        successiva.className = 'progetto-galleria-freccia progetto-galleria-successiva';
+        successiva.textContent = '›';
+        successiva.setAttribute('aria-label', 'Foto successiva');
+
+        successiva.addEventListener('click', () => {
+          traccia.scrollBy({
+            left: traccia.clientWidth,
+            behavior: 'smooth'
+          });
+        });
+
+        galleria.append(precedente, successiva, contatore);
+        modalGalleria.appendChild(galleria);
+        modalGalleria.appendChild(indicatori);
+
+      } else {
+        modalGalleria.appendChild(galleria);
+      }
+
+      requestAnimationFrame(aggiornaIndicatori);
+    }
+
+    function apriProgetto(progetto) {
+
+      ultimoFocus = document.activeElement;
+
+      const foto = [];
+
+      // La galleria del dettaglio usa sempre la fotografia originale.
+
+      if (progetto.image_path) {
+        foto.push({
+          path: progetto.image_path,
+          name: progetto.title || 'Copertina progetto'
+        });
+      }
+
+      (progetto.foto || []).forEach(elemento => {
+        if (elemento.storage_path) {
+          foto.push({
+            path: elemento.storage_path,
+            name: elemento.file_name || progetto.title
+          });
+        }
+      });
+
+      creaGalleria(foto);
+
+      modalStato.textContent = progetto.status || 'PROGETTO GRANSI BLU';
+      modalTitolo.textContent = progetto.title || 'Progetto senza titolo';
+      modalDescrizione.textContent = progetto.description || '';
+
+      modalData.textContent = progetto.target_date
+        ? 'DATA PREVISTA: ' + formattaData(progetto.target_date)
+        : '';
+
+      modal.classList.add('aperto');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+
+      chiudiModal.focus();
+    }
+
+    function chiudiProgetto() {
+      modal.classList.remove('aperto');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+
+      if (ultimoFocus && typeof ultimoFocus.focus === 'function') {
+        ultimoFocus.focus();
+      }
+    }
+
+    chiudiModal.addEventListener('click', chiudiProgetto);
+
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) {
+        chiudiProgetto();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+
+      if (!modal.classList.contains('aperto')) return;
+
+      if (event.key === 'Escape') {
+        chiudiProgetto();
+      }
+
+    });
+
+    function creaCard(progetto) {
+
+      const card = document.createElement('article');
+      card.className = 'progetto-card';
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', 'Apri progetto: ' + (progetto.title || ''));
+
+      // La copertina della card usa il ritaglio 16:9.
+      // Se il ritaglio non esiste, usa l'immagine originale.
+
+      const percorsoCopertina = progetto.image_thumb_path || progetto.image_path;
+
+      if (percorsoCopertina) {
+
+        const image = document.createElement('img');
+        image.src = urlImmagine(percorsoCopertina);
+        image.alt = progetto.title || 'Progetto Gransi Blu';
+        image.loading = 'lazy';
+
+        card.appendChild(image);
+
+      } else {
+
+        const senzaImmagine = document.createElement('div');
+        senzaImmagine.className = 'progetto-card-senza-immagine';
+        senzaImmagine.textContent = 'GRANSI BLU';
+
+        card.appendChild(senzaImmagine);
+      }
+
+      const content = document.createElement('div');
+      content.className = 'progetto-card-contenuto';
+
+      const status = document.createElement('span');
+      status.className = 'progetto-stato';
+      status.textContent = progetto.status || 'PROGETTO GRANSI BLU';
+
+      const title = document.createElement('h3');
+      title.textContent = progetto.title || 'Progetto senza titolo';
+
+      const description = document.createElement('p');
+      description.textContent = progetto.description || '';
+
+      content.append(status, title, description);
+
+      if (progetto.target_date) {
+
+        const date = document.createElement('p');
+        date.className = 'progetto-data';
+        date.textContent = 'DATA PREVISTA: ' + formattaData(progetto.target_date);
+
+        content.appendChild(date);
+      }
+
+      const apri = document.createElement('span');
+      apri.className = 'progetto-apri';
+      apri.textContent = 'SCOPRI IL PROGETTO →';
+
+      content.appendChild(apri);
+
+      card.appendChild(content);
+
+      card.addEventListener('click', () => {
+        apriProgetto(progetto);
+      });
+
+      card.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          apriProgetto(progetto);
+        }
+      });
+
+      return card;
+    }
+
+    async function caricaProgetti() {
+
+      const { data: projects, error } = await supabase
+        .from(TABLE)
+        .select('id, title, description, status, target_date, image_path, image_thumb_path, published, sort_order, created_at')
+        .eq('published', true)
+        .order('sort_order', { ascending: true })
+        .order('created_at', { ascending: false });
+
+      if (error) {
+
+        console.error('Errore caricamento progetti:', error);
+
+        mostraMessaggio(
+          'ERRORE DI CARICAMENTO',
+          'Non è stato possibile recuperare i progetti. Riprova più tardi.'
+        );
+
+        return;
+      }
+
+      container.innerHTML = '';
+
+      if (!projects || projects.length === 0) {
+
+        mostraMessaggio(
+          'PROGETTI IN ARRIVO',
+          'Stiamo lavorando a nuove iniziative per il futuro dei Gransi Blu. Presto troverai qui tutti i nostri progetti!'
+        );
+
+        return;
+      }
+
+      // Recupera tutte le foto aggiuntive dei progetti pubblicati.
+
+      const idsProgetti = projects.map(progetto => progetto.id);
+
+      const { data: foto, error: erroreFoto } = await supabase
+        .from(PHOTO_TABLE)
+        .select('id, project_id, storage_path, file_name, sort_order')
+        .in('project_id', idsProgetti)
+        .order('sort_order', { ascending: true });
+
+      if (erroreFoto) {
+        console.error('Errore caricamento foto aggiuntive:', erroreFoto);
+      }
+
+      const fotoPerProgetto = {};
+
+      (foto || []).forEach(elemento => {
+        if (!fotoPerProgetto[elemento.project_id]) {
+          fotoPerProgetto[elemento.project_id] = [];
+        }
+
+        fotoPerProgetto[elemento.project_id].push(elemento);
+      });
+
+      projects.forEach(progetto => {
+
+        progetto.foto = fotoPerProgetto[progetto.id] || [];
+
+        const card = creaCard(progetto);
+        container.appendChild(card);
+
+      });
+
+    }
+
+    caricaProgetti();
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,606 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#02287d">
+  <title>Gransi Blu | Statistiche</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .statistiche-navigazione {
+      padding: 18px 7% 0;
+      background: transparent;
+    }
+
+    .statistiche-navigazione .torna {
+      display: inline-block;
+      color: #38aefb;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 700;
+      transition: color .25s ease;
+    }
+
+    .statistiche-navigazione .torna:hover {
+      color: white;
+    }
+
+    .statistiche-container {
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 45px 7% 75px;
+    }
+
+    /* TITOLO PRINCIPALE */
+    .statistiche-intro {
+      text-align: left;
+      margin: 25px 0 65px;
+    }
+
+    .statistiche-intro h1 {
+      margin: 0;
+      font-family: 'Antonio', sans-serif;
+      font-style: italic;
+      font-size: clamp(75px, 10vw, 150px);
+      font-weight: 700;
+      line-height: .86;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .statistiche-intro h1 span {
+      display: block;
+      color: #38aefb;
+    }
+
+    .statistiche-intro p {
+      font-family: 'Antonio', sans-serif;
+      font-size: clamp(19px, 2vw, 30px);
+      font-style: italic;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #38aefb;
+      margin-top: 18px;
+    }
+
+    .statistiche-ticker {
+      background: #38aefb;
+      color: #02287d;
+      text-align: center;
+      padding: 13px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin-bottom: 35px;
+    }
+
+    .blocco-statistiche {
+      margin-bottom: 50px;
+    }
+
+    .titulo-sezione {
+      font-size: 34px;
+      color: #38aefb;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .riepilogo-generale {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-bottom: 45px;
+    }
+
+    .riepilogo-card {
+      background: white;
+      color: #02287d;
+      text-align: center;
+      padding: 22px 12px;
+      border-bottom: 6px solid #38aefb;
+    }
+
+    .riepilogo-card strong {
+      display: block;
+      font-size: 43px;
+      line-height: 1;
+    }
+
+    .riepilogo-card span {
+      display: block;
+      font-size: 17px;
+      margin-top: 8px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .riepilogo-card.vittorie {
+      border-bottom-color: #21a366;
+    }
+
+    .riepilogo-card.sconfitte {
+      border-bottom-color: #e34b4b;
+    }
+
+    .riepilogo-card.pareggi {
+      border-bottom-color: #e5a82c;
+    }
+
+    .classifica {
+      margin-bottom: 38px;
+    }
+
+    .classifica h2 {
+      font-size: 30px;
+      color: #38aefb;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .tabella-wrapper {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .tabella-statistiche {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      color: #02287d;
+    }
+
+    .tabella-statistiche th {
+      background: #38aefb;
+      color: #02287d;
+      padding: 13px 10px;
+      text-align: left;
+      font-size: 17px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .tabella-statistiche td {
+      padding: 13px 10px;
+      border-bottom: 1px solid #d5e8f5;
+      font-size: 18px;
+    }
+
+    .tabella-statistiche tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tabella-statistiche .posizione {
+      width: 55px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .tabella-statistiche .numero {
+      font-weight: 700;
+      text-align: center;
+      width: 85px;
+      white-space: nowrap;
+    }
+
+    .nome-statistica {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .primo-posto {
+      color: #c28b13;
+    }
+
+    .stato-caricamento,
+    .errore-statistiche {
+      text-align: center;
+      padding: 30px 15px;
+      font-size: 20px;
+      border: 1px solid rgba(255,255,255,.3);
+    }
+
+    .nota-statistiche {
+      font-size: 14px;
+      opacity: .8;
+      margin-top: 12px;
+    }
+
+    .differenza-positiva {
+      color: #16834d;
+    }
+
+    .differenza-negativa {
+      color: #d33c3c;
+    }
+
+    .differenza-neutra {
+      color: #02287d;
+    }
+
+    @media (max-width: 650px) {
+      .statistiche-navigazione {
+        padding: 16px 5% 0;
+      }
+
+      .statistiche-container {
+        padding: 35px 5% 55px;
+      }
+
+      .statistiche-intro {
+        margin: 25px 0 45px;
+      }
+
+      .statistiche-intro h1 {
+        font-size: clamp(65px, 17vw, 105px);
+      }
+
+      .statistiche-intro p {
+        font-size: 17px;
+        letter-spacing: 2px;
+      }
+
+      .riepilogo-generale {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .riepilogo-card strong {
+        font-size: 35px;
+      }
+
+      .titulo-sezione {
+        font-size: 28px;
+      }
+
+      .classifica h2 {
+        font-size: 25px;
+      }
+
+      .tabella-statistiche th,
+      .tabella-statistiche td {
+        padding: 11px 7px;
+        font-size: 15px;
+      }
+
+      .tabella-statistiche .posizione {
+        width: 35px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <img src="images/logo.png" alt="Gransi Blu">
+    </a>
+  </header>
+
+  <div class="statistiche-navigazione">
+    <a href="index.html" class="torna">← INDIETRO</a>
+  </div>
+
+  <main class="statistiche-container">
+
+    <section class="statistiche-intro">
+      <h1>
+        LE
+        <span>STATISTICHE</span>
+      </h1>
+      <p>VENEZIA LEAGUE · 2026/2027</p>
+    </section>
+
+    <div class="statistiche-ticker">
+      I NUMERI NON MENTONO · GRANSI BLU
+    </div>
+
+    <section class="blocco-statistiche">
+      <h2 class="titulo-sezione">📊 RENDIMENTO SQUADRA</h2>
+
+      <div id="riepilogo-generale" class="riepilogo-generale">
+        <div class="stato-caricamento">Caricamento statistiche...</div>
+      </div>
+    </section>
+
+    <section class="blocco-statistiche">
+      <h2 class="titulo-sezione">🏆 CLASSIFICHE INDIVIDUALI</h2>
+
+      <div id="classifiche">
+        <div class="stato-caricamento">
+          Stiamo preparando le classifiche...
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    GRANSI BLU
+  </footer>
+
+  <script type="module">
+    import { supabase } from './js/supabase.js';
+
+    const riepilogo = document.getElementById('riepilogo-generale');
+    const classifiche = document.getElementById('classifiche');
+
+    function escapeHTML(valore) {
+      return String(valore ?? '').replace(/[&<>"']/g, carattere => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      })[carattere]);
+    }
+
+    function numero(valore) {
+      return Number(valore) || 0;
+    }
+
+    function creaCard(valore, etichetta, classe = '') {
+      return `
+        <div class="riepilogo-card ${classe}">
+          <strong>${valore}</strong>
+          <span>${etichetta}</span>
+        </div>
+      `;
+    }
+
+    function creaClassifica(titolo, icona, campo, unita, decimali = 0) {
+      const ordinati = [...statisticheGlobali].sort((a, b) => {
+        return b[campo] - a[campo] ||
+          a.last_name.localeCompare(b.last_name, 'it');
+      });
+
+      const conValore = ordinati.filter(g => g[campo] > 0);
+
+      if (conValore.length === 0) {
+        return `
+          <section class="classifica">
+            <h2>${icona} ${titolo}</h2>
+            <div class="stato-caricamento">
+              Nessun dato disponibile.
+            </div>
+          </section>
+        `;
+      }
+
+      return `
+        <section class="classifica">
+          <h2>${icona} ${titolo}</h2>
+
+          <div class="tabella-wrapper">
+            <table class="tabella-statistiche">
+              <thead>
+                <tr>
+                  <th class="posizione">#</th>
+                  <th>Giocatore</th>
+                  <th class="numero">${unita}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${conValore.map((g, indice) => `
+                  <tr>
+                    <td class="posizione ${indice === 0 ? 'primo-posto' : ''}">
+                      ${indice + 1}
+                    </td>
+                    <td class="nome-statistica">
+                      ${escapeHTML(g.nome)}
+                    </td>
+                    <td class="numero">
+                      ${Number(g[campo]).toFixed(decimali)}
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
+    let statisticheGlobali = [];
+
+    async function caricaStatistiche() {
+      try {
+        // 1. Recupera i giocatori attivi
+        const { data: giocatori, error: erroreGiocatori } =
+          await supabase
+            .from('players')
+            .select('id, shirt_number, first_name, last_name, role')
+            .eq('active', true);
+
+        if (erroreGiocatori) throw erroreGiocatori;
+
+        // 2. Recupera tutte le partite terminate
+        const { data: partite, error: errorePartite } =
+          await supabase
+            .from('matches')
+            .select('id, home_score, away_score')
+            .eq('status', 'terminata');
+
+        if (errorePartite) throw errorePartite;
+
+        const partiteTerminate = partite || [];
+        const idPartite = partiteTerminate.map(p => p.id);
+
+        // 3. Calcola rendimento squadra
+        let vittorie = 0;
+        let pareggi = 0;
+        let sconfitte = 0;
+        let golFatti = 0;
+        let golSubiti = 0;
+        let cleanSheet = 0;
+
+        partiteTerminate.forEach(p => {
+          const fatti = numero(p.home_score);
+          const subiti = numero(p.away_score);
+
+          golFatti += fatti;
+          golSubiti += subiti;
+
+          if (fatti > subiti) vittorie++;
+          else if (fatti === subiti) pareggi++;
+          else sconfitte++;
+
+          if (subiti === 0) cleanSheet++;
+        });
+
+        const differenzaReti = golFatti - golSubiti;
+
+        // 4. Inizializza statistiche giocatori
+        statisticheGlobali = (giocatori || []).map(g => ({
+          ...g,
+          nome: `${g.first_name || ''} ${g.last_name || ''}`.trim(),
+          gol: 0,
+          assist: 0,
+          presenze: 0,
+          minuti: 0,
+          mvp: 0,
+          sommaVoti: 0,
+          numeroVoti: 0,
+          mediaVoto: 0,
+          ammonizioni: 0,
+          espulsioni: 0
+        }));
+
+        if (idPartite.length > 0) {
+
+          // 5. Recupera eventi delle partite
+          const { data: eventi, error: erroreEventi } =
+            await supabase
+              .from('match_events')
+              .select('player_id, event_type, team_side')
+              .in('match_id', idPartite);
+
+          if (erroreEventi) throw erroreEventi;
+
+          // 6. Recupera partecipazioni, voti, MVP e minuti
+          const { data: partecipazioni, error: errorePartecipazioni } =
+            await supabase
+              .from('match_players')
+              .select('player_id, minutes_played, is_mvp, rating')
+              .in('match_id', idPartite)
+              .eq('called_up', true);
+
+          if (errorePartecipazioni) throw errorePartecipazioni;
+
+          // 7. Calcola statistiche individuali
+          statisticheGlobali.forEach(g => {
+
+            const eventiGiocatore = (eventi || []).filter(
+              e => e.player_id === g.id
+            );
+
+            // Gol segnati dai Gransi Blu
+            g.gol = eventiGiocatore.filter(
+              e => e.event_type === 'goal' &&
+                   e.team_side === 'gransi_blu'
+            ).length;
+
+            // Assist realizzati dai Gransi Blu
+            g.assist = eventiGiocatore.filter(
+              e => e.event_type === 'assist' &&
+                   e.team_side === 'gransi_blu'
+            ).length;
+
+            // Ammonizioni ed espulsioni
+            g.ammonizioni = eventiGiocatore.filter(e => {
+              const tipo = String(e.event_type || '').toLowerCase();
+              return tipo.includes('yellow') ||
+                     tipo.includes('ammon') ||
+                     tipo === 'cartellino_giallo';
+            }).length;
+
+            g.espulsioni = eventiGiocatore.filter(e => {
+              const tipo = String(e.event_type || '').toLowerCase();
+              return tipo.includes('red') ||
+                     tipo.includes('espuls') ||
+                     tipo === 'cartellino_rosso';
+            }).length;
+
+            const partecipazioniGiocatore = (partecipazioni || []).filter(
+              p => p.player_id === g.id
+            );
+
+            // Presenze
+            const presenzeEffettive = partecipazioniGiocatore.filter(
+              p => numero(p.minutes_played) > 0
+            );
+
+            g.presenze = presenzeEffettive.length;
+
+            // Minuti giocati
+            g.minuti = presenzeEffettive.reduce(
+              (totale, p) => totale + numero(p.minutes_played),
+              0
+            );
+
+            // MVP
+            g.mvp = partecipazioniGiocatore.filter(
+              p => p.is_mvp === true
+            ).length;
+
+            // Media voti
+            const voti = partecipazioniGiocatore
+              .map(p => Number(p.rating))
+              .filter(v => Number.isFinite(v) && v > 0);
+
+            g.numeroVoti = voti.length;
+            g.sommaVoti = voti.reduce((totale, v) => totale + v, 0);
+            g.mediaVoto = voti.length > 0
+              ? g.sommaVoti / voti.length
+              : 0;
+          });
+        }
+
+        // 8. Riepilogo squadra
+        riepilogo.innerHTML =
+          creaCard(partiteTerminate.length, 'Partite giocate') +
+          creaCard(vittorie, 'Vittorie', 'vittorie') +
+          creaCard(pareggi, 'Pareggi', 'pareggi') +
+          creaCard(sconfitte, 'Sconfitte', 'sconfitte') +
+          creaCard(golFatti, 'Gol fatti') +
+          creaCard(golSubiti, 'Gol subiti') +
+          creaCard(
+            `<span class="${differenzaReti > 0 ? 'differenza-positiva' : differenzaReti < 0 ? 'differenza-negativa' : 'differenza-neutra'}">${differenzaReti > 0 ? '+' : ''}${differenzaReti}</span>`,
+            'Differenza reti'
+          ) +
+          creaCard(cleanSheet, 'Clean sheet') +
+          creaCard(statisticheGlobali.length, 'Giocatori');
+
+        // 9. Classifiche individuali
+        classifiche.innerHTML =
+          creaClassifica('CLASSIFICA MARCATORI', '⚽', 'gol', 'GOL') +
+          creaClassifica('CLASSIFICA ASSIST', '🎯', 'assist', 'ASSIST') +
+          creaClassifica('CLASSIFICA PRESENZE', '👕', 'presenze', 'PRES.') +
+          creaClassifica('CLASSIFICA MVP', '⭐', 'mvp', 'MVP') +
+          creaClassifica('CLASSIFICA MINUTI', '⏱️', 'minuti', 'MIN.') +
+          creaClassifica('MIGLIOR MEDIA VOTO', '📈', 'mediaVoto', 'MEDIA', 2) +
+          creaClassifica('CARTELLINI GIALLI', '🟨', 'ammonizioni', 'GIALLO') +
+          creaClassifica('CARTELLINI ROSSI', '🟥', 'espulsioni', 'ROSSO');
+
+      } catch (errore) {
+        console.error('Errore statistiche:', errore);
+
+        riepilogo.innerHTML = `
+          <div class="errore-statistiche">
+            Errore nel caricamento delle statistiche.
+            <br>
+            Controlla la console del browser per maggiori dettagli.
+          </div>
+        `;
+
+        classifiche.innerHTML = '';
+      }
+    }
+
+    caricaStatistiche();
+  </script>
+
+</body>
+</html>

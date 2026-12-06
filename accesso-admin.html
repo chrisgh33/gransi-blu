@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#02287d">
+  <title>Gransi Blu | Area Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .login-container {
+      max-width: 430px;
+      margin: 70px auto;
+      padding: 25px;
+      color: white;
+    }
+
+    .login-container h1 {
+      color: #38aefb;
+      font-family: 'Antonio', sans-serif;
+      font-style: italic;
+      text-align: center;
+      font-size: 42px;
+    }
+
+    .login-container p {
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    .login-container label {
+      display: block;
+      margin: 30px 0 9px;
+      color: #38aefb;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    .login-container input {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 15px;
+      padding-right: 75px;
+      border: 2px solid #38aefb;
+      background: white;
+      color: #02287d;
+      font-size: 17px;
+      outline: none;
+    }
+
+    .login-container input:focus {
+      border-color: white;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: #02287d;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .login-container button[type="submit"] {
+      width: 100%;
+      margin-top: 25px;
+      padding: 15px;
+      border: none;
+      background: #38aefb;
+      color: white;
+      font-family: 'Antonio', sans-serif;
+      font-size: 23px;
+      font-style: italic;
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .login-container button[type="submit"]:hover {
+      background: white;
+      color: #02287d;
+    }
+
+    .login-container button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    #messaggio {
+      margin-top: 20px;
+      color: white;
+      text-align: center;
+      min-height: 22px;
+      font-size: 14px;
+    }
+
+    .login-back {
+      display: block;
+      margin-top: 30px;
+      text-align: center;
+      color: rgba(255,255,255,.65);
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    .login-back:hover {
+      color: #38aefb;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="index.html">HOME</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="login-container">
+
+    <h1>AREA ADMIN</h1>
+
+    <p>GRANSI BLU · ACCESSO RISERVATO</p>
+
+    <form id="login-form">
+
+      <label for="password">CODICE DI ACCESSO</label>
+
+      <div class="password-wrapper">
+        <input
+          type="password"
+          id="password"
+          placeholder="Inserisci il codice"
+          autocomplete="current-password"
+          required
+        >
+
+        <button
+          type="button"
+          class="toggle-password"
+          id="toggle-password"
+        >
+          MOSTRA
+        </button>
+      </div>
+
+      <button type="submit" id="login-button">
+        ENTRA NELL'AREA ADMIN
+      </button>
+
+    </form>
+
+    <div id="messaggio" role="status" aria-live="polite"></div>
+
+    <a href="index.html" class="login-back">
+      ← TORNA AL SITO
+    </a>
+
+  </main>
+
+  <script type="module" src="js/admin.js"></script>
+
+</body>
+</html>
