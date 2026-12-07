@@ -38,29 +38,33 @@
     .messaggio{display:none;margin-top:20px;padding:15px;color:white;border:1px solid #38aefb;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
     .messaggio.visibile{display:block}
     .messaggio.errore{border-color:#ff7777}
-    .lista-foto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:25px}
-    .foto-card{position:relative;overflow:hidden;background:rgba(0,0,0,.28);border:1px solid rgba(56,174,251,.4)}
-    .foto-card.selezionata{border:2px solid #38aefb;box-shadow:0 0 12px rgba(56,174,251,.3)}
-    .foto-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#111}
-    .seleziona-foto{display:flex;align-items:center;gap:9px;padding:12px 15px;color:white;background:rgba(56,174,251,.10);border-bottom:1px solid rgba(56,174,251,.3);font-size:14px;font-weight:bold;cursor:pointer}
-    .seleziona-foto input{width:19px;height:19px;accent-color:#38aefb;cursor:pointer}
+    .lista-foto,.drive-griglia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:25px}
+    .foto-card,.drive-card{position:relative;overflow:hidden;background:rgba(0,0,0,.28);border:1px solid rgba(56,174,251,.4)}
+    .foto-card.selezionata,.drive-card.selezionata{border:2px solid #38aefb;box-shadow:0 0 12px rgba(56,174,251,.3)}
+    .foto-card img,.drive-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#111}
+    .seleziona-foto,.drive-selezione{display:flex;align-items:center;gap:9px;padding:12px 15px;color:white;background:rgba(56,174,251,.1);border-bottom:1px solid rgba(56,174,251,.3);font-size:14px;font-weight:bold;cursor:pointer}
+    .seleziona-foto input,.drive-selezione input{width:19px;height:19px;accent-color:#38aefb;cursor:pointer}
     .foto-dettagli{padding:15px}
     .foto-dettagli h3{color:white;font-family:'Antonio',sans-serif;font-size:21px;overflow-wrap:anywhere}
     .foto-dettagli p{margin-top:5px;color:rgba(255,255,255,.7);font-size:13px}
-    .stato-foto{display:inline-block;margin-top:10px;padding:6px 10px;color:#ffbb55;border:1px solid #ffbb55;font-size:12px;font-weight:bold}
+    .stato-foto,.stato-copertina{display:inline-block;margin-top:10px;padding:6px 10px;font-size:12px;font-weight:bold}
+    .stato-foto{color:#ffbb55;border:1px solid #ffbb55}
     .stato-foto.pubblicata{border-color:#5bd58b;color:#5bd58b}
-    .stato-copertina{display:inline-block;margin-top:8px;margin-left:5px;padding:6px 10px;color:#38aefb;border:1px solid #38aefb;font-size:12px;font-weight:bold}
+    .stato-copertina{margin-left:5px;color:#38aefb;border:1px solid #38aefb}
+    .drive-copertina{display:flex;align-items:center;gap:9px;margin-top:12px;padding:10px;color:#38aefb;background:rgba(56,174,251,.08);border:1px solid rgba(56,174,251,.45);font-size:13px;font-weight:bold;cursor:pointer}
+    .drive-copertina input{width:18px;height:18px;accent-color:#38aefb}
+    .drive-copertina.attiva{background:rgba(56,174,251,.2);border-color:#38aefb}
     .azioni-foto{display:flex;flex-direction:column;gap:8px;margin-top:14px}
     .azioni-foto button{width:100%;padding:10px 7px;border:1px solid #38aefb;background:transparent;color:white;font-family:'Antonio',sans-serif;font-size:15px;font-weight:bold;cursor:pointer}
     .azioni-foto button:hover{background:#38aefb;color:#02287d}
     .azioni-foto .elimina-foto{border-color:#ff7777;color:#ff9999}
     .azioni-foto .elimina-foto:hover{background:#ff7777;color:white}
     .azioni-foto .copertina-foto{border-color:#38aefb;color:#38aefb}
-    .azioni-foto .copertina-foto:hover{color:#02287d}
     .barra-gestione{margin:20px 0;padding:20px;background:rgba(56,174,251,.08);border:1px solid rgba(56,174,251,.4)}
     .barra-gestione h3{margin-bottom:12px;color:white;font-family:'Antonio',sans-serif;font-size:23px}
     .contatore-selezione{margin-bottom:15px;color:#38aefb;font-weight:bold}
-    .azioni-multiple{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .azioni-multiple,.drive-toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .drive-toolbar .pulsante{font-size:16px}
     .lista-vuota{grid-column:1/-1;padding:25px;color:rgba(255,255,255,.75);border:1px dashed rgba(56,174,251,.5);text-align:center}
     .nota{margin-top:20px;padding:18px;color:rgba(255,255,255,.8);background:rgba(56,174,251,.08);border-left:3px solid #38aefb;font-size:14px;line-height:1.6}
     .nota ol{padding-left:22px;margin-top:10px}
@@ -69,15 +73,6 @@
     .progresso-testo{margin-bottom:8px;color:white;font-size:14px}
     .progresso-barra{width:100%;height:12px;overflow:hidden;background:rgba(255,255,255,.15);border:1px solid rgba(56,174,251,.5)}
     .progresso-riempimento{width:0%;height:100%;background:#38aefb;transition:width .2s}
-    .drive-griglia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:25px}
-    .drive-card{overflow:hidden;background:rgba(0,0,0,.28);border:1px solid rgba(56,174,251,.4)}
-    .drive-card.selezionata{border:2px solid #38aefb;box-shadow:0 0 12px rgba(56,174,251,.3)}
-    .drive-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#111}
-    .drive-card .foto-dettagli{overflow-wrap:anywhere}
-    .drive-selezione{display:flex;align-items:center;gap:9px;padding:12px 15px;color:white;background:rgba(56,174,251,.1);font-size:14px;font-weight:bold;cursor:pointer}
-    .drive-selezione input{width:19px;height:19px;accent-color:#38aefb}
-    .drive-toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-    .drive-toolbar .pulsante{font-size:16px}
     .sezione-separatore{margin:30px 0;border:0;border-top:1px solid rgba(56,174,251,.3)}
     @media(max-width:850px){.lista-foto,.drive-griglia{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:600px){
@@ -99,68 +94,46 @@
   <a class="torna-admin" href="admin.html">← TORNA ALLA SALA ADMIN</a>
 
   <main class="gestione-galleria">
-
     <section class="intro-galleria">
       <h1>GESTIONE <span>GALLERIA</span></h1>
       <p>AREA RISERVATA · GRANSI BLU</p>
     </section>
 
-    <!-- IMPORTAZIONE DA GOOGLE DRIVE -->
     <section class="blocco-galleria">
       <h2>IMPORTA DA GOOGLE DRIVE</h2>
-
       <p class="descrizione">
         Incolla il link della cartella Google Drive contenente le fotografie.
-        Potrai vedere le anteprime, scegliere soltanto le foto che vuoi
-        importare e pubblicarle successivamente dalla galleria.
+        Potrai vedere le anteprime, scegliere le foto da importare e indicare
+        direttamente quale dovrà essere la copertina della giornata.
       </p>
 
       <form id="form-drive" class="form-caricamento">
         <div class="campo">
           <label for="drive-giornata">Giornata</label>
-          <input type="number" id="drive-giornata" min="1" max="99"
-            placeholder="Es. 1" required>
+          <input type="number" id="drive-giornata" min="1" max="99" placeholder="Es. 1" required>
         </div>
-
         <div class="campo">
           <label for="drive-link">Link cartella Google Drive</label>
-          <input type="url" id="drive-link"
-            placeholder="https://drive.google.com/drive/folders/..."
-            required>
+          <input type="url" id="drive-link" placeholder="https://drive.google.com/drive/folders/..." required>
         </div>
-
         <div class="campo intero">
-          <button class="pulsante" id="drive-carica" type="submit">
-            CERCA FOTOGRAFIE NELLA CARTELLA
-          </button>
+          <button class="pulsante" id="drive-carica" type="submit">CERCA FOTOGRAFIE NELLA CARTELLA</button>
         </div>
       </form>
 
       <div id="drive-messaggio" class="messaggio"></div>
 
       <div class="drive-toolbar" id="drive-toolbar" style="display:none">
-        <button type="button" class="pulsante secondario" id="drive-seleziona-tutte">
-          SELEZIONA TUTTE
-        </button>
-        <button type="button" class="pulsante secondario" id="drive-deseleziona-tutte">
-          DESELEZIONA TUTTE
-        </button>
-        <button type="button" class="pulsante" id="drive-pubblica" disabled>
-          IMPORTA FOTO SELEZIONATE
-        </button>
+        <button type="button" class="pulsante secondario" id="drive-seleziona-tutte">SELEZIONA TUTTE</button>
+        <button type="button" class="pulsante secondario" id="drive-deseleziona-tutte">DESELEZIONA TUTTE</button>
+        <button type="button" class="pulsante" id="drive-pubblica" disabled>IMPORTA FOTO SELEZIONATE</button>
       </div>
 
-      <div class="contatore-selezione" id="drive-contatore" style="display:none">
-        0 FOTO SELEZIONATE
-      </div>
+      <div class="contatore-selezione" id="drive-contatore" style="display:none">0 FOTO SELEZIONATE</div>
 
       <div class="progresso" id="drive-progresso">
-        <div class="progresso-testo" id="drive-progresso-testo">
-          IMPORTAZIONE...
-        </div>
-        <div class="progresso-barra">
-          <div class="progresso-riempimento" id="drive-progresso-riempimento"></div>
-        </div>
+        <div class="progresso-testo" id="drive-progresso-testo">IMPORTAZIONE...</div>
+        <div class="progresso-barra"><div class="progresso-riempimento" id="drive-progresso-riempimento"></div></div>
       </div>
 
       <div id="drive-anteprime" class="drive-griglia"></div>
@@ -171,101 +144,63 @@
           <li>La cartella Drive deve essere condivisa con «Chiunque abbia il link – Visualizzatore».</li>
           <li>Le foto selezionate vengono copiate nel sito: gli originali su Drive non vengono modificati.</li>
           <li>Le foto importate vengono inizialmente salvate come nascoste.</li>
-          <li>Potrai poi pubblicarle, nasconderle, eliminarle o impostarle come copertina nella sezione sottostante.</li>
+          <li>Puoi scegliere una copertina direttamente tra le anteprime prima dell'importazione.</li>
+          <li>La copertina scelta viene impostata per la giornata e sostituisce quella precedente.</li>
         </ol>
       </div>
     </section>
 
-    <!-- CARICAMENTO DAL COMPUTER -->
     <section class="blocco-galleria">
       <h2>CARICA DAL COMPUTER</h2>
-
-      <p class="descrizione">
-        Puoi continuare anche a selezionare direttamente una cartella
-        dal computer che contiene tutte le fotografie.
-      </p>
+      <p class="descrizione">Puoi continuare anche a selezionare direttamente una cartella dal computer che contiene tutte le fotografie.</p>
 
       <form id="form-caricamento" class="form-caricamento">
         <div class="campo">
           <label for="giornata">Giornata</label>
-          <input type="number" id="giornata" min="1" max="99"
-            placeholder="Es. 1" required>
+          <input type="number" id="giornata" min="1" max="99" placeholder="Es. 1" required>
         </div>
-
         <div class="campo">
           <label for="fotografie">Seleziona cartella con le foto</label>
-          <input type="file" id="fotografie"
-            accept="image/jpeg,image/png,image/webp,image/gif"
-            webkitdirectory directory multiple required>
-
-          <div class="info-selezione" id="info-selezione">
-            NESSUNA CARTELLA SELEZIONATA.
-            Scegli la cartella che contiene le fotografie.
-          </div>
+          <input type="file" id="fotografie" accept="image/jpeg,image/png,image/webp,image/gif" webkitdirectory directory multiple required>
+          <div class="info-selezione" id="info-selezione">NESSUNA CARTELLA SELEZIONATA. Scegli la cartella che contiene le fotografie.</div>
         </div>
-
         <div class="campo intero">
-          <button class="pulsante" id="pulsante-carica" type="submit">
-            + CARICA TUTTA LA CARTELLA
-          </button>
+          <button class="pulsante" id="pulsante-carica" type="submit">+ CARICA TUTTA LA CARTELLA</button>
         </div>
       </form>
 
       <div class="progresso" id="progresso">
         <div class="progresso-testo" id="progresso-testo">CARICAMENTO...</div>
-        <div class="progresso-barra">
-          <div class="progresso-riempimento" id="progresso-riempimento"></div>
-        </div>
+        <div class="progresso-barra"><div class="progresso-riempimento" id="progresso-riempimento"></div></div>
       </div>
-
       <div id="messaggio-caricamento" class="messaggio"></div>
     </section>
 
-    <!-- GESTIONE FOTO GIÀ IMPORTATE -->
     <section class="blocco-galleria">
       <h2>FOTOGRAFIE CARICATE</h2>
-
       <p class="descrizione">
-        Seleziona le foto per pubblicarle, nasconderle o eliminarle
-        tutte insieme. Puoi anche scegliere una copertina per ogni giornata.
+        Seleziona le foto per pubblicarle, nasconderle o eliminarle tutte insieme.
+        Puoi anche scegliere una copertina per ogni giornata.
       </p>
 
       <div class="barra-gestione">
         <h3>GESTIONE GENERALE</h3>
-
-        <div class="contatore-selezione" id="contatore-selezione">
-          0 FOTO SELEZIONATE
-        </div>
-
+        <div class="contatore-selezione" id="contatore-selezione">0 FOTO SELEZIONATE</div>
         <div class="azioni-multiple">
-          <button type="button" class="pulsante secondario" id="seleziona-tutte">
-            SELEZIONA TUTTE
-          </button>
-          <button type="button" class="pulsante secondario" id="deseleziona-tutte">
-            DESELEZIONA TUTTE
-          </button>
-          <button type="button" class="pulsante" id="pubblica-selezionate" disabled>
-            PUBBLICA SELEZIONATE
-          </button>
-          <button type="button" class="pulsante secondario" id="nascondi-selezionate" disabled>
-            NASCONDI SELEZIONATE
-          </button>
-          <button type="button" class="pulsante danger" id="elimina-selezionate" disabled>
-            ELIMINA SELEZIONATE
-          </button>
+          <button type="button" class="pulsante secondario" id="seleziona-tutte">SELEZIONA TUTTE</button>
+          <button type="button" class="pulsante secondario" id="deseleziona-tutte">DESELEZIONA TUTTE</button>
+          <button type="button" class="pulsante" id="pubblica-selezionate" disabled>PUBBLICA SELEZIONATE</button>
+          <button type="button" class="pulsante secondario" id="nascondi-selezionate" disabled>NASCONDI SELEZIONATE</button>
+          <button type="button" class="pulsante danger" id="elimina-selezionate" disabled>ELIMINA SELEZIONATE</button>
         </div>
-
         <div class="azioni-multiple">
-          <button type="button" class="pulsante" id="pubblica-tutte">
-            PUBBLICA TUTTE LE FOTO
-          </button>
+          <button type="button" class="pulsante" id="pubblica-tutte">PUBBLICA TUTTE LE FOTO</button>
         </div>
       </div>
 
       <div id="lista-foto" class="lista-foto">
         <div class="lista-vuota">CARICAMENTO FOTOGRAFIE...</div>
       </div>
-
       <div id="messaggio-azioni" class="messaggio"></div>
     </section>
   </main>
@@ -274,9 +209,8 @@
     import { supabase } from './js/supabase.js';
 
     const BUCKET = 'galleria';
-    const FUNCTION_URL =
-      'https://pslmshndbemxtfhkazjl.supabase.co/functions/v1/google-drive-gallery';
-
+    const FUNCTION_URL = 'https://pslmshndbemxtfhkazjl.supabase.co/functions/v1/google-drive-gallery';
+    const MAX_BYTES = 10 * 1024 * 1024;
     const $ = id => document.getElementById(id);
 
     const form = $('form-caricamento');
@@ -299,51 +233,40 @@
     let fotografie = [];
     let driveFiles = [];
     let driveFolderId = null;
+    let driveCoverId = null;
+
     const selezionate = new Set();
     const driveSelezionate = new Set();
 
     function escapeHTML(valore) {
       return String(valore ?? '').replace(/[&<>"']/g, carattere => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#039;'
+        '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#039;'
       })[carattere]);
     }
 
     function mostraMessaggio(elemento, testo, errore = false) {
       elemento.textContent = testo;
-      elemento.className = 'messaggio visibile';
-      if (errore) elemento.classList.add('errore');
+      elemento.className = 'messaggio visibile' + (errore ? ' errore' : '');
     }
 
     function urlFoto(percorso) {
-      const { data } = supabase.storage.from(BUCKET).getPublicUrl(percorso);
-      return data.publicUrl;
+      return supabase.storage.from(BUCKET).getPublicUrl(percorso).data.publicUrl;
     }
 
     function generaId() {
-      if (crypto.randomUUID) return crypto.randomUUID();
-      return Date.now() + '-' + Math.random().toString(16).slice(2);
+      return crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(16).slice(2);
     }
 
     function eImmagine(file) {
       const estensione = file.name.split('.').pop().toLowerCase();
-      return file.type.startsWith('image/') ||
-        ['jpg', 'jpeg', 'png', 'webp', 'gif'].includes(estensione);
+      return file.type.startsWith('image/') || ['jpg','jpeg','png','webp','gif'].includes(estensione);
     }
 
-    // AUTENTICAZIONE E CONTROLLO AMMINISTRATORE
-
     async function verificaAdmin() {
-      const { data: sessionData, error: erroreSessione } =
-        await supabase.auth.getSession();
-
+      const { data: sessionData, error: erroreSessione } = await supabase.auth.getSession();
       if (erroreSessione) throw erroreSessione;
 
       const sessione = sessionData.session;
-
       if (!sessione) {
         form.style.display = 'none';
         $('form-drive').style.display = 'none';
@@ -376,27 +299,20 @@
       return data.session;
     }
 
-    // GOOGLE DRIVE: ESTRAZIONE ID CARTELLA
-
     function estraiFolderId(link) {
       try {
         const url = new URL(link.trim());
-
-        if (!url.hostname.endsWith('google.com')) return null;
+        if (!['drive.google.com','www.google.com'].includes(url.hostname)) return null;
 
         const match = url.pathname.match(/\/folders\/([A-Za-z0-9_-]+)/);
         if (match) return match[1];
 
         const id = url.searchParams.get('id');
-        if (id && /^[A-Za-z0-9_-]+$/.test(id)) return id;
-
-        return null;
+        return id && /^[A-Za-z0-9_-]+$/.test(id) ? id : null;
       } catch {
         return null;
       }
     }
-
-    // CHIAMATA AUTENTICATA ALLA EDGE FUNCTION
 
     async function chiamaDrive(payload) {
       const sessione = await getSessioneValida();
@@ -404,8 +320,8 @@
       const response = await fetch(FUNCTION_URL, {
         method: 'POST',
         headers: {
-          'Authorization': `Bearer ${sessione.access_token}`,
-          'apikey': supabase.supabaseKey,
+          Authorization: `Bearer ${sessione.access_token}`,
+          apikey: supabase.supabaseKey,
           'Content-Type': 'application/json'
         },
         body: JSON.stringify(payload)
@@ -417,25 +333,20 @@
           const risultato = await response.json();
           dettaglio = risultato.error || '';
         } catch {}
-
-        throw new Error(
-          dettaglio || `Errore Google Drive (${response.status})`
-        );
+        throw new Error(dettaglio || `Errore Google Drive (${response.status})`);
       }
 
       return response;
     }
 
-    // RICERCA DELLE FOTO NELLA CARTELLA DRIVE
+    // RICERCA DELLE FOTO SU GOOGLE DRIVE
 
     $('form-drive').addEventListener('submit', async evento => {
       evento.preventDefault();
-
       if (!amministratoreAutorizzato) return;
 
       const giornata = Number($('drive-giornata').value);
-      const link = $('drive-link').value.trim();
-      const folderId = estraiFolderId(link);
+      const folderId = estraiFolderId($('drive-link').value);
 
       if (!giornata || giornata < 1 || giornata > 99) {
         mostraMessaggio($('drive-messaggio'), 'INSERISCI UNA GIORNATA VALIDA.', true);
@@ -443,11 +354,7 @@
       }
 
       if (!folderId) {
-        mostraMessaggio(
-          $('drive-messaggio'),
-          'IL LINK NON SEMBRA ESSERE UN LINK VALIDO DI UNA CARTELLA GOOGLE DRIVE.',
-          true
-        );
+        mostraMessaggio($('drive-messaggio'), 'IL LINK NON SEMBRA ESSERE UN LINK VALIDO DI UNA CARTELLA GOOGLE DRIVE.', true);
         return;
       }
 
@@ -457,15 +364,13 @@
       $('drive-anteprime').innerHTML = '';
       $('drive-toolbar').style.display = 'none';
       $('drive-contatore').style.display = 'none';
+
       driveFiles = [];
       driveSelezionate.clear();
+      driveCoverId = null;
 
       try {
-        const response = await chiamaDrive({
-          action: 'list',
-          folderId
-        });
-
+        const response = await chiamaDrive({ action:'list', folderId });
         const risultato = await response.json();
 
         if (!Array.isArray(risultato.files)) {
@@ -476,75 +381,57 @@
           file &&
           typeof file.id === 'string' &&
           typeof file.name === 'string' &&
-          ['image/jpeg', 'image/png', 'image/gif', 'image/webp'].includes(file.mimeType)
+          ['image/jpeg','image/png','image/gif','image/webp'].includes(file.mimeType)
         );
 
         driveFolderId = folderId;
 
         if (!driveFiles.length) {
-          mostraMessaggio(
-            $('drive-messaggio'),
-            'NON HO TROVATO FOTOGRAFIE COMPATIBILI NELLA CARTELLA.',
-            true
-          );
+          mostraMessaggio($('drive-messaggio'), 'NON HO TROVATO FOTOGRAFIE COMPATIBILI NELLA CARTELLA.', true);
           return;
         }
 
-        mostraMessaggio(
-          $('drive-messaggio'),
-          `TROVATE ${driveFiles.length} FOTOGRAFIE.\nSELEZIONA QUELLE CHE VUOI IMPORTARE.`
-        );
-
-        if (risultato.truncated) {
-          mostraMessaggio(
-            $('drive-messaggio'),
-            `ATTENZIONE: LA RICERCA È STATA LIMITATA A ${driveFiles.length} FOTOGRAFIE.`
-          );
-        }
-
+        let testo = `TROVATE ${driveFiles.length} FOTOGRAFIE.\nSELEZIONA QUELLE CHE VUOI IMPORTARE.`;
+        if (risultato.truncated) testo += '\nATTENZIONE: LA RICERCA È STATA LIMITATA.';
+        mostraMessaggio($('drive-messaggio'), testo);
         disegnaAnteprimeDrive();
 
       } catch (errore) {
         console.error(errore);
-        mostraMessaggio(
-          $('drive-messaggio'),
-          'ERRORE DURANTE LA LETTURA DELLA CARTELLA:\n' + errore.message,
-          true
-        );
+        mostraMessaggio($('drive-messaggio'), 'ERRORE DURANTE LA LETTURA DELLA CARTELLA:\n' + errore.message, true);
       } finally {
         pulsante.disabled = false;
         pulsante.textContent = 'CERCA FOTOGRAFIE NELLA CARTELLA';
       }
     });
 
-    // ANTEPRIME DRIVE
+    // ANTEPRIME E SCELTA DELLA COPERTINA
 
     function disegnaAnteprimeDrive() {
-      const contenitore = $('drive-anteprime');
-
-      contenitore.innerHTML = driveFiles.map(file => {
-        const anteprima =
-          `https://drive.google.com/thumbnail?id=${encodeURIComponent(file.id)}&sz=w800`;
+      $('drive-anteprime').innerHTML = driveFiles.map(file => {
+        const anteprima = `https://drive.google.com/thumbnail?id=${encodeURIComponent(file.id)}&sz=w800`;
+        const selezionata = driveSelezionate.has(file.id);
+        const copertina = driveCoverId === file.id;
 
         return `
-          <article class="drive-card ${driveSelezionate.has(file.id) ? 'selezionata' : ''}"
-            data-id="${escapeHTML(file.id)}">
-
+          <article class="drive-card ${selezionata ? 'selezionata' : ''}" data-id="${escapeHTML(file.id)}">
             <label class="drive-selezione">
-              <input type="checkbox" class="drive-checkbox"
-                data-id="${escapeHTML(file.id)}"
-                ${driveSelezionate.has(file.id) ? 'checked' : ''}>
+              <input type="checkbox" class="drive-checkbox" data-id="${escapeHTML(file.id)}" ${selezionata ? 'checked' : ''}>
               SELEZIONA FOTO
             </label>
 
-            <img src="${anteprima}"
-              alt="${escapeHTML(file.name)}"
-              loading="lazy"
+            <img src="${anteprima}" alt="${escapeHTML(file.name)}" loading="lazy"
               onerror="this.onerror=null;this.src='https://drive.google.com/uc?export=view&id=${encodeURIComponent(file.id)}'">
 
             <div class="foto-dettagli">
               <h3>${escapeHTML(file.name)}</h3>
               <p>${escapeHTML(file.mimeType)}</p>
+
+              <label class="drive-copertina ${copertina ? 'attiva' : ''}">
+                <input type="radio" name="drive-copertina" class="drive-cover-radio"
+                  data-id="${escapeHTML(file.id)}" ${copertina ? 'checked' : ''}>
+                ${copertina ? '★ COPERTINA SCELTA' : '★ IMPOSTA COME COPERTINA'}
+              </label>
             </div>
           </article>
         `;
@@ -557,31 +444,37 @@
 
     function aggiornaSelezioneDrive() {
       const numero = driveSelezionate.size;
-
-      $('drive-contatore').textContent =
-        `${numero} ${numero === 1 ? 'FOTO SELEZIONATA' : 'FOTO SELEZIONATE'}`;
-
+      $('drive-contatore').textContent = `${numero} ${numero === 1 ? 'FOTO SELEZIONATA' : 'FOTO SELEZIONATE'}`;
       $('drive-pubblica').disabled = numero === 0;
 
       document.querySelectorAll('.drive-card').forEach(card => {
-        card.classList.toggle(
-          'selezionata',
-          driveSelezionate.has(card.dataset.id)
-        );
+        card.classList.toggle('selezionata', driveSelezionate.has(card.dataset.id));
       });
     }
 
     $('drive-anteprime').addEventListener('change', evento => {
       const checkbox = evento.target.closest('.drive-checkbox');
-      if (!checkbox) return;
+      const radio = evento.target.closest('.drive-cover-radio');
 
-      if (checkbox.checked) {
-        driveSelezionate.add(checkbox.dataset.id);
-      } else {
-        driveSelezionate.delete(checkbox.dataset.id);
+      if (checkbox) {
+        if (checkbox.checked) driveSelezionate.add(checkbox.dataset.id);
+        else {
+          driveSelezionate.delete(checkbox.dataset.id);
+          if (driveCoverId === checkbox.dataset.id) {
+            driveCoverId = null;
+            disegnaAnteprimeDrive();
+            return;
+          }
+        }
+        aggiornaSelezioneDrive();
       }
 
-      aggiornaSelezioneDrive();
+      if (radio) {
+        driveCoverId = radio.dataset.id;
+        // La foto scelta come copertina viene inclusa automaticamente nell'importazione.
+        driveSelezionate.add(driveCoverId);
+        disegnaAnteprimeDrive();
+      }
     });
 
     $('drive-seleziona-tutte').addEventListener('click', () => {
@@ -592,11 +485,11 @@
 
     $('drive-deseleziona-tutte').addEventListener('click', () => {
       driveSelezionate.clear();
-      document.querySelectorAll('.drive-checkbox').forEach(c => c.checked = false);
-      aggiornaSelezioneDrive();
+      driveCoverId = null;
+      disegnaAnteprimeDrive();
     });
 
-    // IMPORTAZIONE DELLE FOTO SELEZIONATE DA DRIVE
+    // IMPORTAZIONE DELLE FOTO SELEZIONATE
 
     $('drive-pubblica').addEventListener('click', async () => {
       if (!driveFolderId || !driveSelezionate.size) return;
@@ -607,33 +500,38 @@
         return;
       }
 
-      const daImportare = driveFiles.filter(file =>
-        driveSelezionate.has(file.id)
-      );
+      if (driveCoverId && !driveSelezionate.has(driveCoverId)) {
+        mostraMessaggio($('drive-messaggio'), 'SELEZIONA ANCHE LA FOTO SCELTA COME COPERTINA.', true);
+        return;
+      }
 
-      if (!confirm(
-        `Vuoi importare ${daImportare.length} fotografie nella ${giornata}ª giornata?\n\n` +
-        'Le foto saranno inizialmente nascoste sul sito.'
-      )) return;
+      const daImportare = driveFiles.filter(file => driveSelezionate.has(file.id));
+
+      let conferma = `Vuoi importare ${daImportare.length} fotografie nella ${giornata}ª giornata?\n\nLe foto saranno inizialmente nascoste sul sito.`;
+      if (driveCoverId) {
+        const cover = driveFiles.find(file => file.id === driveCoverId);
+        conferma += `\n\nCopertina scelta: ${cover?.name || 'foto selezionata'}`;
+      }
+
+      if (!confirm(conferma)) return;
 
       const pulsante = $('drive-pubblica');
       pulsante.disabled = true;
       pulsante.textContent = 'IMPORTAZIONE IN CORSO...';
-
       $('drive-progresso').classList.add('visibile');
       $('drive-progresso-riempimento').style.width = '0%';
 
       let importate = 0;
+      let idNuovaCopertina = null;
       const errori = [];
+      const importateIds = new Set();
 
       for (let i = 0; i < daImportare.length; i++) {
         const file = daImportare[i];
 
-        $('drive-progresso-testo').textContent =
-          `IMPORTAZIONE ${i + 1} DI ${daImportare.length}: ${file.name}`;
+        $('drive-progresso-testo').textContent = `IMPORTAZIONE ${i + 1} DI ${daImportare.length}: ${file.name}`;
 
         try {
-          // Evita di importare due volte lo stesso file.
           const { data: esistente, error: erroreControllo } = await supabase
             .from('gallery_photos')
             .select('id')
@@ -642,81 +540,95 @@
             .maybeSingle();
 
           if (erroreControllo) throw erroreControllo;
+          if (esistente) throw new Error('Foto già presente nella galleria.');
 
-          if (esistente) {
-            errori.push(`${file.name}: già presente nella galleria`);
-            continue;
-          }
-
-          // Scarica i byte originali dalla funzione protetta.
           const response = await chiamaDrive({
-            action: 'download',
-            folderId: driveFolderId,
-            fileId: file.id
+            action:'download',
+            folderId:driveFolderId,
+            fileId:file.id
           });
 
           const blob = await response.blob();
 
-          if (!blob.size || blob.size > 10 * 1024 * 1024) {
+          if (!blob.size || blob.size > MAX_BYTES) {
             throw new Error('Dimensione immagine non valida o superiore a 10 MB.');
           }
 
           const estensione = ({
-            'image/jpeg': 'jpg',
-            'image/png': 'png',
-            'image/gif': 'gif',
-            'image/webp': 'webp'
+            'image/jpeg':'jpg',
+            'image/png':'png',
+            'image/gif':'gif',
+            'image/webp':'webp'
           })[blob.type];
 
-          if (!estensione) {
-            throw new Error('Formato immagine non supportato.');
-          }
+          if (!estensione) throw new Error('Formato immagine non supportato.');
 
           const nomePulito = file.name
             .normalize('NFD')
             .replace(/[\u0300-\u036f]/g, '')
             .replace(/[^a-zA-Z0-9._-]/g, '_');
 
-          const percorso =
-            `giornata-${giornata}/${generaId()}-${nomePulito || 'foto'}`;
+          const percorso = `giornata-${giornata}/${generaId()}-${nomePulito || 'foto'}`;
 
           const { error: erroreUpload } = await supabase.storage
             .from(BUCKET)
-            .upload(percorso, blob, {
-              contentType: blob.type,
-              upsert: false
-            });
+            .upload(percorso, blob, { contentType:blob.type, upsert:false });
 
           if (erroreUpload) throw erroreUpload;
 
-          const { error: erroreDatabase } = await supabase
+          const { data: nuovaFoto, error: erroreDatabase } = await supabase
             .from('gallery_photos')
             .insert({
-              matchday: giornata,
-              drive_file_id: file.id,
-              folder_id: null,
-              file_name: file.name,
-              storage_path: percorso,
-              published: false,
-              sort_order: 0,
-              is_cover: false
-            });
+              matchday:giornata,
+              drive_file_id:file.id,
+              folder_id:null,
+              file_name:file.name,
+              storage_path:percorso,
+              published:false,
+              sort_order:0,
+              is_cover:false
+            })
+            .select('id')
+            .single();
 
           if (erroreDatabase) {
             await supabase.storage.from(BUCKET).remove([percorso]);
             throw erroreDatabase;
           }
 
+          if (file.id === driveCoverId) idNuovaCopertina = nuovaFoto.id;
+
           importate++;
+          importateIds.add(file.id);
 
         } catch (errore) {
           console.error('Errore importazione:', file.name, errore);
           errori.push(`${file.name}: ${errore.message}`);
         } finally {
-          const percentuale = Math.round(
-            ((i + 1) / daImportare.length) * 100
-          );
-          $('drive-progresso-riempimento').style.width = `${percentuale}%`;
+          $('drive-progresso-riempimento').style.width =
+            `${Math.round(((i + 1) / daImportare.length) * 100)}%`;
+        }
+      }
+
+      // Imposta la copertina soltanto se la relativa foto è stata importata correttamente.
+      if (idNuovaCopertina) {
+        try {
+          const { error: errorePrecedente } = await supabase
+            .from('gallery_photos')
+            .update({ is_cover:false })
+            .eq('matchday', giornata);
+
+          if (errorePrecedente) throw errorePrecedente;
+
+          const { error: erroreNuova } = await supabase
+            .from('gallery_photos')
+            .update({ is_cover:true })
+            .eq('id', idNuovaCopertina);
+
+          if (erroreNuova) throw erroreNuova;
+
+        } catch (errore) {
+          errori.push('Foto importate, ma non è stato possibile impostare la copertina: ' + errore.message);
         }
       }
 
@@ -726,39 +638,28 @@
       if (errori.length) {
         mostraMessaggio(
           $('drive-messaggio'),
-          `IMPORTATE: ${importate} SU ${daImportare.length}.\n\n` +
-          `FOTO NON IMPORTATE:\n${errori.slice(0, 15).join('\n')}` +
+          `IMPORTATE: ${importate} SU ${daImportare.length}.\n\nFOTO NON IMPORTATE:\n` +
+          errori.slice(0,15).join('\n') +
           (errori.length > 15 ? `\n... E ALTRI ${errori.length - 15} ERRORI.` : ''),
           true
         );
       } else {
-        mostraMessaggio(
-          $('drive-messaggio'),
-          `${importate} FOTOGRAFIE IMPORTATE CORRETTAMENTE!\nSONO TUTTE NASCOSTE.`
-        );
+        let testo = `${importate} FOTOGRAFIE IMPORTATE CORRETTAMENTE!\nSONO TUTTE NASCOSTE.`;
+        if (idNuovaCopertina) testo += '\nLA COPERTINA DELLA GIORNATA È STATA AGGIORNATA.';
+        mostraMessaggio($('drive-messaggio'), testo);
       }
 
-      // Rimuove dalla selezione le foto importate con successo.
-      const importateIds = new Set(
-        daImportare
-          .filter(file => !errori.some(e => e.startsWith(file.name + ':')))
-          .map(file => file.id)
-      );
-
       importateIds.forEach(id => driveSelezionate.delete(id));
-      aggiornaSelezioneDrive();
 
-      pulsante.disabled = driveSelezionate.size === 0;
+      if (idNuovaCopertina) driveCoverId = null;
+
+      disegnaAnteprimeDrive();
       pulsante.textContent = 'IMPORTA FOTO SELEZIONATE';
 
       try {
         await caricaListaFoto();
       } catch (errore) {
-        mostraMessaggio(
-          messaggioAzioni,
-          'FOTO IMPORTATE, MA ERRORE NELLA LISTA: ' + errore.message,
-          true
-        );
+        mostraMessaggio(messaggioAzioni, 'FOTO IMPORTATE, MA ERRORE NELLA LISTA: ' + errore.message, true);
       }
     });
 
@@ -769,19 +670,14 @@
       const immagini = files.filter(eImmagine);
 
       if (!files.length) {
-        infoSelezione.textContent =
-          'NESSUNA CARTELLA SELEZIONATA. Scegli la cartella con le fotografie.';
+        infoSelezione.textContent = 'NESSUNA CARTELLA SELEZIONATA. Scegli la cartella con le fotografie.';
         return;
       }
 
-      const nomeCartella =
-        (files[0].webkitRelativePath || '').split('/')[0] || 'Cartella selezionata';
+      const nomeCartella = (files[0].webkitRelativePath || '').split('/')[0] || 'Cartella selezionata';
 
       infoSelezione.textContent =
-        `CARTELLA: ${nomeCartella}\n` +
-        `FILE TROVATI: ${files.length}\n` +
-        `FOTOGRAFIE: ${immagini.length}\n` +
-        `ALTRI FILE IGNORATI: ${files.length - immagini.length}`;
+        `CARTELLA: ${nomeCartella}\nFILE TROVATI: ${files.length}\nFOTOGRAFIE: ${immagini.length}\nALTRI FILE IGNORATI: ${files.length - immagini.length}`;
     }
 
     async function caricaFotografie(evento) {
@@ -797,18 +693,11 @@
       }
 
       if (!files.length) {
-        mostraMessaggio(
-          messaggioCaricamento,
-          'SELEZIONA UNA CARTELLA CHE CONTENGA ALMENO UNA FOTOGRAFIA.',
-          true
-        );
+        mostraMessaggio(messaggioCaricamento, 'SELEZIONA UNA CARTELLA CHE CONTENGA ALMENO UNA FOTOGRAFIA.', true);
         return;
       }
 
-      if (!confirm(
-        `Stai per caricare ${files.length} fotografie nella ${giornata}ª giornata.\n\n` +
-        'Le immagini saranno inizialmente nascoste.\n\nVuoi continuare?'
-      )) return;
+      if (!confirm(`Stai per caricare ${files.length} fotografie nella ${giornata}ª giornata.\n\nLe immagini saranno inizialmente nascoste.\n\nVuoi continuare?`)) return;
 
       pulsanteCarica.disabled = true;
       pulsanteCarica.textContent = 'CARICAMENTO IN CORSO...';
@@ -822,23 +711,20 @@
 
       for (let i = 0; i < files.length; i++) {
         const file = files[i];
-
-        const nomePulito = file.name
-          .normalize('NFD')
+        const nomePulito = file.name.normalize('NFD')
           .replace(/[\u0300-\u036f]/g, '')
           .replace(/[^a-zA-Z0-9._-]/g, '_');
 
         const percorso = `giornata-${giornata}/${generaId()}-${nomePulito}`;
 
-        progressoTesto.textContent =
-          `CARICAMENTO ${i + 1} DI ${files.length}: ${file.name}`;
+        progressoTesto.textContent = `CARICAMENTO ${i + 1} DI ${files.length}: ${file.name}`;
 
         try {
           const { error: erroreUpload } = await supabase.storage
             .from(BUCKET)
             .upload(percorso, file, {
-              contentType: file.type || 'application/octet-stream',
-              upsert: false
+              contentType:file.type || 'application/octet-stream',
+              upsert:false
             });
 
           if (erroreUpload) throw erroreUpload;
@@ -846,14 +732,14 @@
           const { error: erroreDatabase } = await supabase
             .from('gallery_photos')
             .insert({
-              matchday: giornata,
-              drive_file_id: null,
-              folder_id: null,
-              file_name: file.name,
-              storage_path: percorso,
-              published: false,
-              sort_order: 0,
-              is_cover: false
+              matchday:giornata,
+              drive_file_id:null,
+              folder_id:null,
+              file_name:file.name,
+              storage_path:percorso,
+              published:false,
+              sort_order:0,
+              is_cover:false
             });
 
           if (erroreDatabase) {
@@ -862,12 +748,10 @@
           }
 
           caricate++;
-
         } catch (errore) {
           errori.push(`${file.name}: ${errore.message}`);
         } finally {
-          progressoRiempimento.style.width =
-            `${Math.round(((i + 1) / files.length) * 100)}%`;
+          progressoRiempimento.style.width = `${Math.round(((i + 1) / files.length) * 100)}%`;
         }
       }
 
@@ -876,21 +760,13 @@
       pulsanteCarica.disabled = false;
       pulsanteCarica.textContent = '+ CARICA TUTTA LA CARTELLA';
 
-      progressoTesto.textContent =
-        `OPERAZIONE TERMINATA: ${caricate} DI ${files.length} FOTO CARICATE.`;
+      progressoTesto.textContent = `OPERAZIONE TERMINATA: ${caricate} DI ${files.length} FOTO CARICATE.`;
 
       if (errori.length) {
-        mostraMessaggio(
-          messaggioCaricamento,
-          `CARICATE: ${caricate} SU ${files.length}.\n\nERRORI:\n` +
-          errori.slice(0, 15).join('\n'),
-          true
-        );
+        mostraMessaggio(messaggioCaricamento,
+          `CARICATE: ${caricate} SU ${files.length}.\n\nERRORI:\n${errori.slice(0,15).join('\n')}`, true);
       } else {
-        mostraMessaggio(
-          messaggioCaricamento,
-          `${caricate} FOTOGRAFIE CARICATE CORRETTAMENTE!\nSONO TUTTE NASCOSTE.`
-        );
+        mostraMessaggio(messaggioCaricamento, `${caricate} FOTOGRAFIE CARICATE CORRETTAMENTE!\nSONO TUTTE NASCOSTE.`);
       }
 
       form.reset();
@@ -899,15 +775,11 @@
       try {
         await caricaListaFoto();
       } catch (errore) {
-        mostraMessaggio(
-          messaggioAzioni,
-          'FOTO CARICATE, MA ERRORE NELLA LISTA: ' + errore.message,
-          true
-        );
+        mostraMessaggio(messaggioAzioni, 'FOTO CARICATE, MA ERRORE NELLA LISTA: ' + errore.message, true);
       }
     }
 
-    // ELENCO DELLE FOTO PRESENTI NEL SITO
+    // ELENCO DELLE FOTO GIÀ PRESENTI
 
     async function caricaListaFoto() {
       lista.innerHTML = '<div class="lista-vuota">CARICAMENTO...</div>';
@@ -915,8 +787,8 @@
       const { data: foto, error } = await supabase
         .from('gallery_photos')
         .select('id, matchday, file_name, storage_path, published, sort_order, created_at, is_cover')
-        .order('matchday', { ascending: true })
-        .order('created_at', { ascending: false });
+        .order('matchday', { ascending:true })
+        .order('created_at', { ascending:false });
 
       if (error) throw error;
 
@@ -935,18 +807,13 @@
       }
 
       lista.innerHTML = fotografie.map(elemento => `
-        <article class="foto-card ${selezionate.has(elemento.id) ? 'selezionata' : ''}"
-          data-id="${escapeHTML(elemento.id)}">
-
+        <article class="foto-card ${selezionate.has(elemento.id) ? 'selezionata' : ''}" data-id="${escapeHTML(elemento.id)}">
           <label class="seleziona-foto">
-            <input type="checkbox" class="checkbox-foto"
-              data-id="${escapeHTML(elemento.id)}"
-              ${selezionate.has(elemento.id) ? 'checked' : ''}>
+            <input type="checkbox" class="checkbox-foto" data-id="${escapeHTML(elemento.id)}" ${selezionate.has(elemento.id) ? 'checked' : ''}>
             SELEZIONA QUESTA FOTO
           </label>
 
-          <img src="${escapeHTML(urlFoto(elemento.storage_path))}"
-            alt="${escapeHTML(elemento.file_name)}" loading="lazy">
+          <img src="${escapeHTML(urlFoto(elemento.storage_path))}" alt="${escapeHTML(elemento.file_name)}" loading="lazy">
 
           <div class="foto-dettagli">
             <h3>${escapeHTML(elemento.file_name)}</h3>
@@ -959,22 +826,13 @@
             ${elemento.is_cover ? '<span class="stato-copertina">★ COPERTINA</span>' : ''}
 
             <div class="azioni-foto">
-              <button type="button" class="toggle-pubblicazione"
-                data-id="${escapeHTML(elemento.id)}"
-                data-published="${elemento.published}">
+              <button type="button" class="toggle-pubblicazione" data-id="${escapeHTML(elemento.id)}" data-published="${elemento.published}">
                 ${elemento.published ? 'NASCONDI FOTO' : 'PUBBLICA FOTO'}
               </button>
-
-              <button type="button" class="copertina-foto"
-                data-id="${escapeHTML(elemento.id)}"
-                data-giornata="${escapeHTML(elemento.matchday)}">
+              <button type="button" class="copertina-foto" data-id="${escapeHTML(elemento.id)}" data-giornata="${escapeHTML(elemento.matchday)}">
                 ${elemento.is_cover ? 'COPERTINA ATTUALE' : '★ IMPOSTA COPERTINA'}
               </button>
-
-              <button type="button" class="elimina-foto"
-                data-id="${escapeHTML(elemento.id)}">
-                ELIMINA FOTO
-              </button>
+              <button type="button" class="elimina-foto" data-id="${escapeHTML(elemento.id)}">ELIMINA FOTO</button>
             </div>
           </div>
         </article>
@@ -985,10 +843,7 @@
 
     function aggiornaContatore() {
       const numero = selezionate.size;
-
-      contatoreSelezione.textContent =
-        `${numero} ${numero === 1 ? 'FOTO SELEZIONATA' : 'FOTO SELEZIONATE'}`;
-
+      contatoreSelezione.textContent = `${numero} ${numero === 1 ? 'FOTO SELEZIONATA' : 'FOTO SELEZIONATE'}`;
       pulsantePubblica.disabled = numero === 0;
       pulsanteNascondi.disabled = numero === 0;
       pulsanteElimina.disabled = numero === 0;
@@ -998,15 +853,11 @@
       });
     }
 
-    // SELEZIONE MULTIPLA DELLE FOTO GIÀ CARICATE
-
     lista.addEventListener('change', evento => {
       const checkbox = evento.target.closest('.checkbox-foto');
       if (!checkbox) return;
-
       if (checkbox.checked) selezionate.add(checkbox.dataset.id);
       else selezionate.delete(checkbox.dataset.id);
-
       aggiornaContatore();
     });
 
@@ -1025,48 +876,31 @@
     // PUBBLICAZIONE E NASCONDIMENTO SINGOLO
 
     async function cambiaPubblicazione(id, pubblicata) {
-      const { error } = await supabase
-        .from('gallery_photos')
-        .update({ published: !pubblicata })
-        .eq('id', id);
+      const { error } = await supabase.from('gallery_photos')
+        .update({ published:!pubblicata }).eq('id', id);
 
       if (error) throw error;
 
-      mostraMessaggio(
-        messaggioAzioni,
-        pubblicata ? 'FOTOGRAFIA NASCOSTA DAL SITO.' : 'FOTOGRAFIA PUBBLICATA SUL SITO.'
-      );
-
+      mostraMessaggio(messaggioAzioni, pubblicata ? 'FOTOGRAFIA NASCOSTA DAL SITO.' : 'FOTOGRAFIA PUBBLICATA SUL SITO.');
       await caricaListaFoto();
     }
 
-    // IMPOSTAZIONE COPERTINA
+    // IMPOSTAZIONE COPERTINA SU FOTO GIÀ IMPORTATA
 
     async function impostaCopertina(id, giornata) {
-      if (!confirm(
-        `Vuoi impostare questa foto come copertina della ${giornata}ª giornata?\n\n` +
-        'La copertina precedente verrà sostituita.'
-      )) return;
+      if (!confirm(`Vuoi impostare questa foto come copertina della ${giornata}ª giornata?\n\nLa copertina precedente verrà sostituita.`)) return;
 
-      const { error: errorePrecedente } = await supabase
-        .from('gallery_photos')
-        .update({ is_cover: false })
-        .eq('matchday', giornata);
+      const { error: errorePrecedente } = await supabase.from('gallery_photos')
+        .update({ is_cover:false }).eq('matchday', giornata);
 
       if (errorePrecedente) throw errorePrecedente;
 
-      const { error: erroreNuova } = await supabase
-        .from('gallery_photos')
-        .update({ is_cover: true })
-        .eq('id', id);
+      const { error: erroreNuova } = await supabase.from('gallery_photos')
+        .update({ is_cover:true }).eq('id', id);
 
       if (erroreNuova) throw erroreNuova;
 
-      mostraMessaggio(
-        messaggioAzioni,
-        `COPERTINA DELLA ${giornata}ª GIORNATA AGGIORNATA!`
-      );
-
+      mostraMessaggio(messaggioAzioni, `COPERTINA DELLA ${giornata}ª GIORNATA AGGIORNATA!`);
       await caricaListaFoto();
     }
 
@@ -1076,22 +910,12 @@
       const foto = fotografie.find(elemento => elemento.id === id);
       if (!foto) return;
 
-      if (!confirm(
-        'Vuoi eliminare questa fotografia dal sito?\n\n' +
-        'L’originale su Google Drive non verrà modificato.'
-      )) return;
+      if (!confirm('Vuoi eliminare questa fotografia dal sito?\n\nL’originale su Google Drive non verrà modificato.')) return;
 
-      const { error: erroreStorage } = await supabase.storage
-        .from(BUCKET)
-        .remove([foto.storage_path]);
-
+      const { error: erroreStorage } = await supabase.storage.from(BUCKET).remove([foto.storage_path]);
       if (erroreStorage) throw erroreStorage;
 
-      const { error } = await supabase
-        .from('gallery_photos')
-        .delete()
-        .eq('id', id);
-
+      const { error } = await supabase.from('gallery_photos').delete().eq('id', id);
       if (error) throw error;
 
       selezionate.delete(id);
@@ -1105,18 +929,14 @@
       const ids = Array.from(selezionate);
       if (!ids.length) return;
 
-      if (!confirm(
-        `Vuoi ${descrizione.toLowerCase()} ${ids.length} fotografie selezionate?`
-      )) return;
+      if (!confirm(`Vuoi ${descrizione.toLowerCase()} ${ids.length} fotografie selezionate?`)) return;
 
       pulsantePubblica.disabled = true;
       pulsanteNascondi.disabled = true;
       pulsanteElimina.disabled = true;
 
-      const { error } = await supabase
-        .from('gallery_photos')
-        .update({ published: valore })
-        .in('id', ids);
+      const { error } = await supabase.from('gallery_photos')
+        .update({ published:valore }).in('id', ids);
 
       if (error) throw error;
 
@@ -1126,24 +946,16 @@
     }
 
     pulsantePubblica.addEventListener('click', async () => {
-      try {
-        await modificaSelezionate(true, 'Pubblicare');
-      } catch (errore) {
-        mostraMessaggio(messaggioAzioni, 'ERRORE: ' + errore.message, true);
-        aggiornaContatore();
-      }
+      try { await modificaSelezionate(true, 'Pubblicare'); }
+      catch (errore) { mostraMessaggio(messaggioAzioni, 'ERRORE: ' + errore.message, true); aggiornaContatore(); }
     });
 
     pulsanteNascondi.addEventListener('click', async () => {
-      try {
-        await modificaSelezionate(false, 'Nascondere');
-      } catch (errore) {
-        mostraMessaggio(messaggioAzioni, 'ERRORE: ' + errore.message, true);
-        aggiornaContatore();
-      }
+      try { await modificaSelezionate(false, 'Nascondere'); }
+      catch (errore) { mostraMessaggio(messaggioAzioni, 'ERRORE: ' + errore.message, true); aggiornaContatore(); }
     });
 
-    // PUBBLICA TUTTE LE FOTO
+    // PUBBLICA TUTTE LE FOTO NASCOSTE
 
     $('pubblica-tutte').addEventListener('click', async () => {
       const nascoste = fotografie.filter(foto => !foto.published);
@@ -1153,14 +965,10 @@
         return;
       }
 
-      if (!confirm(
-        `Vuoi pubblicare TUTTE le ${nascoste.length} fotografie attualmente nascoste?`
-      )) return;
+      if (!confirm(`Vuoi pubblicare TUTTE le ${nascoste.length} fotografie attualmente nascoste?`)) return;
 
-      const { error } = await supabase
-        .from('gallery_photos')
-        .update({ published: true })
-        .eq('published', false);
+      const { error } = await supabase.from('gallery_photos')
+        .update({ published:true }).eq('published', false);
 
       if (error) {
         mostraMessaggio(messaggioAzioni, 'ERRORE: ' + error.message, true);
@@ -1172,19 +980,15 @@
       await caricaListaFoto();
     });
 
-    // ELIMINA FOTO SELEZIONATE
+    // ELIMINAZIONE MULTIPLA
 
     pulsanteElimina.addEventListener('click', async () => {
       const ids = Array.from(selezionate);
       if (!ids.length) return;
 
-      if (!confirm(
-        `ATTENZIONE!\n\nStai per eliminare definitivamente ${ids.length} fotografie dal sito.\n\n` +
-        'Gli originali su Google Drive non verranno modificati.\n\nVuoi continuare?'
-      )) return;
+      if (!confirm(`ATTENZIONE!\n\nStai per eliminare definitivamente ${ids.length} fotografie dal sito.\n\nGli originali su Google Drive non verranno modificati.\n\nVuoi continuare?`)) return;
 
       pulsanteElimina.disabled = true;
-
       let eliminate = 0;
       const errori = [];
 
@@ -1193,33 +997,21 @@
         if (!foto) continue;
 
         try {
-          const { error: erroreStorage } = await supabase.storage
-            .from(BUCKET)
-            .remove([foto.storage_path]);
-
+          const { error: erroreStorage } = await supabase.storage.from(BUCKET).remove([foto.storage_path]);
           if (erroreStorage) throw erroreStorage;
 
-          const { error } = await supabase
-            .from('gallery_photos')
-            .delete()
-            .eq('id', id);
-
+          const { error } = await supabase.from('gallery_photos').delete().eq('id', id);
           if (error) throw error;
 
           selezionate.delete(id);
           eliminate++;
-
         } catch (errore) {
           errori.push(`${foto.file_name}: ${errore.message}`);
         }
       }
 
       if (errori.length) {
-        mostraMessaggio(
-          messaggioAzioni,
-          `ELIMINATE: ${eliminate} SU ${ids.length}.\n\nERRORI:\n${errori.slice(0, 10).join('\n')}`,
-          true
-        );
+        mostraMessaggio(messaggioAzioni, `ELIMINATE: ${eliminate} SU ${ids.length}.\n\nERRORI:\n${errori.slice(0,10).join('\n')}`, true);
       } else {
         mostraMessaggio(messaggioAzioni, `${eliminate} FOTOGRAFIE ELIMINATE CORRETTAMENTE.`);
       }
@@ -1227,7 +1019,7 @@
       await caricaListaFoto();
     });
 
-    // EVENTI SUI PULSANTI DELLE SINGOLE FOTO
+    // PULSANTI DELLE SINGOLE FOTO
 
     lista.addEventListener('click', async evento => {
       const pubblicazione = evento.target.closest('.toggle-pubblicazione');
@@ -1236,23 +1028,10 @@
 
       try {
         if (pubblicazione) {
-          await cambiaPubblicazione(
-            pubblicazione.dataset.id,
-            pubblicazione.dataset.published === 'true'
-          );
+          await cambiaPubblicazione(pubblicazione.dataset.id, pubblicazione.dataset.published === 'true');
         }
-
-        if (eliminazione) {
-          await eliminaFotografia(eliminazione.dataset.id);
-        }
-
-        if (copertina) {
-          await impostaCopertina(
-            copertina.dataset.id,
-            Number(copertina.dataset.giornata)
-          );
-        }
-
+        if (eliminazione) await eliminaFotografia(eliminazione.dataset.id);
+        if (copertina) await impostaCopertina(copertina.dataset.id, Number(copertina.dataset.giornata));
       } catch (errore) {
         console.error(errore);
         mostraMessaggio(messaggioAzioni, 'SI È VERIFICATO UN ERRORE: ' + errore.message, true);
@@ -1267,16 +1046,10 @@
     async function avvia() {
       try {
         amministratoreAutorizzato = await verificaAdmin();
-
-        if (amministratoreAutorizzato) {
-          await caricaListaFoto();
-        }
+        if (amministratoreAutorizzato) await caricaListaFoto();
       } catch (errore) {
         console.error(errore);
-        lista.innerHTML = `
-          <div class="lista-vuota">
-            ERRORE: ${escapeHTML(errore.message)}
-          </div>`;
+        lista.innerHTML = `<div class="lista-vuota">ERRORE: ${escapeHTML(errore.message)}</div>`;
       }
     }
 
