@@ -502,7 +502,7 @@
 
         <p id="nota-immagine"
           style="font-size:13px;color:#666;margin-top:8px;">
-          Puoi caricare una fotografia principale per questa tappa. Massimo 8 MB.
+          Puoi caricare una fotografia principale per questa tappa. Massimo 20 MB.
         </p>
       </div>
 
@@ -514,7 +514,7 @@
 
         <p style="font-size:13px;color:#666;margin-top:8px;line-height:1.5;">
           Puoi selezionare più fotografie contemporaneamente.
-          Ogni immagine può pesare al massimo 8 MB.
+          Ogni immagine può pesare al massimo 20 MB.
         </p>
 
         <div id="anteprime-aggiuntive" class="galleria-anteprime"></div>
@@ -579,7 +579,7 @@ import { supabase } from './js/supabase.js';
 const TABLE = 'gb_history_events';
 const PHOTO_TABLE = 'gb_history_event_photos';
 const BUCKET = 'editorial-images';
-const MAX_FILE_SIZE = 8 * 1024 * 1024;
+const MAX_FILE_SIZE = 20 * 1024 * 1024;
 
 const container = document.getElementById('gestione-container');
 const accessoNegato = document.getElementById('accesso-negato');
@@ -874,11 +874,11 @@ cropZoom.addEventListener('input', () => {
     (cropMinScale * Number(cropZoom.value))
   );
 
-  const novoCentroX = cropImage.naturalWidth * cropScale / 2;
-  const novoCentroY = cropImage.naturalHeight * cropScale / 2;
+  const nuovoCentroX = cropImage.naturalWidth * cropScale / 2;
+  const nuovoCentroY = cropImage.naturalHeight * cropScale / 2;
 
-  cropX = viewportWidth / 2 - novoCentroX;
-  cropY = viewportHeight / 2 - novoCentroY;
+  cropX = viewportWidth / 2 - nuovoCentroX;
+  cropY = viewportHeight / 2 - nuovoCentroY;
 
   // Mantiene il punto centrale dell'immagine durante lo zoom.
   const fattore = cropScale / (cropImage.naturalWidth * 0 + cropScale);
@@ -975,7 +975,7 @@ function resetForm() {
   anteprima.style.display = 'none';
 
   notaImmagine.textContent =
-    'Puoi caricare una fotografia principale per questa tappa. Massimo 8 MB.';
+    'Puoi caricare una fotografia principale per questa tappa. Massimo 20 MB.';
 
   anteprimeAggiuntive.innerHTML = '';
   nascondiMessaggio();
@@ -991,7 +991,7 @@ function anteprimaFile(file) {
   }
 
   if (file.size > MAX_FILE_SIZE) {
-    mostraMessaggio('L’immagine supera il limite di 8 MB.', 'errore');
+    mostraMessaggio('L’immagine supera il limite di 20 MB.', 'errore');
     campoImmagine.value = '';
     return;
   }
@@ -1093,7 +1093,7 @@ campoFotoAggiuntive.addEventListener('change', () => {
     }
 
     if (file.size > MAX_FILE_SIZE) {
-      mostraMessaggio(`Il file "${file.name}" supera il limite di 8 MB.`, 'errore');
+      mostraMessaggio(`Il file "${file.name}" supera il limite di 20 MB.`, 'errore');
       continue;
     }
 
@@ -1113,7 +1113,7 @@ async function caricaImmagine(file, cartella = 'storia') {
   }
 
   if (file.size > MAX_FILE_SIZE) {
-    throw new Error('Una delle immagini supera il limite di 8 MB.');
+    throw new Error('Una delle immagini supera il limite di 20 MB.');
   }
 
   const estensione = file.name.split('.').pop().toLowerCase();
@@ -1222,7 +1222,7 @@ async function salvaEvento(daPubblicare) {
   }
 
   if (file && (!file.type.startsWith('image/') || file.size > MAX_FILE_SIZE)) {
-    mostraMessaggio('Seleziona un’immagine valida di massimo 8 MB.', 'errore');
+    mostraMessaggio('Seleziona un’immagine valida di massimo 20 MB.', 'errore');
     return;
   }
 
