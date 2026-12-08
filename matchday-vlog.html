@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -239,7 +238,7 @@
   <!-- PULSANTE INDIETRO FUORI DALLA BARRA -->
 
   <div class="vlog-navigazione">
-    <a href="index.html#venezia-league" class="vlog-back">
+    <a href="index.html#venezia-league" class="vlog-back" id="pulsante-indietro-pagina">
       ← INDIETRO
     </a>
   </div>
@@ -349,6 +348,25 @@
   <!-- EMBED INSTAGRAM -->
 
   <script async src="https://www.instagram.com/embed.js"></script>
+
+  <script>
+    const pulsanteIndietroPagina = document.getElementById('pulsante-indietro-pagina');
+
+    pulsanteIndietroPagina.addEventListener('click', function(event) {
+      try {
+        const referrerInterno =
+          document.referrer &&
+          new URL(document.referrer).origin === window.location.origin;
+
+        if (referrerInterno && history.length > 1) {
+          event.preventDefault();
+          history.back();
+        }
+      } catch (errore) {
+        // In caso di errore, resta attivo il collegamento alla home.
+      }
+    });
+  </script>
 
 </body>
 </html>
