@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -128,6 +129,14 @@
       font-weight: 700;
     }
 
+    .punti-penalizzati {
+      color: #ffd166;
+      font-size: 15px;
+      vertical-align: super;
+      margin-left: 2px;
+      font-style: normal;
+    }
+
     .logo-squadra {
       display: inline-block;
       width: 38px;
@@ -212,6 +221,10 @@
 
     .classifica-legenda strong {
       color: var(--azzurro);
+    }
+
+    .classifica-legenda .legenda-penalizzazione {
+      color: #ffd166;
     }
 
     .classifica-nota {
@@ -340,7 +353,10 @@
         <strong>GF</strong> Gol fatti ·
         <strong>GS</strong> Gol subiti ·
         <strong>DR</strong> Differenza reti ·
-        <strong>PTI</strong> Punti
+        <strong>PTI</strong> Punti<br>
+
+        <strong class="legenda-penalizzazione">*</strong>
+        1 punto di penalizzazione
       </div>
 
       <div class="classifica-nota" id="nota-classifica">
@@ -373,6 +389,14 @@
     const corpo = document.getElementById('corpo-classifica');
     const nota = document.getElementById('nota-classifica');
 
+    // Penalizzazioni ufficiali del campionato.
+    const penalizzazioni = {
+      castellani: 1,
+      'gransi blu': 1,
+      soci: 1,
+      'soci de casteo': 1
+    };
+
     function escapeHTML(testo) {
       return String(testo ?? '').replace(/[&<>"']/g, carattere => ({
         '&': '&amp;',
@@ -381,6 +405,14 @@
         '"': '&quot;',
         "'": '&#039;'
       })[carattere]);
+    }
+
+    function normalizzaNome(nome) {
+      return String(nome ?? '')
+        .trim()
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
     }
 
     async function caricaClassifica() {
@@ -440,10 +472,13 @@
         const sconfitte = Number(riga.losses) || 0;
         const golFatti = Number(riga.goals_for) || 0;
         const golSubiti = Number(riga.goals_against) || 0;
-        const punti = Number(riga.points) || 0;
+
+        const penalizzazione = penalizzazioni[normalizzaNome(nome)] || 0;
+        const puntiOriginali = Number(riga.points) || 0;
+        const punti = puntiOriginali - penalizzazione;
 
         const differenza = golFatti - golSubiti;
-        const isGransi = nome.trim().toLowerCase() === 'gransi blu';
+        const isGransi = normalizzaNome(nome) === 'gransi blu';
 
         const tr = document.createElement('tr');
 
@@ -470,6 +505,10 @@
              >`
           : `<span class="logo-mancante">LOGO</span>`;
 
+        const asterisco = penalizzazione > 0
+          ? '<span class="punti-penalizzati">*</span>'
+          : '';
+
         tr.innerHTML = `
           <td class="posizione">${posizione}</td>
           <td class="nome-squadra">${logoHTML}${escapeHTML(nome)}</td>
@@ -480,7 +519,7 @@
           <td>${golFatti}</td>
           <td>${golSubiti}</td>
           <td>${differenza > 0 ? '+' : ''}${differenza}</td>
-          <td class="punti">${punti}</td>
+          <td class="punti">${punti}${asterisco}</td>
         `;
 
         corpo.appendChild(tr);
