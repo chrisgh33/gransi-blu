@@ -54,12 +54,17 @@
       background:white;box-sizing:border-box;
     }
     .campo textarea { min-height:140px;resize:vertical; }
+
+    /* ANTEPRIMA COPERTINA 4:5 */
     .anteprima-immagine {
-      display:none;margin-top:12px;max-width:300px;max-height:190px;
-      object-fit:cover;border:2px solid #38aefb;
+      display:none;margin-top:12px;
+      width:100%;max-width:300px;
+      aspect-ratio:4/5;height:auto;
+      object-fit:cover;object-position:center;
+      border:2px solid #38aefb;
     }
 
-    /* RITAGLIO COPERTINA */
+    /* RITAGLIO COPERTINA 4:5 */
     .crop-section {
       display:none;margin-top:18px;padding:18px;
       background:#f0f5fc;border:2px solid #d5dce8;
@@ -69,8 +74,8 @@
       font-size:25px;margin-bottom:8px;
     }
     .crop-frame {
-      position:relative;width:100%;max-width:700px;
-      aspect-ratio:16/9;margin:15px auto;
+      position:relative;width:100%;max-width:420px;
+      aspect-ratio:4/5;margin:15px auto;
       background:#101827;overflow:hidden;
       touch-action:none;cursor:grab;user-select:none;
     }
@@ -84,7 +89,7 @@
       border:2px solid rgba(255,255,255,.9);
       pointer-events:none;
     }
-    .crop-controls { max-width:700px;margin:0 auto; }
+    .crop-controls { max-width:420px;margin:0 auto; }
     .crop-controls label {
       display:block;color:#02287d;font-weight:bold;margin:12px 0 6px;
     }
@@ -103,16 +108,21 @@
       color:#59677d;font-size:13px;margin-top:9px;
     }
 
+    /* GALLERIA FOTO AGGIUNTIVE: FORMATO 4:5 */
     .foto-progetto-griglia {
-      display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(125px,1fr));
       gap:12px;margin-top:14px;
     }
     .foto-progetto-elemento {
       position:relative;min-width:0;background:#f0f4f9;
       border:1px solid #d5deea;padding:6px;
+      overflow:hidden;
     }
     .foto-progetto-elemento img {
-      display:block;width:100%;height:105px;object-fit:cover;
+      display:block;width:100%;
+      aspect-ratio:4/5;height:auto;
+      object-fit:cover;object-position:center;
     }
     .foto-progetto-elemento button {
       width:100%;margin-top:6px;padding:7px;border:0;
@@ -124,6 +134,7 @@
     .foto-progetto-nota {
       color:#555;font-size:13px;margin-top:8px;line-height:1.5;
     }
+
     .gestione-pulsanti {
       display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;
     }
@@ -136,12 +147,15 @@
     .pulsante-principale { background:#02287d;color:white; }
     .pulsante-pubblica { background:#168bd5;color:white; }
     .pulsante-annulla { background:#e5eaf1;color:#02287d; }
+
     .messaggio {
       display:none;padding:14px;margin-bottom:20px;
       font-weight:bold;border-radius:4px;
     }
     .messaggio.successo { display:block;background:#e2f7e9;color:#176b32; }
     .messaggio.errore { display:block;background:#ffe8e8;color:#a32121; }
+
+    /* FOTO COPERTINA NELL'ELENCO PROGETTI: 4:5 */
     .progetto-admin {
       display:flex;gap:20px;align-items:flex-start;
       background:white;padding:20px;margin-bottom:15px;
@@ -149,7 +163,11 @@
       border-left:5px solid #38aefb;
     }
     .progetto-admin img {
-      width:150px;height:115px;object-fit:cover;flex-shrink:0;
+      display:block;
+      width:150px;height:auto;
+      aspect-ratio:4/5;
+      object-fit:cover;object-position:center;
+      flex-shrink:0;
     }
     .progetto-admin-info { flex:1;min-width:0; }
     .progetto-admin h3 {
@@ -185,8 +203,13 @@
       .progetti-intro { padding:25px 6% 30px; }
       .progetti-intro p { font-size:15px; }
       .gestione-container { padding:25px 15px 60px; }
+
       .progetto-admin { flex-direction:column; }
-      .progetto-admin img { width:100%;height:190px; }
+      .progetto-admin img {
+        width:100%;max-width:300px;
+        height:auto;aspect-ratio:4/5;
+      }
+
       .gestione-box { padding:20px; }
       .gestione-box h2 { font-size:28px; }
     }
@@ -266,6 +289,7 @@
             <p class="foto-progetto-nota">
               Trascina la foto per scegliere quale parte mostrare.
               Puoi anche ingrandirla o rimpicciolirla con lo zoom.
+              Il formato finale sarà verticale 4:5.
             </p>
 
             <div id="crop-frame" class="crop-frame">
@@ -299,6 +323,7 @@
           <p class="foto-progetto-nota">
             Puoi selezionare più immagini insieme. La prima immagine del progetto
             resta la copertina; queste foto aggiuntive appariranno nella galleria.
+            Le anteprime vengono mostrate in formato verticale 4:5.
           </p>
           <div id="anteprima-foto-progetto" class="foto-progetto-griglia"></div>
         </div>
@@ -458,7 +483,7 @@
     }
 
     // -------------------------------------
-    // RITAGLIO COPERTINA 16:9
+    // RITAGLIO COPERTINA 4:5
     // -------------------------------------
 
     function aggiornaDimensioniCrop() {
@@ -623,8 +648,10 @@
       const sh = cropHeight / cropScale;
 
       const canvas = document.createElement('canvas');
+
+      // Dimensioni finali verticali 4:5
       canvas.width = 1200;
-      canvas.height = 675;
+      canvas.height = 1500;
 
       const context = canvas.getContext('2d');
 
