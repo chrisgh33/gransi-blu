@@ -231,17 +231,21 @@
       position: relative;
     }
 
+    /* PULSANTE CHIUSURA: UGUALE A PROGETTI */
+
     .articolo-dettaglio-chiudi {
       position: absolute;
       top: 10px;
       right: 18px;
+      z-index: 5;
+      width: 43px;
+      height: 43px;
       border: none;
-      background: none;
-      color: #02287d;
-      font-size: 38px;
+      border-radius: 50%;
+      background: #02287d;
+      color: white;
+      font-size: 27px;
       cursor: pointer;
-
-      /* CARATTERE NORMALE E X CENTRATA */
       font-family: Arial, sans-serif;
       font-style: normal !important;
       font-weight: 400;
@@ -251,6 +255,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      box-sizing: border-box;
     }
 
     .articolo-dettaglio h2 {
@@ -312,7 +317,7 @@
       align-items: flex-start;
     }
 
-    /* FOTO INTERNE ALL'ARTICOLO: FORMATO 4:5 */
+    /* FOTO INTERNE: FORMATO 4:5 */
 
     .articolo-galleria-slide img {
       display: block;
@@ -338,7 +343,7 @@
       pointer-events: none;
     }
 
-    /* FRECCE: CARATTERE NORMALE E CENTRATURA */
+    /* FRECCE CIRCOLARI E CENTRATE */
 
     .articolo-galleria-freccia {
       width: 42px;
@@ -350,7 +355,6 @@
       font-size: 34px;
       cursor: pointer;
       pointer-events: auto;
-
       font-family: Arial, sans-serif;
       font-style: normal !important;
       font-weight: 400;
@@ -368,38 +372,36 @@
       cursor: default;
     }
 
-    /* PALLINI: CENTRATURA E CARATTERE NORMALE */
+    /* PALLINI SOTTO LE FOTO */
 
     .articolo-galleria-dots {
       display: flex;
       justify-content: center;
-      gap: 8px;
-      padding-top: 13px;
+      align-items: center;
+      gap: 9px;
+      padding-top: 15px;
     }
 
     .articolo-galleria-dot {
-      width: 9px;
-      height: 9px;
+      width: 10px;
+      height: 10px;
+      min-width: 10px;
       padding: 0;
-      border: 0;
+      border: none;
       border-radius: 50%;
-      background: #c5d0df;
+      background: #aebed2;
       cursor: pointer;
-
       font-family: Arial, sans-serif;
       font-style: normal !important;
       font-weight: 400;
       line-height: 1;
-      text-align: center;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       box-sizing: border-box;
+      transition: background .2s, transform .2s;
     }
 
     .articolo-galleria-dot.attivo {
-      background: #168bd5;
-      transform: scale(1.25);
+      background: #38aefb;
+      transform: scale(1.3);
     }
 
     /* RESPONSIVE */
