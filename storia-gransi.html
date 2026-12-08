@@ -10,6 +10,7 @@
 
   <style>
     /* HEADER INTERNO: SOLO LOGO */
+
     .site-header {
       min-height: 82px;
       padding: 10px 7%;
@@ -39,7 +40,8 @@
       object-fit: contain;
     }
 
-    /* PULSANTE INDIETRO FUORI DALLA BARRA BLU */
+    /* PULSANTE INDIETRO */
+
     .storia-navigazione {
       padding: 18px 7% 0;
       background: transparent;
@@ -57,6 +59,8 @@
     .torna:hover {
       color: white;
     }
+
+    /* HERO */
 
     .storia-hero {
       background: #02287d;
@@ -83,6 +87,8 @@
       margin-top: 20px;
     }
 
+    /* INTRO */
+
     .storia-intro {
       background: #02287d;
       padding: 30px 7% 35px;
@@ -99,6 +105,8 @@
       line-height: 1.35;
       text-align: center;
     }
+
+    /* CONTENUTO */
 
     .storia-contenuto {
       max-width: 1600px;
@@ -267,27 +275,46 @@
       overflow: hidden;
     }
 
+    /* PULSANTE CHIUSURA: UGUALE A GIORNALINO E PROGETTI */
+
     .storia-chiudi {
       position: absolute;
       top: 12px;
       right: 12px;
       z-index: 10;
-      width: 40px;
-      height: 40px;
+      width: 43px;
+      height: 43px;
+      padding: 0;
       border: none;
       border-radius: 50%;
       background: #02287d;
       color: white;
-      font-size: 25px;
+      font-family: Arial, sans-serif !important;
+      font-size: 27px;
+      font-style: normal !important;
+      font-weight: 400;
+      line-height: 1;
+      text-align: center;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
     }
 
-    /* GALLERIA FOTOGRAFICA */
+    .storia-chiudi:hover {
+      background: #168bd5;
+    }
+
+    /* GALLERIA FOTOGRAFICA: FORMATO 4:5 */
 
     .storia-galleria {
       position: relative;
       width: 100%;
-      background: #06152d;
+      max-width: 560px;
+      aspect-ratio: 4 / 5;
+      margin: 0 auto;
+      background: white;
       overflow: hidden;
       display: none;
     }
@@ -295,6 +322,7 @@
     .storia-galleria-track {
       display: flex;
       width: 100%;
+      height: 100%;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
@@ -310,43 +338,53 @@
       flex: 0 0 100%;
       width: 100%;
       min-width: 100%;
-      height: 420px;
-      scroll-snap-align: start;
+      height: 100%;
+      scroll-snap-align: center;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #06152d;
+      background: white;
+      overflow: hidden;
     }
 
     .storia-galleria-slide img {
+      display: block;
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      display: block;
+      object-fit: cover;
+      object-position: center;
+      background: white;
     }
+
+    /* FRECCE CAROSELLO */
 
     .storia-galleria-freccia {
       position: absolute;
-      top: 50%;
+      top: 40%;
       transform: translateY(-50%);
       z-index: 3;
-      width: 42px;
-      height: 42px;
+      width: 43px;
+      height: 43px;
+      padding: 0;
       border: none;
       border-radius: 50%;
-      background: rgba(2,40,125,.85);
+      background: rgba(2, 40, 125, .85);
       color: white;
-      font-size: 25px;
+      font-family: Arial, sans-serif !important;
+      font-size: 27px;
+      font-style: normal !important;
+      font-weight: 400;
+      line-height: 1;
+      text-align: center;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: .2s;
+      box-sizing: border-box;
     }
 
     .storia-galleria-freccia:hover {
-      background: #38aefb;
-      color: #02287d;
+      background: #168bd5;
     }
 
     .storia-galleria-precedente {
@@ -357,32 +395,45 @@
       right: 12px;
     }
 
+    /* INDICATORI: IDENTICI A PROGETTI */
+
     .storia-galleria-indicatori {
       position: absolute;
-      bottom: 12px;
       left: 0;
       right: 0;
+      bottom: 0;
       z-index: 4;
       display: flex;
       justify-content: center;
-      gap: 7px;
+      align-items: center;
+      gap: 8px;
+      padding: 13px;
+      background: #07162f;
       pointer-events: none;
+      box-sizing: border-box;
     }
 
     .storia-galleria-pallino {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: rgba(255,255,255,.5);
-      border: none;
+      display: block;
+      flex: 0 0 9px;
+      width: 9px;
+      height: 9px;
+      min-width: 9px;
       padding: 0;
+      border: none;
+      border-radius: 50%;
+      background: #71819a;
       transition: .2s;
     }
 
     .storia-galleria-pallino.attivo {
+      flex-basis: 24px;
+      width: 24px;
+      border-radius: 10px;
       background: #38aefb;
-      transform: scale(1.25);
     }
+
+    /* CONTATORE */
 
     .storia-galleria-contatore {
       position: absolute;
@@ -391,11 +442,14 @@
       z-index: 4;
       background: rgba(2,40,125,.85);
       color: white;
+      font-family: Arial, sans-serif;
       font-size: 12px;
       font-weight: bold;
       padding: 7px 10px;
       border-radius: 20px;
     }
+
+    /* TESTO ARTICOLO */
 
     .storia-articolo-corpo {
       padding: 30px;
@@ -436,6 +490,8 @@
       box-sizing: border-box;
     }
 
+    /* TORNA HOME */
+
     .torna-home {
       display: inline-block;
       margin-top: 40px;
@@ -451,6 +507,8 @@
     .torna-home:hover {
       background: #38aefb;
     }
+
+    /* RESPONSIVE */
 
     @media (max-width: 1000px) {
       .storia-griglia {
@@ -521,14 +579,14 @@
         font-size: 15px;
       }
 
-      .storia-galleria-slide {
-        height: 280px;
+      .storia-galleria {
+        max-width: 100%;
       }
 
       .storia-galleria-freccia {
-        width: 35px;
-        height: 35px;
-        font-size: 21px;
+        width: 36px;
+        height: 36px;
+        font-size: 22px;
       }
     }
   </style>
@@ -537,13 +595,15 @@
 <body>
 
   <!-- BARRA BLU: SOLO LOGO -->
+
   <header class="site-header">
     <a href="index.html" class="brand">
       <img src="images/logo.png" alt="Gransi Blu">
     </a>
   </header>
 
-  <!-- PULSANTE INDIETRO: FUORI DALLA BARRA BLU -->
+  <!-- PULSANTE INDIETRO -->
+
   <div class="storia-navigazione">
     <a href="index.html" class="torna">← INDIETRO</a>
   </div>
@@ -588,7 +648,12 @@
 
     <article class="storia-articolo">
 
-      <button class="storia-chiudi" id="storiaChiudi" aria-label="Chiudi">×</button>
+      <button
+        type="button"
+        class="storia-chiudi"
+        id="storiaChiudi"
+        aria-label="Chiudi"
+      >×</button>
 
       <!-- GALLERIA FOTO -->
 
