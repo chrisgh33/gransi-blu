@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="it">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#02287d">
-  <title>Gransi Blu | Gol e Assist</title>
+  <title>Gransi Blu | Gol, Assist e Cartellini</title>
   <link rel="stylesheet" href="css/style.css">
 
   <style>
@@ -107,6 +106,10 @@
       gap: 12px;
     }
 
+    .evento-card.cartellino {
+      border-left-color: #f0c419;
+    }
+
     .evento-info { font-size: 20px; }
 
     .evento-info strong {
@@ -174,7 +177,7 @@
   <main class="eventi-container">
     <a href="admin.html" class="torna-admin">← TORNA ALL'ADMIN</a>
 
-    <h1>GOL <span>E ASSIST</span></h1>
+    <h1>GOL, ASSIST <span>E CARTELLINI</span></h1>
     <p class="sottotitolo">Gestione degli eventi della partita</p>
 
     <section class="eventi-pannello">
@@ -218,12 +221,19 @@
           <select id="tipo-evento" required>
             <option value="goal">⚽ Gol</option>
             <option value="assist">👟 Assist</option>
+            <option value="yellow_card">🟨 Cartellino giallo</option>
           </select>
         </div>
 
         <div class="campo">
           <label for="minuto">MINUTO (FACOLTATIVO)</label>
-          <input type="number" id="minuto" min="0" max="150" placeholder="Es. 25">
+          <input
+            type="number"
+            id="minuto"
+            min="0"
+            max="150"
+            placeholder="Es. 25"
+          >
         </div>
 
         <button type="submit" class="salva-evento" id="pulsante-salva">
@@ -390,13 +400,32 @@
 
       if (!data || data.length === 0) {
         elencoEventi.innerHTML =
-          '<div class="nessun-evento">Nessun gol o assist registrato.</div>';
+          '<div class="nessun-evento">Nessun evento registrato.</div>';
         return;
       }
 
       elencoEventi.innerHTML = data.map(evento => {
-        const icona = evento.event_type === 'goal' ? '⚽' : '👟';
-        const tipo = evento.event_type === 'goal' ? 'GOL' : 'ASSIST';
+        let icona = '📌';
+        let tipo = 'EVENTO';
+        let classe = '';
+
+        if (evento.event_type === 'goal') {
+          icona = '⚽';
+          tipo = 'GOL';
+        } else if (evento.event_type === 'assist') {
+          icona = '👟';
+          tipo = 'ASSIST';
+        } else if (
+          evento.event_type === 'yellow_card' ||
+          evento.event_type === 'cartellino_giallo' ||
+          String(evento.event_type).toLowerCase().includes('yellow') ||
+          String(evento.event_type).toLowerCase().includes('ammon')
+        ) {
+          icona = '🟨';
+          tipo = 'CARTELLINO GIALLO';
+          classe = 'cartellino';
+        }
+
         const squadra = evento.team_side === 'gransi_blu'
           ? 'GRANSI BLU'
           : 'AVVERSARI';
@@ -406,7 +435,7 @@
           : 'Minuto non indicato';
 
         return `
-          <div class="evento-card">
+          <div class="evento-card ${classe}">
             <div class="evento-info">
               <strong>${icona} ${tipo}</strong>
               ${escapeHTML(evento.player_name)}
