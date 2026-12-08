@@ -121,12 +121,12 @@
       box-shadow: 0 9px 24px rgba(0,0,0,.18);
     }
 
-    /* FOTO COPERTINA: FORMATO 4:5 */
+    /* COPERTINA ARTICOLO: FORMATO 3:2 */
 
     .articolo-card img {
       display: block;
       width: 100%;
-      aspect-ratio: 4 / 5;
+      aspect-ratio: 3 / 2;
       height: auto;
       object-fit: cover;
       object-position: center;
@@ -256,6 +256,14 @@
       margin-bottom: 25px;
     }
 
+    .articolo-dettaglio .testo {
+      font-size: 18px;
+      line-height: 1.8;
+      color: #222;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
     /* GALLERIA FOTO ARTICOLO */
 
     .articolo-galleria {
@@ -293,7 +301,7 @@
       align-items: flex-start;
     }
 
-    /* FOTO INTERNE: FORMATO 4:5 */
+    /* FOTO INTERNE ALL'ARTICOLO: FORMATO 4:5 */
 
     .articolo-galleria-slide img {
       display: block;
@@ -301,7 +309,6 @@
       max-width: 600px;
       aspect-ratio: 4 / 5;
       height: auto;
-      max-height: none;
       object-fit: cover;
       object-position: center;
       background: white;
@@ -358,14 +365,6 @@
     .articolo-galleria-dot.attivo {
       background: #168bd5;
       transform: scale(1.25);
-    }
-
-    .articolo-dettaglio .testo {
-      font-size: 18px;
-      line-height: 1.8;
-      color: #222;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
     }
 
     /* RESPONSIVE */
@@ -658,7 +657,8 @@
 
       // NELL'ARTICOLO COMPLETO SI USA SEMPRE LA FOTO ORIGINALE.
       if (article.cover_path) {
-        urls.push(urlCopertina(article.cover_path));
+        const url = urlCopertina(article.cover_path);
+        if (url) urls.push(url);
       }
 
       const { data: photos, error: photosError } = await supabase
