@@ -10,9 +10,10 @@
   "theme_color": "#02287d",
   "icons": [
     {
-      "src": "/images/logo.png",
+      "src": "/images/logo-app.webp",
       "sizes": "any",
-      "type": "image/png"
+      "type": "image/webp",
+      "purpose": "any"
     }
   ]
 }
