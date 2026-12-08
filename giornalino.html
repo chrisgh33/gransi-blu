@@ -121,11 +121,16 @@
       box-shadow: 0 9px 24px rgba(0,0,0,.18);
     }
 
+    /* FOTO COPERTINA: FORMATO 4:5 */
+
     .articolo-card img {
-      width: 100%;
-      height: 210px;
-      object-fit: cover;
       display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      height: auto;
+      object-fit: cover;
+      object-position: center;
+      margin: 0;
     }
 
     .articolo-card-contenuto {
@@ -251,21 +256,6 @@
       margin-bottom: 25px;
     }
 
-    .articolo-dettaglio img {
-      width: 100%;
-      max-height: 430px;
-      object-fit: cover;
-      margin-bottom: 25px;
-    }
-
-    .articolo-dettaglio .testo {
-      font-size: 18px;
-      line-height: 1.8;
-      color: #222;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-    }
-
     /* GALLERIA FOTO ARTICOLO */
 
     .articolo-galleria {
@@ -277,7 +267,7 @@
     .articolo-galleria-viewport {
       width: 100%;
       overflow: hidden;
-      background: #071b3d;
+      background: white;
     }
 
     .articolo-galleria-track {
@@ -298,16 +288,24 @@
       flex: 0 0 100%;
       width: 100%;
       scroll-snap-align: start;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
     }
+
+    /* FOTO INTERNE: FORMATO 4:5 */
 
     .articolo-galleria-slide img {
       display: block;
       width: 100%;
-      height: 430px;
-      max-height: 65vh;
-      object-fit: contain;
-      background: #071b3d;
-      margin: 0;
+      max-width: 600px;
+      aspect-ratio: 4 / 5;
+      height: auto;
+      max-height: none;
+      object-fit: cover;
+      object-position: center;
+      background: white;
+      margin: 0 auto;
     }
 
     .articolo-galleria-controlli {
@@ -362,6 +360,14 @@
       transform: scale(1.25);
     }
 
+    .articolo-dettaglio .testo {
+      font-size: 18px;
+      line-height: 1.8;
+      color: #222;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
     /* RESPONSIVE */
 
     @media (max-width: 850px) {
@@ -405,8 +411,7 @@
       }
 
       .articolo-galleria-slide img {
-        height: 300px;
-        max-height: 55vh;
+        max-width: 100%;
       }
 
       .articolo-galleria-freccia {
