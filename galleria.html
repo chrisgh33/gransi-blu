@@ -423,7 +423,7 @@
   <!-- PULSANTE INDIETRO: FUORI DALLA BARRA BLU -->
 
   <div class="squadra-navigazione">
-    <a href="index.html" class="torna">
+    <a href="index.html" class="torna" id="pulsante-indietro-pagina">
       ← INDIETRO
     </a>
   </div>
@@ -495,6 +495,25 @@
   </div>
 
   <script src="js/app.js"></script>
+
+  <script>
+    const pulsanteIndietroPagina = document.getElementById('pulsante-indietro-pagina');
+
+    pulsanteIndietroPagina.addEventListener('click', function(event) {
+      try {
+        const referrerInterno =
+          document.referrer &&
+          new URL(document.referrer).origin === window.location.origin;
+
+        if (referrerInterno && history.length > 1) {
+          event.preventDefault();
+          history.back();
+        }
+      } catch (errore) {
+        // Se il controllo non riesce, resta attivo il collegamento alla home.
+      }
+    });
+  </script>
 
   <script type="module">
     import { supabase } from './js/supabase.js';
