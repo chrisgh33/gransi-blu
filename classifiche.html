@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -277,7 +277,7 @@
   </header>
 
   <div class="classifica-navigazione">
-    <a href="index.html" class="torna">← INDIETRO</a>
+    <a href="index.html" class="torna" id="pulsante-indietro">← INDIETRO</a>
   </div>
 
   <main class="classifica-pagina">
@@ -353,6 +353,20 @@
       </p>
     </section>
   </main>
+
+  <script>
+    const pulsanteIndietro = document.getElementById('pulsante-indietro');
+
+    pulsanteIndietro.addEventListener('click', function(event) {
+      if (
+        document.referrer &&
+        new URL(document.referrer).origin === window.location.origin
+      ) {
+        event.preventDefault();
+        history.back();
+      }
+    });
+  </script>
 
   <script type="module">
     import { supabase } from './js/supabase.js';
@@ -491,3 +505,4 @@
 
 </body>
 </html>
+```
