@@ -60,10 +60,20 @@
       color: white;
     }
 
-    /* INTRO */
+    /* INTRO SQUADRA CON LOGO AFFIANCATO */
 
     .squadra-intro {
       padding: 85px 8% 45px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 45px;
+      box-sizing: border-box;
+    }
+
+    .squadra-intro-contenuto {
+      flex: 1 1 50%;
+      min-width: 0;
     }
 
     .squadra-intro h1 {
@@ -89,6 +99,15 @@
       letter-spacing: 3px;
       text-transform: uppercase;
       margin-top: 15px;
+    }
+
+    .squadra-intro-logo {
+      flex: 0 1 330px;
+      width: clamp(180px, 23vw, 260px);
+      height: clamp(180px, 23vw, 260px);
+      object-fit: contain;
+      display: block;
+      margin-left: auto;
     }
 
     /* SEZIONI RUOLI */
@@ -378,6 +397,30 @@
         padding: 16px 6% 0;
       }
 
+      .squadra-intro {
+        padding: 60px 6% 35px;
+        gap: 15px;
+      }
+
+      .squadra-intro-contenuto {
+        flex: 1 1 55%;
+      }
+
+      .squadra-intro h1 {
+        font-size: clamp(52px, 10vw, 80px);
+      }
+
+      .squadra-intro-logo {
+        flex: 0 1 40%;
+        width: clamp(110px, 30vw, 190px);
+        height: clamp(110px, 30vw, 190px);
+      }
+
+      .squadra-sottotitolo {
+        font-size: clamp(13px, 2.5vw, 19px);
+        letter-spacing: 2px;
+      }
+
       .rosa {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
@@ -385,10 +428,6 @@
 
       .ruolo-sezione {
         padding: 15px 6% 20px;
-      }
-
-      .squadra-intro {
-        padding: 60px 6% 35px;
       }
 
       .numero {
@@ -460,6 +499,24 @@
     }
 
     @media (max-width: 450px) {
+      .squadra-intro {
+        gap: 8px;
+      }
+
+      .squadra-intro h1 {
+        font-size: clamp(45px, 11vw, 58px);
+      }
+
+      .squadra-intro-logo {
+        width: 34vw;
+        height: 34vw;
+      }
+
+      .squadra-sottotitolo {
+        font-size: 12px;
+        letter-spacing: 1.5px;
+      }
+
       .statistiche {
         gap: 10px;
       }
@@ -499,14 +556,24 @@
   <main>
 
     <section class="squadra-intro">
-      <h1>
-        LA
-        <span>SQUADRA</span>
-      </h1>
 
-      <div class="squadra-sottotitolo">
-        GRANSI BLU · 2026/2027
+      <div class="squadra-intro-contenuto">
+        <h1>
+          LA
+          <span>SQUADRA</span>
+        </h1>
+
+        <div class="squadra-sottotitolo">
+          GRANSI BLU · 2026/2027
+        </div>
       </div>
+
+      <img
+        src="images/logo.png"
+        alt="Logo ufficiale Gransi Blu"
+        class="squadra-intro-logo"
+      >
+
     </section>
 
     <div id="messaggio-rosa">CARICAMENTO ROSA...</div>
