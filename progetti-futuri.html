@@ -126,16 +126,19 @@
       outline-offset: 4px;
     }
 
+    /* COPERTINA CARD: FORMATO 3:2 */
+
     .progetto-card img {
-      width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
       display: block;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      height: auto;
+      object-fit: cover;
+      object-position: center;
     }
 
     .progetto-card-senza-immagine {
-      height: 210px;
+      aspect-ratio: 3 / 2;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -262,12 +265,12 @@
       background: #168bd5;
     }
 
-    /* GALLERIA */
+    /* GALLERIA FOTO: FORMATO 4:5 */
 
     .progetto-galleria {
       position: relative;
       width: 100%;
-      background: #07162f;
+      background: white;
       overflow: hidden;
     }
 
@@ -288,24 +291,27 @@
     .progetto-galleria-slide {
       flex: 0 0 100%;
       width: 100%;
-      height: min(60vh, 550px);
       scroll-snap-align: center;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
-      background: #07162f;
+      background: white;
     }
 
     .progetto-galleria-slide img {
       display: block;
       width: 100%;
-      height: 100%;
-      object-fit: contain;
+      max-width: 600px;
+      aspect-ratio: 4 / 5;
+      height: auto;
+      object-fit: cover;
+      object-position: center;
+      background: white;
     }
 
     .progetto-galleria-freccia {
       position: absolute;
-      top: 50%;
+      top: 40%;
       transform: translateY(-50%);
       z-index: 2;
       width: 43px;
@@ -464,8 +470,8 @@
         max-height: 95vh;
       }
 
-      .progetto-galleria-slide {
-        height: 42vh;
+      .progetto-galleria-slide img {
+        max-width: 100%;
       }
 
       .progetto-modal-testo {
@@ -747,7 +753,7 @@
 
       const foto = [];
 
-      // La galleria del dettaglio usa sempre la fotografia originale.
+      // Nel dettaglio viene utilizzata la fotografia originale.
 
       if (progetto.image_path) {
         foto.push({
@@ -818,8 +824,8 @@
       card.setAttribute('role', 'button');
       card.setAttribute('aria-label', 'Apri progetto: ' + (progetto.title || ''));
 
-      // La copertina della card usa il ritaglio 16:9.
-      // Se il ritaglio non esiste, usa l'immagine originale.
+      // La copertina della card usa il formato 3:2.
+      // Se la miniatura non esiste, viene usata l'immagine originale.
 
       const percorsoCopertina = progetto.image_thumb_path || progetto.image_path;
 
@@ -920,7 +926,7 @@
         return;
       }
 
-      // Recupera tutte le foto aggiuntive dei progetti pubblicati.
+      // Recupera le foto aggiuntive dei progetti pubblicati.
 
       const idsProgetti = projects.map(progetto => progetto.id);
 
