@@ -585,8 +585,9 @@
           creaCard(golFatti, 'Gol fatti') +
           creaCard(golSubiti, 'Gol subiti') +
           creaCard(
-            `<span class="${differenzaReti > 0 ? 'differenza-positiva' : differenzaReti < 0 ? 'differenza-negativa' : 'differenza-neutra'}">${differenzaReti > 0 ? '+' : ''}${differenzaReti}</span>`,
-            'Differenza reti'
+            differenzaReti > 0 ? `+${differenzaReti}` : differenzaReti,
+            'Differenza reti',
+            ''
           ) +
           creaCard(cleanSheet, 'Clean sheet') +
           creaCard(statisticheGlobali.length, 'Giocatori');
