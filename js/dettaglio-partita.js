@@ -1,4 +1,3 @@
-
 import { supabase } from './supabase.js';
 
 const elementi = {
@@ -73,7 +72,7 @@ function mostraLogo(avversario) {
   if (percorsoLogo) {
     elementi.logoAvversario.innerHTML = `
       <img
-        src="${percorsoLogo}"
+        src="${escapeHTML(percorsoLogo)}"
         class="logo-squadra"
         alt="${escapeHTML(avversario)}"
         onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='flex';"
@@ -102,6 +101,23 @@ function mostraErrore(testo) {
       ← TORNA ALLE PARTITE
     </a>
   `;
+}
+
+// RICONOSCE I DIVERSI NOMI POSSIBILI DEL CARTELLINO GIALLO
+function èCartellinoGiallo(evento) {
+  const tipo = String(evento.event_type || '')
+    .toLowerCase()
+    .trim()
+    .replace(/[\s-]+/g, '_');
+
+  return [
+    'yellow_card',
+    'yellowcard',
+    'cartellino_giallo',
+    'cartellinogiallo',
+    'ammonizione',
+    'ammonizione_gialla'
+  ].includes(tipo);
 }
 
 async function caricaPartita() {
@@ -159,7 +175,7 @@ async function caricaPartita() {
     elementi.data.textContent =
       `${formattaData(partita.match_date)}${orario}${giornata} · ${stato}`;
 
-    // RECUPERA GOL E ASSIST
+    // RECUPERA TUTTI GLI EVENTI DELLA PARTITA
     const { data: eventi, error: erroreEventi } = await supabase
       .from('match_events')
       .select('id, player_id, player_name, event_type, team_side, minute')
@@ -170,10 +186,20 @@ async function caricaPartita() {
 
     const tuttiEventi = eventi || [];
 
+    // SEPARA I DIVERSI TIPI DI EVENTO
     const marcatori = tuttiEventi.filter(
       evento => evento.event_type === 'goal'
     );
 
+    const assist = tuttiEventi.filter(
+      evento => evento.event_type === 'assist'
+    );
+
+    const cartelliniGialli = tuttiEventi.filter(
+      evento => èCartellinoGiallo(evento)
+    );
+
+    // MOSTRA I MARCATORI
     if (marcatori.length === 0) {
       elementi.marcatori.innerHTML = `
         <div class="messaggio-convocati">
@@ -181,29 +207,38 @@ async function caricaPartita() {
         </div>
       `;
     } else {
-      elementi.marcatori.innerHTML = marcatori.map(evento => `
-        <div class="evento">
-          <span class="minuto">
-            ${evento.minute !== null
-              ? escapeHTML(evento.minute) + "'"
-              : '—'}
-          </span>
+      elementi.marcatori.innerHTML = marcatori.map(evento => {
+        const cartellini = evento.team_side === 'gransi_blu'
+          ? cartelliniGialli.filter(
+              cartellino => cartellino.player_id === evento.player_id
+            ).length
+          : 0;
 
-          ${escapeHTML(evento.player_name)}
+        return `
+          <div class="evento">
+            <span class="minuto">
+              ${evento.minute !== null
+                ? escapeHTML(evento.minute) + "'"
+                : '—'}
+            </span>
 
-          <div class="squadra-evento">
-            ${evento.team_side === 'gransi_blu'
-              ? 'GRANSI BLU'
-              : escapeHTML(avversario.toUpperCase())}
+            ${escapeHTML(evento.player_name)}
+
+            ${cartellini > 0
+              ? `<span class="cartellino-giallo" title="Cartellino giallo">🟨${cartellini > 1 ? cartellini : ''}</span>`
+              : ''}
+
+            <div class="squadra-evento">
+              ${evento.team_side === 'gransi_blu'
+                ? 'GRANSI BLU'
+                : escapeHTML(avversario.toUpperCase())}
+            </div>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
-    const assist = tuttiEventi.filter(
-      evento => evento.event_type === 'assist'
-    );
-
+    // MOSTRA GLI ASSIST
     if (assist.length === 0) {
       elementi.assist.innerHTML = `
         <div class="messaggio-convocati">
@@ -211,17 +246,29 @@ async function caricaPartita() {
         </div>
       `;
     } else {
-      elementi.assist.innerHTML = assist.map(evento => `
-        <div class="evento">
-          ${escapeHTML(evento.player_name)}
+      elementi.assist.innerHTML = assist.map(evento => {
+        const cartellini = evento.team_side === 'gransi_blu'
+          ? cartelliniGialli.filter(
+              cartellino => cartellino.player_id === evento.player_id
+            ).length
+          : 0;
 
-          <div class="squadra-evento">
-            ${evento.team_side === 'gransi_blu'
-              ? 'GRANSI BLU'
-              : escapeHTML(avversario.toUpperCase())}
+        return `
+          <div class="evento">
+            ${escapeHTML(evento.player_name)}
+
+            ${cartellini > 0
+              ? `<span class="cartellino-giallo" title="Cartellino giallo">🟨${cartellini > 1 ? cartellini : ''}</span>`
+              : ''}
+
+            <div class="squadra-evento">
+              ${evento.team_side === 'gransi_blu'
+                ? 'GRANSI BLU'
+                : escapeHTML(avversario.toUpperCase())}
+            </div>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     // RECUPERA CONVOCATI E PAGELLE
@@ -312,12 +359,24 @@ async function caricaPartita() {
           evento => evento.event_type === 'assist'
         ).length;
 
+        const numeroCartellini = cartelliniGialli.filter(
+          evento =>
+            evento.player_id === giocatore.id &&
+            evento.team_side === 'gransi_blu'
+        ).length;
+
+        // ICONE GOL, ASSIST E CARTELLINI
         const icone = `
           ${numeroGol > 0
             ? `<span title="Gol" class="icone-eventi">⚽${numeroGol > 1 ? numeroGol : ''}</span>`
             : ''}
+
           ${numeroAssist > 0
             ? `<span title="Assist" class="icone-eventi">👟${numeroAssist > 1 ? numeroAssist : ''}</span>`
+            : ''}
+
+          ${numeroCartellini > 0
+            ? `<span title="Cartellino giallo" class="icone-eventi cartellino-giallo">🟨${numeroCartellini > 1 ? numeroCartellini : ''}</span>`
             : ''}
         `;
 
@@ -331,7 +390,7 @@ async function caricaPartita() {
           : '';
 
         const mvp = giocatore.is_mvp
-          ? '<span class="mvp" title="Migliore in campo">⭐</span>'
+          ? `<span class="mvp" title="Migliore in campo">${numeroCartellini > 0 ? '🟨' : ''}⭐</span>`
           : '';
 
         contenuto += `
