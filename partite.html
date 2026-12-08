@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -35,7 +36,6 @@
       padding: 45px 7% 60px;
     }
 
-    /* TITOLO PRINCIPALE */
     .pagina-intro {
       text-align: left;
       margin: 25px 0 65px;
@@ -249,7 +249,7 @@
   </header>
 
   <div class="partite-navigazione">
-    <a href="index.html" class="torna" id="pulsante-indietro-pagina">← INDIETRO</a>
+    <a href="index.html" class="torna">← INDIETRO</a>
   </div>
 
   <main class="pagina-partite">
@@ -277,25 +277,6 @@
   </main>
 
   <script src="js/app.js"></script>
-
-  <script>
-    const pulsanteIndietroPagina = document.getElementById('pulsante-indietro-pagina');
-
-    pulsanteIndietroPagina.addEventListener('click', function(event) {
-      try {
-        const referrerInterno =
-          document.referrer &&
-          new URL(document.referrer).origin === window.location.origin;
-
-        if (referrerInterno && history.length > 1) {
-          event.preventDefault();
-          history.back();
-        }
-      } catch (errore) {
-        // In caso di errore, resta attivo il collegamento alla home.
-      }
-    });
-  </script>
 
   <script type="module">
     import { supabase } from './js/supabase.js';
