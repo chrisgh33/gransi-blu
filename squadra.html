@@ -40,7 +40,7 @@
       object-fit: contain;
     }
 
-    /* PULSANTE INDIETRO FUORI DALLA BARRA BLU */
+    /* PULSANTE INDIETRO */
 
     .squadra-navigazione {
       padding: 18px 7% 0;
@@ -59,6 +59,8 @@
     .torna:hover {
       color: white;
     }
+
+    /* INTRO */
 
     .squadra-intro {
       padding: 85px 8% 45px;
@@ -89,6 +91,8 @@
       margin-top: 15px;
     }
 
+    /* SEZIONI RUOLI */
+
     .ruolo-sezione {
       padding: 15px 5% 25px;
     }
@@ -116,17 +120,20 @@
 
     .giocatore {
       display: block;
+      width: 100%;
       min-width: 0;
+      box-sizing: border-box;
       background: #fff;
       color: #02287d;
+      border: 0;
       border-bottom: 4px solid #38aefb;
       padding: 12px;
       text-align: center;
       text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
       transition: all .25s ease;
     }
-
-    /* EFFETTO AZZURRO AL PASSAGGIO DEL MOUSE */
 
     .giocatore:hover {
       background: #38aefb;
@@ -178,25 +185,177 @@
       font-size: 18px;
     }
 
-    /* TABLET */
+    /* =====================================
+       MODALE PROFILO GIOCATORE
+    ===================================== */
 
-    @media (max-width: 1100px) and (min-width: 751px) {
-      .rosa {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 14px;
+    .profilo-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 25px 16px;
+      background: rgba(0, 10, 35, .90);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      overflow-y: auto;
+      box-sizing: border-box;
+    }
+
+    .profilo-modal.aperto {
+      display: flex;
+    }
+
+    .profilo-modal-contenuto {
+      position: relative;
+      width: 100%;
+      max-width: 1000px;
+      max-height: 90vh;
+      overflow-y: auto;
+      margin: auto;
+      padding: 45px 25px 30px;
+      background: #011b55;
+      border-bottom: 5px solid #38aefb;
+      box-sizing: border-box;
+      animation: aperturaProfilo .25s ease;
+    }
+
+    @keyframes aperturaProfilo {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
       }
 
-      .giocatore {
-        padding: 12px;
+      to {
+        opacity: 1;
+        transform: translateY(0);
       }
+    }
 
-      .numero {
-        font-size: 44px;
-      }
+    /* CHIUSURA MODALE */
 
-      .giocatore h3 {
-        font-size: 18px;
-      }
+    .profilo-modal-chiudi {
+      position: sticky;
+      top: 0;
+      float: right;
+      z-index: 10;
+      width: 43px;
+      height: 43px;
+      margin: -35px -15px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 50%;
+      background: #02287d;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      font-size: 27px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+
+    .profilo-modal-chiudi:hover {
+      background: #38aefb;
+      transform: rotate(90deg);
+    }
+
+    /* PROFILO GIOCATORE */
+
+    .profilo {
+      max-width: 900px;
+      margin: 10px auto;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .profilo-header {
+      text-align: center;
+      padding: 35px 20px;
+      background: linear-gradient(135deg, #02287d, #0646a5);
+      border: 2px solid #38aefb;
+      border-radius: 18px;
+    }
+
+    .foto-profilo {
+      width: 190px;
+      height: 190px;
+      object-fit: cover;
+      border: 4px solid #38aefb;
+      border-radius: 50%;
+      background: white;
+      margin: 0 auto 20px;
+      display: block;
+    }
+
+    .profilo-numero {
+      font-size: 100px;
+      line-height: 1;
+      color: #38aefb;
+      font-weight: 700;
+    }
+
+    .profilo-nome {
+      font-size: clamp(32px, 7vw, 55px);
+      font-style: italic;
+      text-transform: uppercase;
+      margin: 15px 0 5px;
+      color: #fff;
+    }
+
+    .profilo-sottotitolo {
+      color: #38aefb;
+      letter-spacing: 3px;
+    }
+
+    .titolo-statistiche {
+      margin: 40px 0 20px;
+      font-size: 30px;
+      font-style: italic;
+      color: #38aefb;
+    }
+
+    .statistiche {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .statistica {
+      background: #ffffff;
+      color: #02287d;
+      border-radius: 12px;
+      padding: 22px 10px;
+      text-align: center;
+    }
+
+    .statistica .valore {
+      display: block;
+      font-size: 38px;
+      font-weight: 700;
+    }
+
+    .statistica .etichetta {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .giallo .valore {
+      color: #c58b00;
+    }
+
+    .rosso .valore {
+      color: #d62828;
+    }
+
+    #messaggio-profilo {
+      text-align: center;
+      color: white;
+      margin: 20px 0;
     }
 
     /* TELEFONO */
@@ -247,13 +406,81 @@
       .giocatore p {
         font-size: 12px;
       }
+
+      .profilo-modal {
+        padding: 12px 8px;
+        align-items: flex-start;
+      }
+
+      .profilo-modal-contenuto {
+        max-height: 96vh;
+        padding: 40px 8px 20px;
+      }
+
+      .profilo {
+        margin: 5px auto;
+        padding: 10px;
+      }
+
+      .profilo-header {
+        padding: 30px 12px;
+      }
+
+      .profilo-numero {
+        font-size: 80px;
+      }
+
+      .foto-profilo {
+        width: 150px;
+        height: 150px;
+      }
+
+      .statistica {
+        padding: 18px 5px;
+      }
+
+      .statistica .valore {
+        font-size: 32px;
+      }
+
+      .statistica .etichetta {
+        font-size: 12px;
+      }
+
+      .titolo-statistiche {
+        font-size: 25px;
+        margin-top: 30px;
+      }
+
+      .profilo-modal-chiudi {
+        margin: -32px -2px 0 0;
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+    @media (max-width: 450px) {
+      .statistiche {
+        gap: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .profilo-modal-contenuto {
+        animation: none;
+      }
+
+      .giocatore,
+      .profilo-modal-chiudi {
+        transition: none;
+      }
     }
   </style>
 </head>
 
 <body>
 
-  <!-- BARRA BLU: SOLO LOGO -->
+  <!-- HEADER GRANSI BLU -->
 
   <header class="site-header">
     <a href="index.html" class="brand">
@@ -261,7 +488,7 @@
     </a>
   </header>
 
-  <!-- PULSANTE INDIETRO: FUORI DALLA BARRA BLU -->
+  <!-- INDIETRO -->
 
   <div class="squadra-navigazione">
     <a href="index.html" class="torna">
@@ -306,12 +533,112 @@
 
   </main>
 
+  <!-- MODALE PROFILO GIOCATORE -->
+
+  <div
+    class="profilo-modal"
+    id="profiloModal"
+    aria-hidden="true"
+  >
+
+    <div
+      class="profilo-modal-contenuto"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="nome"
+    >
+
+      <button
+        type="button"
+        class="profilo-modal-chiudi"
+        id="chiudiProfilo"
+        aria-label="Chiudi profilo"
+      >×</button>
+
+      <main class="profilo">
+
+        <div id="messaggio-profilo">CARICAMENTO GIOCATORE...</div>
+
+        <section class="profilo-header" id="profilo-header" hidden>
+
+          <img
+            class="foto-profilo"
+            id="foto"
+            src="images/logo.png"
+            alt="Foto giocatore"
+          >
+
+          <div class="profilo-numero" id="numero"></div>
+          <h1 class="profilo-nome" id="nome"></h1>
+          <div class="profilo-sottotitolo" id="ruolo"></div>
+
+        </section>
+
+        <div id="contenuto-statistiche" hidden>
+
+          <h2 class="titolo-statistiche">STATISTICHE STAGIONALI</h2>
+
+          <section class="statistiche">
+
+            <div class="statistica">
+              <span class="valore" id="presenze">0</span>
+              <span class="etichetta">PRESENZE</span>
+            </div>
+
+            <div class="statistica">
+              <span class="valore" id="gol">0</span>
+              <span class="etichetta">GOL</span>
+            </div>
+
+            <div class="statistica">
+              <span class="valore" id="assist">0</span>
+              <span class="etichetta">ASSIST</span>
+            </div>
+
+            <div class="statistica">
+              <span class="valore" id="minuti">0'</span>
+              <span class="etichetta">MINUTI</span>
+            </div>
+
+            <div class="statistica giallo">
+              <span class="valore" id="gialli">0</span>
+              <span class="etichetta">🟨 CARTELLINI GIALLI</span>
+            </div>
+
+            <div class="statistica rosso">
+              <span class="valore" id="rossi">0</span>
+              <span class="etichetta">🟥 CARTELLINI ROSSI</span>
+            </div>
+
+          </section>
+
+        </div>
+
+      </main>
+
+    </div>
+  </div>
+
   <footer>
     © 2026 GRANSI BLU · SITO UFFICIALE
   </footer>
 
+  <!-- JAVASCRIPT -->
+
   <script type="module">
-    const messaggio = document.getElementById('messaggio-rosa');
+    import { supabase } from './js/supabase.js';
+
+    const messaggioRosa = document.getElementById('messaggio-rosa');
+
+    const modal = document.getElementById('profiloModal');
+    const chiudiModal = document.getElementById('chiudiProfilo');
+
+    const messaggioProfilo = document.getElementById('messaggio-profilo');
+    const profiloHeader = document.getElementById('profilo-header');
+    const contenutoStatistiche = document.getElementById('contenuto-statistiche');
+
+    let ultimoElementoAttivo = null;
+    let caricamentoInCorso = false;
 
     const gruppi = {
       'Portiere': {
@@ -332,11 +659,184 @@
       }
     };
 
+    /* APERTURA MODALE */
+
+    async function apriProfilo(giocatore) {
+      ultimoElementoAttivo = document.activeElement;
+
+      modal.classList.add('aperto');
+      modal.setAttribute('aria-hidden', 'false');
+
+      document.body.style.overflow = 'hidden';
+
+      chiudiModal.focus();
+
+      await caricaProfilo(giocatore);
+    }
+
+    /* CHIUSURA MODALE */
+
+    function chiudiProfilo() {
+      if (caricamentoInCorso) return;
+
+      modal.classList.remove('aperto');
+      modal.setAttribute('aria-hidden', 'true');
+
+      document.body.style.overflow = '';
+
+      if (ultimoElementoAttivo) {
+        ultimoElementoAttivo.focus();
+      }
+    }
+
+    chiudiModal.addEventListener('click', chiudiProfilo);
+
+    modal.addEventListener('click', evento => {
+      if (evento.target === modal) {
+        chiudiProfilo();
+      }
+    });
+
+    document.addEventListener('keydown', evento => {
+      if (
+        evento.key === 'Escape' &&
+        modal.classList.contains('aperto')
+      ) {
+        chiudiProfilo();
+      }
+    });
+
+    /* CARICAMENTO PROFILO E STATISTICHE */
+
+    async function caricaProfilo(giocatore) {
+      if (caricamentoInCorso) return;
+
+      caricamentoInCorso = true;
+
+      messaggioProfilo.textContent = 'CARICAMENTO GIOCATORE...';
+      profiloHeader.hidden = true;
+      contenutoStatistiche.hidden = true;
+
+      try {
+        const foto = document.getElementById('foto');
+
+        foto.src = giocatore.photo_url || 'images/logo.png';
+
+        foto.onerror = function () {
+          this.onerror = null;
+          this.src = 'images/logo.png';
+        };
+
+        document.getElementById('numero').textContent =
+          giocatore.shirt_number;
+
+        document.getElementById('nome').textContent =
+          `${giocatore.first_name} ${giocatore.last_name}`;
+
+        document.getElementById('ruolo').textContent =
+          `${giocatore.role.toUpperCase()} · VENEZIA LEAGUE`;
+
+        const { data: partite, error: errorePartite } = await supabase
+          .from('matches')
+          .select('id')
+          .eq('status', 'terminata');
+
+        if (errorePartite) {
+          throw new Error('ERRORE PARTITE: ' + errorePartite.message);
+        }
+
+        const idPartite = (partite || []).map(partita => partita.id);
+
+        let presenze = 0;
+        let minuti = 0;
+        let gol = 0;
+        let assist = 0;
+        let gialli = 0;
+        let rossi = 0;
+
+        if (idPartite.length > 0) {
+
+          const { data: partecipazioni, error: errorePresenze } =
+            await supabase
+              .from('match_players')
+              .select('match_id, minutes_played')
+              .eq('player_id', giocatore.id)
+              .in('match_id', idPartite);
+
+          if (errorePresenze) {
+            throw new Error('ERRORE PRESENZE: ' + errorePresenze.message);
+          }
+
+          (partecipazioni || []).forEach(partecipazione => {
+            const minutiGiocati =
+              Number(partecipazione.minutes_played) || 0;
+
+            if (minutiGiocati > 0) {
+              presenze++;
+              minuti += minutiGiocati;
+            }
+          });
+
+          const { data: eventi, error: erroreEventi } = await supabase
+            .from('match_events')
+            .select('event_type')
+            .eq('player_id', giocatore.id)
+            .eq('team_side', 'gransi_blu')
+            .in('match_id', idPartite);
+
+          if (erroreEventi) {
+            throw new Error('ERRORE EVENTI: ' + erroreEventi.message);
+          }
+
+          (eventi || []).forEach(evento => {
+            switch (evento.event_type) {
+              case 'goal':
+                gol++;
+                break;
+
+              case 'assist':
+                assist++;
+                break;
+
+              case 'yellow_card':
+                gialli++;
+                break;
+
+              case 'red_card':
+                rossi++;
+                break;
+            }
+          });
+        }
+
+        document.getElementById('presenze').textContent = presenze;
+        document.getElementById('gol').textContent = gol;
+        document.getElementById('assist').textContent = assist;
+        document.getElementById('minuti').textContent = minuti + "'";
+        document.getElementById('gialli').textContent = gialli;
+        document.getElementById('rossi').textContent = rossi;
+
+        profiloHeader.hidden = false;
+        contenutoStatistiche.hidden = false;
+
+        messaggioProfilo.textContent = '';
+
+      } catch (errore) {
+        console.error('Errore caricamento profilo:', errore);
+
+        messaggioProfilo.textContent =
+          errore.message || 'ERRORE CARICAMENTO GIOCATORE.';
+
+      } finally {
+        caricamentoInCorso = false;
+      }
+    }
+
+    /* CARICAMENTO ROSA */
+
     async function caricaRosa() {
       try {
-        messaggio.textContent = 'CARICAMENTO ROSA...';
-
-        const { supabase } = await import('./js/supabase.js');
+        messaggioRosa.textContent = 'CARICAMENTO ROSA...';
 
         const { data: giocatori, error } = await supabase
           .from('players')
@@ -354,7 +854,7 @@
         });
 
         if (!giocatori || giocatori.length === 0) {
-          messaggio.textContent = 'NESSUN GIOCATORE DISPONIBILE.';
+          messaggioRosa.textContent = 'NESSUN GIOCATORE DISPONIBILE.';
           return;
         }
 
@@ -373,9 +873,18 @@
 
           sezione.hidden = false;
 
-          const card = document.createElement('a');
+          const card = document.createElement('button');
+          card.type = 'button';
           card.className = 'giocatore';
-          card.href = `giocatore.html?id=${encodeURIComponent(giocatore.id)}`;
+
+          card.setAttribute(
+            'aria-label',
+            `Apri il profilo di ${giocatore.first_name} ${giocatore.last_name}`
+          );
+
+          card.addEventListener('click', () => {
+            apriProfilo(giocatore);
+          });
 
           const foto = document.createElement('img');
           foto.className = 'foto-rosa';
@@ -403,14 +912,14 @@
           giocatoriVisualizzati++;
         });
 
-        messaggio.textContent = giocatoriVisualizzati > 0
+        messaggioRosa.textContent = giocatoriVisualizzati > 0
           ? `${giocatoriVisualizzati} GIOCATORI IN ROSA`
           : 'NON CI SONO GIOCATORI CON UN RUOLO VALIDO.';
 
       } catch (errore) {
         console.error('Errore caricamento rosa:', errore);
 
-        messaggio.textContent =
+        messaggioRosa.textContent =
           'ERRORE CARICAMENTO ROSA: ' +
           (errore.message || 'Errore sconosciuto. Controlla la connessione.');
       }
