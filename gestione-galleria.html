@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -163,6 +162,48 @@
         Le foto vengono caricate una alla volta e salvate inizialmente come nascoste.
         Il limite impostato in questa pagina è di 20 MB per fotografia.
       </div>
+    </section>
+
+    <!-- IMPORTAZIONE DA GOOGLE DRIVE -->
+    <section class="blocco-galleria">
+      <h2>IMPORTA DA GOOGLE DRIVE</h2>
+      <p class="descrizione">
+        Incolla il link di una cartella Google Drive condivisa. Potrai visualizzare le fotografie,
+        selezionare soltanto quelle da importare e scegliere la copertina della giornata.
+        Le immagini verranno copiate nel bucket della galleria e resteranno inizialmente nascoste.
+      </p>
+      <form id="form-drive" class="form-caricamento">
+        <div class="campo">
+          <label for="giornata-drive">Giornata</label>
+          <input type="number" id="giornata-drive" min="1" max="99" placeholder="Es. 1" required>
+        </div>
+        <div class="campo">
+          <label for="link-drive">Link cartella Google Drive</label>
+          <input type="url" id="link-drive" placeholder="https://drive.google.com/drive/folders/..." required>
+        </div>
+        <div class="campo intero">
+          <button class="pulsante" id="visualizza-drive" type="submit">VISUALIZZA FOTO DA DRIVE</button>
+        </div>
+      </form>
+      <div id="messaggio-drive" class="messaggio"></div>
+      <div id="area-drive" style="display:none">
+        <hr class="separatore">
+        <h2>SELEZIONA LE FOTOGRAFIE</h2>
+        <p class="descrizione">Seleziona le foto da importare. Il download avviene solo per le immagini selezionate.</p>
+        <div class="toolbar">
+          <button type="button" class="pulsante secondario" id="seleziona-drive">SELEZIONA TUTTE</button>
+          <button type="button" class="pulsante secondario" id="deseleziona-drive">DESELEZIONA TUTTE</button>
+          <button type="button" class="pulsante" id="importa-drive" disabled>IMPORTA SELEZIONATE</button>
+        </div>
+        <div class="contatore" id="contatore-drive">0 FOTO SELEZIONATE</div>
+        <div class="info-selezione" id="copertina-drive">NESSUNA COPERTINA SCELTA.</div>
+        <div class="progresso" id="progresso-drive">
+          <div class="progresso-testo" id="progresso-drive-testo">CARICAMENTO...</div>
+          <div class="progresso-barra"><div class="progresso-riempimento" id="progresso-drive-barra"></div></div>
+        </div>
+        <div id="anteprime-drive" class="griglia"></div>
+      </div>
+      <div class="nota">La funzione Google Drive accetta immagini JPEG, PNG, GIF e WEBP fino a 10 MB ciascuna. Le foto importate non vengono pubblicate automaticamente.</div>
     </section>
 
     <!-- GESTIONE FOTO GIÀ CARICATE -->
@@ -576,7 +617,7 @@
 
         progressoRiempimento.style.width =
           `${Math.round(((i+1)/daImportare.length)*100)}%`;
-      }
+                }
 
       let erroreCopertina = null;
 
@@ -637,11 +678,189 @@
 
     pulsanteImporta.addEventListener('click',importaFotografie);
 
+
+    // -------------------------
+    // IMPORTAZIONE DA GOOGLE DRIVE
+    // -------------------------
+    const DRIVE_FUNCTION_URL = 'https://pslmshndbemxtfhkazjl.supabase.co/functions/v1/google-drive-gallery';
+    let fileDrive = [];
+    let selezioneDrive = new Set();
+    let copertinaDrive = null;
+    let importDriveInCorso = false;
+
+    function estraiFolderId(link) {
+      let url;
+      try { url = new URL(link); } catch { throw new Error('INSERISCI UN LINK GOOGLE DRIVE VALIDO.'); }
+      if (!['drive.google.com','www.drive.google.com'].includes(url.hostname)) {
+        throw new Error('IL LINK DEVE APPARTENERE A GOOGLE DRIVE.');
+      }
+      const match = url.pathname.match(/\/folders\/([A-Za-z0-9_-]+)/);
+      const id = match?.[1] || url.searchParams.get('id');
+      if (!id || !/^[A-Za-z0-9_-]{1,256}$/.test(id)) throw new Error('NON RIESCO A TROVARE L’ID DELLA CARTELLA NEL LINK.');
+      return id;
+    }
+
+    async function richiestaDrive(payload, binaria = false) {
+      const {data: sessionData, error: sessionError} = await supabase.auth.getSession();
+      if (sessionError) throw sessionError;
+      const session = sessionData.session;
+      if (!session?.access_token) throw new Error('SESSIONE SCADUTA. ACCEDI DI NUOVO COME AMMINISTRATORE.');
+      const apiKey = supabase.supabaseKey;
+      if (!apiKey) throw new Error('CHIAVE API SUPABASE NON DISPONIBILE NEL CLIENT.');
+      const response = await fetch(DRIVE_FUNCTION_URL, {
+        method:'POST',
+        headers:{'Content-Type':'application/json','Authorization':`Bearer ${session.access_token}`,'apikey':apiKey},
+        body:JSON.stringify(payload)
+      });
+      if (!response.ok) {
+        let dettaglio = '';
+        try { const body = await response.json(); dettaglio = body.error || body.message || JSON.stringify(body); }
+        catch { dettaglio = await response.text(); }
+        throw new Error(`GOOGLE DRIVE (${response.status}): ${dettaglio || response.statusText}`);
+      }
+      return binaria ? response.blob() : response.json();
+    }
+
+    function aggiornaContatoreDrive() {
+      const n = selezioneDrive.size;
+      $('contatore-drive').textContent = `${n} ${n === 1 ? 'FOTO SELEZIONATA' : 'FOTO SELEZIONATE'}`;
+      $('importa-drive').disabled = n === 0 || importDriveInCorso;
+      $('copertina-drive').textContent = copertinaDrive === null
+        ? 'NESSUNA COPERTINA SCELTA.'
+        : `★ COPERTINA: ${fileDrive[copertinaDrive]?.name || ''}`;
+      $('anteprime-drive').querySelectorAll('.card-foto').forEach(card => {
+        const i = Number(card.dataset.index);
+        card.classList.toggle('selezionata',selezioneDrive.has(i));
+        const check = card.querySelector('.checkbox-drive');
+        const radio = card.querySelector('.radio-drive');
+        if (check) check.checked = selezioneDrive.has(i);
+        if (radio) radio.checked = copertinaDrive === i;
+      });
+    }
+
+    function disegnaDrive() {
+      $('anteprime-drive').innerHTML = fileDrive.map((file,i) => `
+        <article class="card-foto ${selezioneDrive.has(i) ? 'selezionata' : ''}" data-index="${i}">
+          <label class="card-check"><input class="checkbox-drive" type="checkbox" ${selezioneDrive.has(i) ? 'checked' : ''}> SELEZIONA FOTO</label>
+          <img src="${escapeHTML(file.thumbnailLink || `https://drive.google.com/thumbnail?id=${encodeURIComponent(file.id)}&sz=w600`)}" alt="${escapeHTML(file.name)}" loading="lazy">
+          <div class="dettagli"><h3>${escapeHTML(file.name)}</h3><p>${escapeHTML(file.mimeType || 'Immagine')}</p>
+            <label class="scelta-copertina"><input class="radio-drive" type="radio" name="copertina-drive" ${copertinaDrive === i ? 'checked' : ''}><span>${copertinaDrive === i ? '★ COPERTINA SCELTA' : '★ IMPOSTA COME COPERTINA'}</span></label>
+          </div>
+        </article>`).join('');
+      aggiornaContatoreDrive();
+    }
+
+    $('form-drive').addEventListener('submit',async event => {
+      event.preventDefault();
+      if (!amministratoreAutorizzato || importDriveInCorso) return;
+      const giornata = Number($('giornata-drive').value);
+      if (!giornata || giornata < 1 || giornata > 99) {
+        mostraMessaggio($('messaggio-drive'),'INSERISCI UNA GIORNATA VALIDA.',true); return;
+      }
+      try {
+        const folderId = estraiFolderId($('link-drive').value.trim());
+        $('visualizza-drive').disabled = true;
+        mostraMessaggio($('messaggio-drive'),'RICERCA DELLE FOTOGRAFIE SU GOOGLE DRIVE...');
+        const risultato = await richiestaDrive({folderId});
+        fileDrive = (risultato.files || []).filter(f => ['image/jpeg','image/png','image/gif','image/webp'].includes(f.mimeType));
+        selezioneDrive = new Set(fileDrive.map((_,i) => i));
+        copertinaDrive = null;
+        if (!fileDrive.length) {
+          $('area-drive').style.display = 'none';
+          mostraMessaggio($('messaggio-drive'),'NESSUNA IMMAGINE COMPATIBILE TROVATA NELLA CARTELLA.',true);
+          return;
+        }
+        $('area-drive').style.display = 'block';
+        disegnaDrive();
+        mostraMessaggio($('messaggio-drive'),`TROVATE ${fileDrive.length} FOTOGRAFIE. SONO TUTTE SELEZIONATE.${risultato.truncated ? '\nATTENZIONE: LA CARTELLA CONTIENE ALTRE FOTO OLTRE AL LIMITE DI RICERCA.' : ''}`);
+        $('area-drive').scrollIntoView({behavior:'smooth',block:'start'});
+      } catch(error) {
+        console.error(error);
+        mostraMessaggio($('messaggio-drive'),error.message || 'ERRORE DURANTE LA LETTURA DELLA CARTELLA.',true);
+      } finally { $('visualizza-drive').disabled = false; }
+    });
+
+    $('anteprime-drive').addEventListener('change',event => {
+      if (importDriveInCorso) return;
+      const card = event.target.closest('.card-foto');
+      if (!card) return;
+      const i = Number(card.dataset.index);
+      if (event.target.classList.contains('checkbox-drive')) {
+        if (event.target.checked) selezioneDrive.add(i); else selezioneDrive.delete(i);
+      }
+      if (event.target.classList.contains('radio-drive')) {
+        copertinaDrive = i; selezioneDrive.add(i);
+      }
+      aggiornaContatoreDrive();
+    });
+    $('seleziona-drive').addEventListener('click',() => { if (!importDriveInCorso) { fileDrive.forEach((_,i)=>selezioneDrive.add(i)); aggiornaContatoreDrive(); } });
+    $('deseleziona-drive').addEventListener('click',() => { if (!importDriveInCorso) { selezioneDrive.clear(); if (copertinaDrive !== null) selezioneDrive.add(copertinaDrive); aggiornaContatoreDrive(); } });
+
+    $('importa-drive').addEventListener('click',async () => {
+      if (!amministratoreAutorizzato || importDriveInCorso) return;
+      const giornata = Number($('giornata-drive').value);
+      const folderId = (() => { try { return estraiFolderId($('link-drive').value.trim()); } catch { return null; } })();
+      const indici = [...selezioneDrive].sort((a,b)=>a-b);
+      if (!folderId || !indici.length) return;
+      if (!confirm(`Vuoi importare ${indici.length} fotografie nella ${giornata}ª giornata?\n\nLe fotografie saranno inizialmente nascoste.`)) return;
+      importDriveInCorso = true;
+      ['importa-drive','seleziona-drive','deseleziona-drive','visualizza-drive'].forEach(id => $(id).disabled = true);
+      $('progresso-drive').classList.add('visibile');
+      $('progresso-drive-barra').style.width = '0%';
+      let caricate = 0, idCopertina = null;
+      const errori = [];
+      for (let pos=0; pos<indici.length; pos++) {
+        const index = indici[pos], file = fileDrive[index];
+        $('progresso-drive-testo').textContent = `IMPORTAZIONE ${pos+1} DI ${indici.length}: ${file.name}`;
+        try {
+          const blob = await richiestaDrive({action:'download',folderId,fileId:file.id},true);
+          if (blob.size > 10 * 1024 * 1024) throw new Error('FILE SUPERIORE A 10 MB.');
+          const mime = blob.type || file.mimeType;
+          if (!['image/jpeg','image/png','image/gif','image/webp'].includes(mime)) throw new Error('FORMATO IMMAGINE NON SUPPORTATO.');
+          const pulito = file.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9._-]/g,'_');
+          const percorso = `giornata-${giornata}/${generaId()}-${pulito || 'foto'}`;
+          const {error:uploadError} = await supabase.storage.from(BUCKET).upload(percorso,blob,{contentType:mime,upsert:false});
+          if (uploadError) throw uploadError;
+          const {data:nuovaFoto,error:dbError} = await supabase.from('gallery_photos').insert({
+            matchday:giornata,drive_file_id:file.id,folder_id:folderId,file_name:file.name,
+            storage_path:percorso,published:false,sort_order:0,is_cover:false
+          }).select('id').single();
+          if (dbError) { await supabase.storage.from(BUCKET).remove([percorso]); throw dbError; }
+          caricate++;
+          if (index === copertinaDrive) idCopertina = nuovaFoto.id;
+        } catch(error) {
+          console.error('Errore importazione Drive:',file.name,error);
+          errori.push(`${file.name}: ${error.message || 'Errore sconosciuto'}`);
+        }
+        $('progresso-drive-barra').style.width = `${Math.round(((pos+1)/indici.length)*100)}%`;
+      }
+      let erroreCopertina = null;
+      if (idCopertina) {
+        const {error:resetError} = await supabase.from('gallery_photos').update({is_cover:false}).eq('matchday',giornata);
+        if (resetError) erroreCopertina = resetError;
+        else {
+          const {error:coverError} = await supabase.from('gallery_photos').update({is_cover:true}).eq('id',idCopertina);
+          if (coverError) erroreCopertina = coverError;
+        }
+      }
+      importDriveInCorso = false;
+      ['seleziona-drive','deseleziona-drive','visualizza-drive'].forEach(id => $(id).disabled = false);
+      $('importa-drive').disabled = false;
+      $('progresso-drive-testo').textContent = `OPERAZIONE TERMINATA: ${caricate} FOTO CARICATE SU ${indici.length}.`;
+      let testo = `${caricate} FOTO IMPORTATE CORRETTAMENTE.\nSONO TUTTE NASCOSTE.`;
+      if (idCopertina && !erroreCopertina) testo += '\nCOPERTINA AGGIORNATA.';
+      if (erroreCopertina) testo += `\nERRORE COPERTINA: ${erroreCopertina.message}`;
+      if (errori.length) testo += `\n\nERRORI (${errori.length}):\n${errori.slice(0,10).join('\n')}`;
+      mostraMessaggio($('messaggio-drive'),testo,errori.length>0 || Boolean(erroreCopertina));
+      indici.forEach(i=>selezioneDrive.delete(i));
+      aggiornaContatoreDrive();
+      try { await caricaListaFoto(); } catch(error) { mostraMessaggio($('messaggio-drive'),testo+`\nERRORE AGGIORNAMENTO ELENCO: ${error.message}`,true); }
+    });
+
     // -------------------------
     // ELENCO E FILTRI
     // -------------------------
-
-    function fotoFiltrate() {
+        function fotoFiltrate() {
       const giornata = $('filtro-giornata').value;
       const stato = $('filtro-stato').value;
       const ricerca = $('filtro-ricerca').value.trim().toLowerCase();
