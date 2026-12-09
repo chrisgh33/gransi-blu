@@ -9,11 +9,9 @@
   "background_color": "#02287d",
   "theme_color": "#02287d",
   "icons": [
-    {
-      "src": "/images/logo-app.webp",
-      "sizes": "any",
-      "type": "image/webp",
-      "purpose": "any"
-    }
-  ]
-}
+  {
+    "src": "/images/logo.png",
+    "sizes": "any",
+    "type": "image/png"
+  }
+]
