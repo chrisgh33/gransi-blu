@@ -328,10 +328,9 @@
         .eq('user_id', sessionData.session.user.id)
         .maybeSingle();
 
-        console.log('SESSIONE:', sessionData.session.user.id);
-console.log('ADMIN:', admin);
-console.log('ERRORE:', error);
-
+       alert('SESSIONE: ' + sessionData.session.user.id +
+      '\nADMIN: ' + JSON.stringify(admin) +
+      '\nERRORE: ' + JSON.stringify(error));
       if (error) throw error;
 
       if (!admin) {
