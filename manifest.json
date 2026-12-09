@@ -9,9 +9,11 @@
   "background_color": "#02287d",
   "theme_color": "#02287d",
   "icons": [
-  {
-    "src": "/images/logo.png",
-    "sizes": "any",
-    "type": "image/png"
-  }
-]
+    {
+      "src": "/images/logo-app-gransi-blu.jpeg",
+      "sizes": "1024x1024",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
