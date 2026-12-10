@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -14,7 +13,7 @@
 
   <!-- ICONA E INSTALLAZIONE SU SCHERMATA HOME -->
   <link rel="icon" type="image/png" href="images/logo.png">
-<link rel="apple-touch-icon" href="/images/logo-app-gransi-blu.jpeg">
+  <link rel="apple-touch-icon" href="/images/logo-app-gransi-blu.jpeg">
   <link rel="manifest" href="manifest.json">
 
   <meta property="og:type" content="website">
@@ -283,6 +282,115 @@
       letter-spacing: 1.5px;
     }
 
+    /* SEZIONE SPONSOR */
+
+    .sponsor-section {
+      position: relative;
+      overflow: hidden;
+      background: #02287d;
+      color: #fff;
+      padding: 90px 7%;
+      text-align: center;
+    }
+
+    .sponsor-section::before {
+      content: "";
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      border: 1px solid rgba(56,174,251,.16);
+      border-radius: 50%;
+      top: -230px;
+      right: -100px;
+      pointer-events: none;
+    }
+
+    .sponsor-section::after {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border: 1px solid rgba(56,174,251,.12);
+      border-radius: 50%;
+      bottom: -210px;
+      left: -100px;
+      pointer-events: none;
+    }
+
+    .sponsor-content {
+      position: relative;
+      z-index: 1;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .sponsor-kicker {
+      display: inline-block;
+      color: #38aefb;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin-bottom: 18px;
+    }
+
+    .sponsor-section h2 {
+      color: #fff;
+      font-size: clamp(38px, 6vw, 72px);
+      line-height: .98;
+      margin: 0 0 22px;
+      font-weight: 700;
+    }
+
+    .sponsor-section h2 span {
+      color: #38aefb;
+    }
+
+    .sponsor-description {
+      max-width: 620px;
+      margin: 0 auto 32px;
+      color: rgba(255,255,255,.78);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .sponsor-contact-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 17px 28px;
+      background: #38aefb;
+      color: #011b55;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .sponsor-contact-button:hover {
+      background: #fff;
+      transform: translateY(-3px);
+    }
+
+    .sponsor-contact-button svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .sponsor-bottom {
+      margin-top: 35px;
+      color: rgba(255,255,255,.55);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
     /* ACCESSO AREA ADMIN */
 
     .admin-access {
@@ -348,6 +456,10 @@
         align-items: flex-start;
         gap: 15px;
       }
+
+      .sponsor-section {
+        padding: 75px 5%;
+      }
     }
 
     @media (max-width: 560px) {
@@ -368,6 +480,20 @@
       .social-bottom {
         flex-direction: column;
         align-items: flex-start;
+      }
+
+      .sponsor-section h2 {
+        font-size: clamp(36px, 10vw, 52px);
+      }
+
+      .sponsor-description {
+        font-size: 14px;
+      }
+
+      .sponsor-contact-button {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 16px 18px;
       }
     }
   </style>
@@ -395,7 +521,7 @@
       <div class="hero-inner">
         <div class="hero-copy">
           <span class="eyebrow">BENVENUTI NEL MONDO GRANSIO</span>
-          <h1>GRANSI<br>BLU<span>
+          <h1>GRANSI<br>BLU</h1>
           <p class="hero-manifesto">
             È UN MODO DI ESSERE.<br>
             È UN LEGAME. È UNA STORIA.
@@ -495,7 +621,7 @@
             <span class="card-arrow">
               GUARDA AVANTI
               <svg class="icona-freccia" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7 17 L17 7 M7 7 H17 V7"/>
+                <path d="M7 17 L17 7 M7 7 H17 V17"/>
               </svg>
             </span>
           </div>
@@ -664,6 +790,51 @@
       <div class="social-bottom">
         <span>GRANSI BLU · SOCIAL</span>
         <span>@GRANSI_BLU</span>
+      </div>
+    </section>
+
+    <!-- SPONSOR -->
+
+    <section class="sponsor-section" id="sponsor">
+      <div class="sponsor-content">
+
+        <span class="sponsor-kicker">ENTRA NEL MONDO GRANSIO</span>
+
+        <h2>
+          DIVENTA SPONSOR<br>
+          <span>DEI GRANSI BLU.</span>
+        </h2>
+
+        <p class="sponsor-description">
+          Hai un'attività e vuoi sostenere il nostro progetto?
+          Collabora con noi, dai visibilità alla tua realtà
+          e diventa parte del mondo Gransi Blu.
+        </p>
+
+        <a
+          class="sponsor-contact-button"
+          href="https://ig.me/m/gransi_blu"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/>
+          </svg>
+
+          CONTATTACI SU INSTAGRAM
+
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 17 L17 7 M7 7 H17 V17"/>
+          </svg>
+
+        </a>
+
+        <div class="sponsor-bottom">
+          GRANSI BLU · PARTNER E COLLABORAZIONI
+        </div>
+
       </div>
     </section>
 
