@@ -1,3 +1,4 @@
+
 import { supabase } from './supabase.js';
 
 const elementi = {
@@ -38,7 +39,6 @@ function iniziali(nome) {
     .toUpperCase();
 }
 
-// NORMALIZZA IL NOME DELLA SQUADRA
 function normalizzaNomeSquadra(nome) {
   return (nome || '')
     .toLowerCase()
@@ -47,7 +47,6 @@ function normalizzaNomeSquadra(nome) {
     .replace(/[^a-z0-9]/g, '');
 }
 
-// NORMALIZZA IL NOME DEL GIOCATORE
 function normalizzaNomeGiocatore(nome) {
   return (nome || '')
     .toLowerCase()
@@ -65,7 +64,9 @@ const loghiSquadre = {
   nicoloti: 'images/logo.nicoloti.png',
   realmestre: 'images/logo.realmestre.png',
   codeghi: 'images/logo.codeghi.png',
-  peoci: 'images/logo peoci.png'
+  peoci: 'images/logo peoci.png',
+  magoghe: 'images/logo.magoghe.png',
+  castellani: 'images/logo.castellani.png'
 };
 
 function mostraLogo(avversario) {
@@ -113,7 +114,6 @@ function mostraErrore(testo) {
   `;
 }
 
-// RICONOSCE I DIVERSI NOMI POSSIBILI DEL CARTELLINO GIALLO
 function isCartellinoGiallo(evento) {
   const tipo = String(evento.event_type || '')
     .toLowerCase()
@@ -133,7 +133,6 @@ function isCartellinoGiallo(evento) {
   ].includes(tipo);
 }
 
-// VERIFICA A QUALE GIOCATORE APPARTIENE UN EVENTO
 function eventoDelGiocatore(evento, giocatore) {
   if (
     evento.player_id !== null &&
@@ -153,7 +152,6 @@ function eventoDelGiocatore(evento, giocatore) {
   return nomeEvento !== '' && nomeEvento === nomeGiocatore;
 }
 
-// RECUPERA GLI EVENTI DI UN GIOCATORE
 function eventiDelGiocatore(eventi, giocatore) {
   return eventi.filter(evento =>
     evento.team_side === 'gransi_blu' &&
@@ -161,7 +159,6 @@ function eventiDelGiocatore(eventi, giocatore) {
   );
 }
 
-// CARICAMENTO DELLA PARTITA
 async function caricaPartita() {
   const parametri = new URLSearchParams(window.location.search);
   const partitaId = parametri.get('id');
@@ -172,7 +169,6 @@ async function caricaPartita() {
   }
 
   try {
-    // RECUPERA I DATI DELLA PARTITA
     const { data: partita, error: errorePartita } = await supabase
       .from('matches')
       .select('*')
@@ -219,7 +215,6 @@ async function caricaPartita() {
     elementi.data.textContent =
       `${formattaData(partita.match_date)}${orario}${giornata} · ${stato}`;
 
-    // RECUPERA TUTTI GLI EVENTI DELLA PARTITA
     const { data: eventi, error: erroreEventi } = await supabase
       .from('match_events')
       .select('id, player_id, player_name, event_type, team_side, minute')
@@ -230,7 +225,6 @@ async function caricaPartita() {
 
     const tuttiEventi = eventi || [];
 
-    // SEPARA I DIVERSI TIPI DI EVENTO
     const marcatori = tuttiEventi.filter(
       evento => evento.event_type === 'goal'
     );
@@ -243,7 +237,6 @@ async function caricaPartita() {
       evento => isCartellinoGiallo(evento)
     );
 
-    // MOSTRA I MARCATORI
     if (marcatori.length === 0) {
       elementi.marcatori.innerHTML = `
         <div class="messaggio-convocati">
@@ -292,7 +285,6 @@ async function caricaPartita() {
       }).join('');
     }
 
-    // MOSTRA GLI ASSIST
     if (assist.length === 0) {
       elementi.assist.innerHTML = `
         <div class="messaggio-convocati">
@@ -335,7 +327,6 @@ async function caricaPartita() {
       }).join('');
     }
 
-    // RECUPERA CONVOCATI E PAGELLE
     const { data: convocazioni, error: erroreConvocazioni } =
       await supabase
         .from('match_players')
@@ -354,7 +345,6 @@ async function caricaPartita() {
       return;
     }
 
-    // RECUPERA I DATI DEI GIOCATORI
     const idGiocatori = convocazioni.map(
       giocatore => giocatore.player_id
     );
@@ -387,7 +377,6 @@ async function caricaPartita() {
 
     let contenuto = '';
 
-    // CREA LE LISTE DIVISE PER RUOLO
     ruoli.forEach(ruolo => {
       const elenco = dati.filter(
         giocatore => giocatore.role === ruolo.valore
@@ -411,28 +400,23 @@ async function caricaPartita() {
 
         const numero = escapeHTML(giocatore.shirt_number);
 
-        // RECUPERA TUTTI GLI EVENTI DEL GIOCATORE
         const eventiGiocatore = eventiDelGiocatore(
           tuttiEventi,
           giocatore
         );
 
-        // CONTA I GOL
         const numeroGol = eventiGiocatore.filter(
           evento => evento.event_type === 'goal'
         ).length;
 
-        // CONTA GLI ASSIST
         const numeroAssist = eventiGiocatore.filter(
           evento => evento.event_type === 'assist'
         ).length;
 
-        // CONTA I CARTELLINI GIALLI
         const numeroCartellini = eventiGiocatore.filter(
           evento => isCartellinoGiallo(evento)
         ).length;
 
-        // MOSTRA TUTTE LE ICONE IN MODO INDIPENDENTE
         const icone = `
           ${numeroGol > 0
             ? `<span title="Gol" class="icone-eventi">⚽${numeroGol > 1 ? numeroGol : ''}</span>`
@@ -447,18 +431,15 @@ async function caricaPartita() {
             : ''}
         `;
 
-        // VOTO
         const voto = giocatore.rating !== null &&
           giocatore.rating !== undefined
             ? Number(giocatore.rating).toLocaleString('it-IT')
             : '';
 
-        // MINUTI GIOCATI
         const minuti = Number(giocatore.minutes_played) > 0
           ? `<span class="minuti-giocatore">${escapeHTML(giocatore.minutes_played)}'</span>`
           : '';
 
-        // MVP: LA STELLA È INDIPENDENTE DAL CARTELLINO
         const mvp = giocatore.is_mvp
           ? '<span class="mvp" title="Migliore in campo">⭐</span>'
           : '';
