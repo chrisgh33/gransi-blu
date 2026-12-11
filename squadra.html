@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -8,8 +9,6 @@
   <link rel="stylesheet" href="css/style.css">
 
   <style>
-    /* HEADER INTERNO: SOLO LOGO */
-
     .site-header {
       min-height: 82px;
       padding: 10px 7%;
@@ -39,8 +38,6 @@
       object-fit: contain;
     }
 
-    /* PULSANTE INDIETRO */
-
     .squadra-navigazione {
       padding: 18px 7% 0;
       background: transparent;
@@ -58,8 +55,6 @@
     .torna:hover {
       color: white;
     }
-
-    /* INTRO SQUADRA CON LOGO AFFIANCATO */
 
     .squadra-intro {
       padding: 85px 8% 45px;
@@ -109,8 +104,6 @@
       margin-left: auto;
     }
 
-    /* SEZIONI RUOLI */
-
     .ruolo-sezione {
       padding: 15px 5% 25px;
     }
@@ -125,16 +118,12 @@
       margin-bottom: 20px;
     }
 
-    /* GRIGLIA GIOCATORI */
-
     .rosa {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 14px;
       width: 100%;
     }
-
-    /* SCHEDA GIOCATORE */
 
     .giocatore {
       display: block;
@@ -203,9 +192,7 @@
       font-size: 18px;
     }
 
-    /* =====================================
-       MODALE PROFILO GIOCATORE
-    ===================================== */
+    /* MODALE PROFILO GIOCATORE */
 
     .profilo-modal {
       position: fixed;
@@ -245,14 +232,11 @@
         opacity: 0;
         transform: translateY(18px);
       }
-
       to {
         opacity: 1;
         transform: translateY(0);
       }
     }
-
-    /* CHIUSURA MODALE */
 
     .profilo-modal-chiudi {
       position: sticky;
@@ -280,8 +264,6 @@
       background: #38aefb;
       transform: rotate(90deg);
     }
-
-    /* PROFILO GIOCATORE */
 
     .profilo {
       max-width: 900px;
@@ -375,8 +357,6 @@
       color: white;
       margin: 20px 0;
     }
-
-    /* TELEFONO */
 
     @media (max-width: 750px) {
       .site-header {
@@ -536,15 +516,11 @@
 
 <body>
 
-  <!-- HEADER GRANSI BLU -->
-
   <header class="site-header">
     <a href="index.html" class="brand">
       <img src="images/logo.png" alt="Gransi Blu">
     </a>
   </header>
-
-  <!-- INDIETRO -->
 
   <div class="squadra-navigazione">
     <a href="index.html" class="torna" id="pulsante-indietro-pagina">
@@ -555,7 +531,6 @@
   <main>
 
     <section class="squadra-intro">
-
       <div class="squadra-intro-contenuto">
         <h1>
           LA
@@ -572,7 +547,6 @@
         alt="Logo ufficiale Gransi Blu"
         class="squadra-intro-logo"
       >
-
     </section>
 
     <div id="messaggio-rosa">CARICAMENTO ROSA...</div>
@@ -599,13 +573,7 @@
 
   </main>
 
-  <!-- MODALE PROFILO GIOCATORE -->
-
-  <div
-    class="profilo-modal"
-    id="profiloModal"
-    aria-hidden="true"
-  >
+  <div class="profilo-modal" id="profiloModal" aria-hidden="true">
 
     <div
       class="profilo-modal-contenuto"
@@ -689,10 +657,9 @@
     © 2026 GRANSI BLU · SITO UFFICIALE
   </footer>
 
-  <!-- JAVASCRIPT -->
-
   <script>
-    const pulsanteIndietroPagina = document.getElementById('pulsante-indietro-pagina');
+    const pulsanteIndietroPagina =
+      document.getElementById('pulsante-indietro-pagina');
 
     pulsanteIndietroPagina.addEventListener('click', function(event) {
       try {
@@ -705,7 +672,7 @@
           history.back();
         }
       } catch (errore) {
-        // In caso di errore, resta attivo il collegamento alla home.
+        // Resta attivo il collegamento alla home.
       }
     });
   </script>
@@ -743,6 +710,67 @@
         sezione: 'sezione-attaccanti'
       }
     };
+
+    // ETÀ DEI GIOCATORI
+
+    const etaGiocatori = {
+      chris: 21,
+      aleksandar: 22,
+      michele: 23,
+      gioele: 22,
+      enea: 20,
+      andrea: 26,
+      daniele: 23,
+      giulio: 22,
+      edoardo: 21,
+      matteo: 21,
+      leonardo: 27,
+      ryna: 35,
+      lamin: 25
+    };
+
+    function recuperaEta(giocatore) {
+      const nome = (giocatore.first_name || '').trim().toLowerCase();
+      const cognome = (giocatore.last_name || '').trim().toLowerCase();
+
+      if (nome === 'riccardo') {
+        if (cognome.includes('mason')) return 21;
+        if (cognome.includes('sambo')) return 23;
+      }
+
+      return etaGiocatori[nome] ?? null;
+    }
+
+    // ELIMINA VENEZIA LEAGUE DAL RUOLO
+
+    function pulisciRuolo(ruolo) {
+      return (ruolo || '')
+        .replace(/venezia[\s\u00a0_-]*league/gi, '')
+        .replace(/venezia|league/gi, '')
+        .replace(/[·|–—-]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .toUpperCase();
+    }
+
+    function testoRuoloEta(giocatore) {
+      const ruolo = pulisciRuolo(giocatore.role);
+      const eta = recuperaEta(giocatore);
+
+      if (ruolo && eta !== null) {
+        return `${ruolo} · ${eta} ANNI`;
+      }
+
+      if (ruolo) {
+        return ruolo;
+      }
+
+      if (eta !== null) {
+        return `${eta} ANNI`;
+      }
+
+      return '';
+    }
 
     /* APERTURA MODALE */
 
@@ -818,8 +846,10 @@
         document.getElementById('nome').textContent =
           `${giocatore.first_name} ${giocatore.last_name}`;
 
+        // RUOLO ED ETÀ SENZA VENEZIA LEAGUE
+
         document.getElementById('ruolo').textContent =
-          `${giocatore.role.toUpperCase()} · VENEZIA LEAGUE`;
+          testoRuoloEta(giocatore);
 
         const { data: partite, error: errorePartite } = await supabase
           .from('matches')
@@ -989,7 +1019,7 @@
           nome.textContent = `${giocatore.first_name} ${giocatore.last_name}`;
 
           const ruolo = document.createElement('p');
-          ruolo.textContent = giocatore.role.toUpperCase();
+          ruolo.textContent = pulisciRuolo(giocatore.role);
 
           card.append(foto, numero, nome, ruolo);
           contenitore.appendChild(card);
