@@ -144,15 +144,11 @@
 
 <body>
 
-  <!-- HEADER GRANSI BLU -->
-
   <header class="site-header">
     <a href="index.html" class="brand">
       <img src="images/logo.png" alt="Gransi Blu">
     </a>
   </header>
-
-  <!-- PROFILO GIOCATORE -->
 
   <main class="profilo">
 
@@ -219,8 +215,6 @@
 
   </main>
 
-  <!-- DATI GIOCATORE E STATISTICHE SUPABASE -->
-
   <script type="module">
     import { supabase } from './js/supabase.js';
 
@@ -242,7 +236,7 @@
       'lamin': 25
     };
 
-    // I DUE RICCARDO HANNO ETÀ DIVERSE
+    // ETÀ DEI DUE RICCARDO
 
     function recuperaEta(giocatore) {
       const nome = (giocatore.first_name || '').trim().toLowerCase();
@@ -301,16 +295,22 @@
 
       document.getElementById('nome').textContent = nomeCompleto;
 
-      
+      // RECUPERA L'ETÀ DEL GIOCATORE
+      const eta = recuperaEta(giocatore);
 
-const ruolo = (giocatore.role || '')
-  .replace(/\s*[·|–-]?\s*VENEZIA LEAGUE\s*$/i, '')
-  .trim()
-  .toUpperCase();
+      // RECUPERA IL RUOLO SENZA VENEZIA LEAGUE
+      const ruolo = (giocatore.role || '')
+        .replace(/VENEZIA\s+LEAGUE/gi, '')
+        .replace(/[·|–-]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .toUpperCase();
 
-      document.getElementById('ruolo').textContent = eta !== null
-  ? `${ruolo} · ${eta} ANNI`
-  : ruolo;
+      // MOSTRA SOLO RUOLO ED ETÀ
+      document.getElementById('ruolo').textContent =
+        eta !== null
+          ? `${ruolo} · ${eta} ANNI`
+          : ruolo;
 
       document.title =
         `${nomeCompleto} | Gransi Blu`;
