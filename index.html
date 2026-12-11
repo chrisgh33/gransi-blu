@@ -12,7 +12,6 @@
 
   <link rel="canonical" href="https://gransi-blu.vercel.app/">
 
-  <!-- ICONA E INSTALLAZIONE SU SCHERMATA HOME -->
   <link rel="icon" type="image/png" href="images/logo.png">
   <link rel="apple-touch-icon" href="/images/logo-app-gransi-blu.jpeg">
   <link rel="manifest" href="manifest.json">
@@ -47,8 +46,6 @@
     .world-grid {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
-
-    /* SCHEDE MONDO GRANSIO */
 
     .world-card .card-label {
       display: none;
@@ -301,22 +298,37 @@
       z-index: 1;
       max-width: 1050px;
       margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .sponsor-invite-title {
+      display: block;
+      width: 100%;
+      color: #011b55;
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1;
+      margin: 0 0 25px;
+      font-weight: 700;
+      text-align: center;
     }
 
     .sponsor-logo-link {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 38px;
-      padding: 18px 28px;
-      background: rgba(255,255,255,.16);
-      border: 1px solid rgba(1,27,85,.16);
-      transition: transform .25s ease, background .25s ease;
+      margin: 0 auto 30px;
+      padding: 0;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      transition: transform .25s ease;
     }
 
     .sponsor-logo-link:hover {
       transform: translateY(-4px);
-      background: rgba(255,255,255,.28);
+      background: transparent !important;
     }
 
     .sponsor-logo-link img {
@@ -324,35 +336,19 @@
       width: min(280px, 65vw);
       max-height: 150px;
       object-fit: contain;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
     }
 
     .sponsor-kicker {
-      display: inline-block;
+      display: block;
       color: #02287d;
       font-size: 12px;
       font-weight: 800;
       letter-spacing: 3px;
-      margin-bottom: 14px;
-    }
-
-    .sponsor-section h2 {
-      color: #011b55;
-      font-size: clamp(38px, 6vw, 68px);
-      line-height: .98;
-      margin: 0 0 25px;
-      font-weight: 700;
-    }
-
-    .sponsor-section h2 span {
-      color: #fff;
-    }
-
-    .sponsor-invite-title {
-      color: #011b55;
-      font-size: clamp(32px, 5vw, 54px);
-      line-height: 1;
-      margin: 0 0 20px;
-      font-weight: 700;
+      margin: 0 0 14px;
+      text-align: center;
     }
 
     .sponsor-description {
@@ -361,6 +357,7 @@
       color: rgba(1,27,85,.82);
       font-size: 16px;
       line-height: 1.7;
+      text-align: center;
     }
 
     .sponsor-contact-button {
@@ -399,6 +396,7 @@
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 2px;
+      text-align: center;
     }
 
     /* ACCESSO AREA ADMIN */
@@ -490,10 +488,6 @@
       .social-bottom {
         flex-direction: column;
         align-items: flex-start;
-      }
-
-      .sponsor-section h2 {
-        font-size: clamp(36px, 10vw, 52px);
       }
 
       .sponsor-description {
@@ -817,13 +811,18 @@
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Apri MEA Libera Tutti su Google Maps">
+
           <img
             src="images/logo-mea-senza-sfondo.png"
             alt="MEA Libera Tutti">
         </a>
 
         <span class="sponsor-kicker">ENTRA NEL MONDO GRANSIO</span>
-        <h3 class="sponsor-invite-title">VUOI DIVENTARE<br>SPONSOR DEI GRANSI BLU?</h3>
+
+        <h3 class="sponsor-invite-title">
+          VUOI DIVENTARE<br>
+          SPONSOR DEI GRANSI BLU?
+        </h3>
 
         <p class="sponsor-description">
           Hai un'attività e vuoi sostenere il nostro progetto?
@@ -933,4 +932,3 @@
 
 </body>
 </html>
-
