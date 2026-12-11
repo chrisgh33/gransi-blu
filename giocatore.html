@@ -305,8 +305,8 @@
       const ruolo = (giocatore.role || '').toUpperCase();
 
       document.getElementById('ruolo').textContent = eta !== null
-        ? `${ruolo} · ${eta} ANNI · VENEZIA LEAGUE`
-        : `${ruolo} · VENEZIA LEAGUE`;
+  ? `${ruolo} · ${eta} ANNI`
+  : ruolo;
 
       document.title =
         `${nomeCompleto} | Gransi Blu`;
