@@ -302,6 +302,29 @@
       margin: 0 auto;
     }
 
+    .sponsor-logo-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 38px;
+      padding: 18px 28px;
+      background: rgba(255,255,255,.16);
+      border: 1px solid rgba(1,27,85,.16);
+      transition: transform .25s ease, background .25s ease;
+    }
+
+    .sponsor-logo-link:hover {
+      transform: translateY(-4px);
+      background: rgba(255,255,255,.28);
+    }
+
+    .sponsor-logo-link img {
+      display: block;
+      width: min(280px, 65vw);
+      max-height: 150px;
+      object-fit: contain;
+    }
+
     .sponsor-kicker {
       display: inline-block;
       color: #02287d;
@@ -784,6 +807,17 @@
 
     <section class="sponsor-section" id="sponsor">
       <div class="sponsor-content">
+
+        <a
+          class="sponsor-logo-link"
+          href="https://www.google.it/maps/place/MEA+Libera+Tutti/@45.4375337,12.339571,74m/data=!3m1!1e3!4m6!3m5!1s0x477eb18e5dcd2ee3:0xdde2223ca3893fa5!8m2!3d45.4374562!4d12.3397949!16s%2Fg%2F11s9nrxlgg?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Apri MEA Libera Tutti su Google Maps">
+          <img
+            src="images/logo-mea-senza-sfondo.png"
+            alt="MEA Libera Tutti">
+        </a>
 
         <span class="sponsor-kicker">ENTRA NEL MONDO GRANSIO</span>
         <h3 class="sponsor-invite-title">VUOI DIVENTARE<br>SPONSOR DEI GRANSI BLU?</h3>
