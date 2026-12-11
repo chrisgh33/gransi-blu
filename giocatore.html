@@ -63,6 +63,7 @@
     .sottotitolo {
       color: #38aefb;
       letter-spacing: 3px;
+      text-transform: uppercase;
     }
 
     .titolo-statistiche {
@@ -236,8 +237,6 @@
       'lamin': 25
     };
 
-    // ETÀ DEI DUE RICCARDO
-
     function recuperaEta(giocatore) {
       const nome = (giocatore.first_name || '').trim().toLowerCase();
       const cognome = (giocatore.last_name || '').trim().toLowerCase();
@@ -248,6 +247,20 @@
       }
 
       return etaGiocatori[nome] ?? null;
+    }
+
+    // PULIZIA DEL RUOLO
+    // Elimina qualsiasi riferimento a Venezia League.
+
+    function pulisciRuolo(ruolo) {
+      return (ruolo || '')
+        .replace(/venezia[\s\u00a0_-]*league/gi, '')
+        .replace(/venezia/gi, '')
+        .replace(/league/gi, '')
+        .replace(/[·|–—-]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .toUpperCase();
     }
 
     async function caricaGiocatore() {
@@ -295,25 +308,26 @@
 
       document.getElementById('nome').textContent = nomeCompleto;
 
-      // RECUPERA L'ETÀ DEL GIOCATORE
       const eta = recuperaEta(giocatore);
+      const ruolo = pulisciRuolo(giocatore.role);
 
-      // RECUPERA IL RUOLO SENZA VENEZIA LEAGUE
-      const ruolo = (giocatore.role || '')
-        .replace(/VENEZIA\s+LEAGUE/gi, '')
-        .replace(/[·|–-]/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim()
-        .toUpperCase();
+      // MOSTRA RUOLO ED ETÀ, SENZA VENEZIA LEAGUE
 
-      // MOSTRA SOLO RUOLO ED ETÀ
-      document.getElementById('ruolo').textContent =
-        eta !== null
-          ? `${ruolo} · ${eta} ANNI`
-          : ruolo;
+      let sottotitolo = '';
 
-      document.title =
-        `${nomeCompleto} | Gransi Blu`;
+      if (ruolo && eta !== null) {
+        sottotitolo = `${ruolo} · ${eta} ANNI`;
+      } else if (ruolo) {
+        sottotitolo = ruolo;
+      } else if (eta !== null) {
+        sottotitolo = `${eta} ANNI`;
+      }
+
+      document.getElementById('ruolo').textContent = sottotitolo;
+
+      document.title = `${nomeCompleto} | Gransi Blu`;
+
+      // RECUPERO PARTITE TERMINATE
 
       const { data: partite, error: errorePartite } = await supabase
         .from('matches')
