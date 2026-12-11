@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -184,6 +185,48 @@
 
     .articoli-vuoto p {
       font-size: 18px;
+    }
+
+    /* DIAGNOSTICA ERRORE */
+
+    .articoli-errore-dettaglio {
+      margin: 20px auto 0;
+      padding: 15px;
+      max-width: 850px;
+      background: #fff;
+      border: 1px solid #b9cce0;
+      border-radius: 4px;
+      text-align: left;
+      color: #222;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .articoli-riprova {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 13px 28px;
+      border: none;
+      border-bottom: 4px solid #168bd5;
+      background: #02287d;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .articoli-riprova:hover {
+      background: #168bd5;
+    }
+
+    .articoli-riprova:disabled {
+      opacity: .55;
+      cursor: wait;
     }
 
     .torna-home {
@@ -453,6 +496,11 @@
         width: 36px;
         height: 36px;
         font-size: 29px;
+      }
+
+      .articoli-errore-dettaglio {
+        font-size: 12px;
+        padding: 12px;
       }
     }
   </style>
@@ -783,116 +831,220 @@
       }
     });
 
-    async function caricaArticoli() {
+    /* GESTIONE ERRORI E DIAGNOSTICA */
 
-      const { data: articles, error } = await supabase
-        .from(TABLE)
-        .select(`
-          id,
-          title,
-          subtitle,
-          content,
-          cover_path,
-          cover_thumb_path,
-          article_date,
-          published,
-          created_at
-        `)
-        .eq('published', true)
-        .order('article_date', { ascending: false, nullsFirst: false })
-        .order('created_at', { ascending: false });
+    function mostraErroreCaricamento(errore, tipo) {
 
-      if (error) {
-        console.error('Errore caricamento Giornalino:', error);
-
-        articlesContainer.innerHTML = `
-          <div class="articoli-vuoto">
-            <h3>ERRORE DI CARICAMENTO</h3>
-            <p>Non è stato possibile recuperare gli articoli. Riprova più tardi.</p>
-          </div>
-        `;
-
-        return;
-      }
+      console.error('Errore caricamento Giornalino:', errore);
 
       articlesContainer.innerHTML = '';
 
-      if (!articles || articles.length === 0) {
-        articlesContainer.innerHTML = `
-          <div class="articoli-vuoto">
-            <h3>PROSSIMAMENTE</h3>
-            <p>
-              I primi articoli del Giornalino Gransio arriveranno presto.
-              Preparati a scoprire storie, interviste, retroscena
-              e curiosità dal mondo Gransi Blu!
-            </p>
-          </div>
-        `;
+      const contenitore = document.createElement('div');
+      contenitore.className = 'articoli-vuoto';
 
-        return;
+      const titolo = document.createElement('h3');
+      titolo.textContent = 'ERRORE DI CARICAMENTO';
+
+      const descrizione = document.createElement('p');
+      descrizione.textContent =
+        'Non è stato possibile recuperare gli articoli. Qui sotto trovi il dettaglio tecnico dell’errore.';
+
+      const etichetta = document.createElement('p');
+      etichetta.textContent = 'DETTAGLIO TECNICO';
+      etichetta.style.marginTop = '22px';
+      etichetta.style.fontWeight = 'bold';
+      etichetta.style.color = '#02287d';
+
+      const dettaglioErrore = document.createElement('pre');
+      dettaglioErrore.className = 'articoli-errore-dettaglio';
+
+      let righe = [];
+
+      if (tipo === 'rete') {
+        righe.push('TIPO: ERRORE DI RETE');
+      } else {
+        righe.push('TIPO: ERRORE RESTITUITO DA SUPABASE');
       }
 
-      articles.forEach(article => {
+      if (errore && errore.message) {
+        righe.push('MESSAGGIO: ' + errore.message);
+      } else {
+        righe.push('MESSAGGIO: ' + String(errore || 'Errore sconosciuto'));
+      }
 
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.className = 'articolo-card';
+      if (errore && errore.code) {
+        righe.push('CODICE: ' + errore.code);
+      }
 
-        // NELLA CARD SI USA LA MINIATURA.
-        // Se non esiste ancora, viene utilizzata la foto originale.
-        const percorsoCopertina =
-          article.cover_thumb_path || article.cover_path;
+      if (errore && errore.status) {
+        righe.push('STATUS: ' + errore.status);
+      }
 
-        if (percorsoCopertina) {
-          const image = document.createElement('img');
-          image.src = urlCopertina(percorsoCopertina);
-          image.alt = article.title;
-          image.loading = 'lazy';
-          card.appendChild(image);
-        }
+      if (errore && errore.statusCode) {
+        righe.push('STATUS CODE: ' + errore.statusCode);
+      }
 
-        const cardContent = document.createElement('div');
-        cardContent.className = 'articolo-card-contenuto';
+      if (errore && errore.details) {
+        righe.push('DETTAGLI: ' + errore.details);
+      }
 
-        const category = document.createElement('span');
-        category.className = 'categoria';
-        category.textContent = 'GRANSI BLU · GIORNALINO';
+      if (errore && errore.hint) {
+        righe.push('SUGGERIMENTO: ' + errore.hint);
+      }
 
-        const title = document.createElement('h3');
-        title.textContent = article.title;
+      dettaglioErrore.textContent = righe.join('\n');
 
-        const subtitle = document.createElement('p');
-        subtitle.textContent = article.subtitle || '';
+      const riprova = document.createElement('button');
+      riprova.type = 'button';
+      riprova.className = 'articoli-riprova';
+      riprova.textContent = 'RIPROVA';
 
-        const date = document.createElement('p');
-        date.style.marginTop = '12px';
-        date.style.color = '#168bd5';
-        date.style.fontWeight = 'bold';
-        date.textContent = formattaData(article.article_date);
-
-        const read = document.createElement('span');
-        read.className = 'articolo-leggi';
-        read.textContent = 'LEGGI L’ARTICOLO →';
-
-        cardContent.append(
-          category,
-          title,
-          subtitle,
-          date,
-          read
-        );
-
-        card.appendChild(cardContent);
-
-        card.addEventListener('click', () => {
-          apriArticolo(article);
-        });
-
-        articlesContainer.appendChild(card);
+      riprova.addEventListener('click', () => {
+        void caricaArticoli();
       });
+
+      contenitore.append(
+        titolo,
+        descrizione,
+        etichetta,
+        dettaglioErrore,
+        riprova
+      );
+
+      articlesContainer.appendChild(contenitore);
     }
 
-    caricaArticoli();
+    /* CARICAMENTO ARTICOLI */
+
+    async function caricaArticoli() {
+
+      articlesContainer.innerHTML = `
+        <div class="articoli-vuoto">
+          <h3>CARICAMENTO...</h3>
+          <p>Stiamo recuperando gli articoli del Giornalino Gransio.</p>
+        </div>
+      `;
+
+      try {
+
+        const { data: articles, error } = await supabase
+          .from(TABLE)
+          .select(`
+            id,
+            title,
+            subtitle,
+            content,
+            cover_path,
+            cover_thumb_path,
+            article_date,
+            published,
+            created_at
+          `)
+          .eq('published', true)
+          .order('article_date', { ascending: false, nullsFirst: false })
+          .order('created_at', { ascending: false });
+
+        if (error) {
+          mostraErroreCaricamento(error, 'supabase');
+          return;
+        }
+
+        articlesContainer.innerHTML = '';
+
+        if (!articles || articles.length === 0) {
+          articlesContainer.innerHTML = `
+            <div class="articoli-vuoto">
+              <h3>PROSSIMAMENTE</h3>
+              <p>
+                I primi articoli del Giornalino Gransio arriveranno presto.
+                Preparati a scoprire storie, interviste, retroscena
+                e curiosità dal mondo Gransi Blu!
+              </p>
+            </div>
+          `;
+
+          return;
+        }
+
+        articles.forEach(article => {
+
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'articolo-card';
+
+          // NELLA CARD SI USA LA MINIATURA.
+          // Se non esiste ancora, viene utilizzata la foto originale.
+          const percorsoCopertina =
+            article.cover_thumb_path || article.cover_path;
+
+          if (percorsoCopertina) {
+            const image = document.createElement('img');
+            image.src = urlCopertina(percorsoCopertina);
+            image.alt = article.title;
+            image.loading = 'lazy';
+            card.appendChild(image);
+          }
+
+          const cardContent = document.createElement('div');
+          cardContent.className = 'articolo-card-contenuto';
+
+          const category = document.createElement('span');
+          category.className = 'categoria';
+          category.textContent = 'GRANSI BLU · GIORNALINO';
+
+          const title = document.createElement('h3');
+          title.textContent = article.title;
+
+          const subtitle = document.createElement('p');
+          subtitle.textContent = article.subtitle || '';
+
+          const date = document.createElement('p');
+          date.style.marginTop = '12px';
+          date.style.color = '#168bd5';
+          date.style.fontWeight = 'bold';
+          date.textContent = formattaData(article.article_date);
+
+          const read = document.createElement('span');
+          read.className = 'articolo-leggi';
+          read.textContent = 'LEGGI L’ARTICOLO →';
+
+          cardContent.append(
+            category,
+            title,
+            subtitle,
+            date,
+            read
+          );
+
+          card.appendChild(cardContent);
+
+          card.addEventListener('click', () => {
+            apriArticolo(article);
+          });
+
+          articlesContainer.appendChild(card);
+        });
+
+      } catch (errore) {
+
+        const messaggio = String(
+          errore && errore.message
+            ? errore.message
+            : errore
+        );
+
+        const erroreRete =
+          errore instanceof TypeError ||
+          /failed to fetch|network|fetch|load failed|internet/i.test(messaggio);
+
+        mostraErroreCaricamento(
+          errore,
+          erroreRete ? 'rete' : 'supabase'
+        );
+      }
+    }
+
+    void caricaArticoli();
 
   </script>
 
