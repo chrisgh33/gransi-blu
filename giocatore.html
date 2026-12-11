@@ -301,8 +301,12 @@
 
       document.getElementById('nome').textContent = nomeCompleto;
 
-      const eta = recuperaEta(giocatore);
-      const ruolo = (giocatore.role || '').toUpperCase();
+      
+
+const ruolo = (giocatore.role || '')
+  .replace(/\s*[·|–-]?\s*VENEZIA LEAGUE\s*$/i, '')
+  .trim()
+  .toUpperCase();
 
       document.getElementById('ruolo').textContent = eta !== null
   ? `${ruolo} · ${eta} ANNI`
