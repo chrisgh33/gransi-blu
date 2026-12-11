@@ -9,8 +9,6 @@
   <link rel="stylesheet" href="css/style.css">
 
   <style>
-    /* PROFILO GIOCATORE */
-
     .profilo {
       max-width: 900px;
       margin: 55px auto;
@@ -149,54 +147,10 @@
   <!-- HEADER GRANSI BLU -->
 
   <header class="site-header">
-
     <a href="index.html" class="brand">
       <img src="images/logo.png" alt="Gransi Blu">
     </a>
-
-    <button
-      class="menu-apertura"
-      id="apri-menu"
-      type="button"
-      aria-label="Apri menu"
-      aria-expanded="false"
-      aria-controls="menu-laterale"
-    >
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-
   </header>
-
-  <!-- SFONDO MENU -->
-
-  <div class="menu-sfondo" id="menu-sfondo"></div>
-
-  <!-- MENU LATERALE -->
-
-  <nav class="menu-laterale" id="menu-laterale" aria-label="Menu principale">
-
-    <div class="menu-intestazione">
-      <div>GRANSI <span>BLU</span></div>
-
-      <button
-        class="menu-chiudi"
-        id="chiudi-menu"
-        type="button"
-        aria-label="Chiudi menu"
-      >
-        ×
-      </button>
-    </div>
-
-    <a href="index.html#news" class="menu-link">NEWS</a>
-    <a href="squadra.html" class="menu-link">SQUADRA</a>
-    <a href="partite.html" class="menu-link">PARTITE</a>
-    <a href="classifica.html" class="menu-link">CLASSIFICHE</a>
-    <a href="statistiche.html" class="menu-link">STATISTICHE</a>
-
-  </nav>
 
   <!-- PROFILO GIOCATORE -->
 
@@ -265,47 +219,42 @@
 
   </main>
 
-  <!-- MENU JAVASCRIPT -->
-
-  <script>
-    const apriMenu = document.getElementById('apri-menu');
-    const chiudiMenu = document.getElementById('chiudi-menu');
-    const menuLaterale = document.getElementById('menu-laterale');
-    const menuSfondo = document.getElementById('menu-sfondo');
-
-    function apriMenuLaterale() {
-      menuLaterale.classList.add('aperto');
-      menuSfondo.classList.add('aperto');
-      document.body.classList.add('menu-bloccato');
-      apriMenu.setAttribute('aria-expanded', 'true');
-    }
-
-    function chiudiMenuLaterale() {
-      menuLaterale.classList.remove('aperto');
-      menuSfondo.classList.remove('aperto');
-      document.body.classList.remove('menu-bloccato');
-      apriMenu.setAttribute('aria-expanded', 'false');
-    }
-
-    apriMenu.addEventListener('click', apriMenuLaterale);
-    chiudiMenu.addEventListener('click', chiudiMenuLaterale);
-    menuSfondo.addEventListener('click', chiudiMenuLaterale);
-
-    document.querySelectorAll('.menu-link').forEach(link => {
-      link.addEventListener('click', chiudiMenuLaterale);
-    });
-
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') {
-        chiudiMenuLaterale();
-      }
-    });
-  </script>
-
   <!-- DATI GIOCATORE E STATISTICHE SUPABASE -->
 
   <script type="module">
     import { supabase } from './js/supabase.js';
+
+    // ETÀ DEI GIOCATORI
+
+    const etaGiocatori = {
+      'chris': 21,
+      'aleksandar': 22,
+      'michele': 23,
+      'gioele': 22,
+      'enea': 20,
+      'andrea': 26,
+      'daniele': 23,
+      'giulio': 22,
+      'edoardo': 21,
+      'matteo': 21,
+      'leonardo': 27,
+      'ryna': 35,
+      'lamin': 25
+    };
+
+    // I DUE RICCARDO HANNO ETÀ DIVERSE
+
+    function recuperaEta(giocatore) {
+      const nome = (giocatore.first_name || '').trim().toLowerCase();
+      const cognome = (giocatore.last_name || '').trim().toLowerCase();
+
+      if (nome === 'riccardo') {
+        if (cognome.includes('mason')) return 21;
+        if (cognome.includes('sambo')) return 23;
+      }
+
+      return etaGiocatori[nome] ?? null;
+    }
 
     async function caricaGiocatore() {
       const messaggio = document.getElementById('messaggio');
@@ -347,14 +296,20 @@
       document.getElementById('numero').textContent =
         giocatore.shirt_number;
 
-      document.getElementById('nome').textContent =
+      const nomeCompleto =
         `${giocatore.first_name} ${giocatore.last_name}`;
 
-      document.getElementById('ruolo').textContent =
-        `${giocatore.role.toUpperCase()} · VENEZIA LEAGUE`;
+      document.getElementById('nome').textContent = nomeCompleto;
+
+      const eta = recuperaEta(giocatore);
+      const ruolo = (giocatore.role || '').toUpperCase();
+
+      document.getElementById('ruolo').textContent = eta !== null
+        ? `${ruolo} · ${eta} ANNI · VENEZIA LEAGUE`
+        : `${ruolo} · VENEZIA LEAGUE`;
 
       document.title =
-        `${giocatore.first_name} ${giocatore.last_name} | Gransi Blu`;
+        `${nomeCompleto} | Gransi Blu`;
 
       const { data: partite, error: errorePartite } = await supabase
         .from('matches')
